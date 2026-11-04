@@ -73,8 +73,8 @@ $(BIN): $(VSRC) $(CSRC)
 		--trace-vcd
 #		-LDFLAGS "-lreadline"
 
-IMG ?= $(NPC_HOME)/csrc/dummy.bin
-ELF ?= $(NPC_HOME)/csrc/dummy.elf
+IMG ?= $(NPC_HOME)/csrc/add.bin
+ELF ?= $(NPC_HOME)/csrc/add.elf
 
 
 all: default
