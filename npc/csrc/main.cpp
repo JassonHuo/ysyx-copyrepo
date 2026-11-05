@@ -53,6 +53,7 @@
 
 uint32_t mem[MEM_SIZE] = {0};
 uint8_t flash[0x10000000] = {0};
+uint8_t psram[4 * 1024 * 1024] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
 VerilatedVcdC* tfp = new VerilatedVcdC;
@@ -379,6 +380,16 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 	  tfp->close();
 	}
   }
+}
+
+extern "C" int psram_read(int addr)
+{
+  return psram[addr];
+}
+
+extern "C" void psram_write(int addr, int data)
+{
+  psram[addr] = (uint8_t)data;
 }
 
 extern "C" void do_quitcheck()
