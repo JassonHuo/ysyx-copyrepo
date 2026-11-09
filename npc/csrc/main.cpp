@@ -384,7 +384,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 
 extern "C" int psram_read(int addr)
 {
-  return psram[addr];
+  return *(uint32_t*)(psram + addr);
 }
 
 extern "C" void psram_write(int addr, int data)
