@@ -389,6 +389,7 @@ extern "C" int psram_read(int addr)
 
 extern "C" void psram_write(int addr, int data)
 {
+  printf("write data: %08x at %08x\n", data, addr);
   psram[addr] = (uint8_t)data;
 }
 
