@@ -654,6 +654,8 @@ int main(int argc, char** argv) {
   init_difftest();
 #endif
   sdb_mainloop();
+  for(int i = 0; i < 10; i ++)
+	printf("%08x\n", psram[i]);
   delete top;
 #ifdef CONFIG_FTRACE
   display_fb();
