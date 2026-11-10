@@ -385,7 +385,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 extern "C" int psram_read(int addr)
 {
   uint32_t read_num = *(uint32_t*)(psram + addr);
-  printf("read data: %08x from %08x\n", read_num, addr);
+//  printf("read data: %08x from %08x\n", read_num, addr);
   return read_num;
 }
 
@@ -656,8 +656,10 @@ int main(int argc, char** argv) {
   init_difftest();
 #endif
   sdb_mainloop();
+  /*
   for(int i = 0; i < 10; i ++)
 	printf("%08x\n", psram[i]);
+	*/
   delete top;
 #ifdef CONFIG_FTRACE
   display_fb();
