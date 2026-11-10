@@ -178,6 +178,7 @@ module ysyx_26060166_lsu(
 	  for(i = 0; i < 4; i = i + 1)
 		rdata[i * 8 +: 8] = lsu_rdata[(3 - i) * 8 +: 8];
 	  */
+	  if(lsu_rdata != 0) $display(lsu_rdata);
 	  rdata = (lsu_rdata >> {alu[1: 0], 3'b0}) & (width == `MEM_WORD ? ~32'b0:
 		(width == `MEM_HALF ? 32'hFFFF:
 		(width == `MEM_BYTE ? 32'hFF: 32'b0)));
