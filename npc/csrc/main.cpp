@@ -384,12 +384,14 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 
 extern "C" int psram_read(int addr)
 {
-  return *(uint32_t*)(psram + addr);
+  uint32_t read_num = *(uint32_t*)(psram + addr);
+  printf("read data: %08x from %08x\n", read_num, addr);
+  return read_num;
 }
 
 extern "C" void psram_write(int addr, int data)
 {
-  printf("write data: %08x at %08x\n", data, addr);
+//  printf("write data: %08x at %08x\n", data, addr);
   psram[addr] = (uint8_t)data;
 }
 
