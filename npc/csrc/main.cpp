@@ -55,7 +55,8 @@ uint32_t mem[MEM_SIZE] = {0};
 uint8_t flash[0x10000000] = {0};
 uint8_t psram[4 * 1024 * 1024] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
-static TOP_NAME *top = new TOP_NAME;
+//static TOP_NAME *top = new TOP_NAME;
+static VysyxSoCFull *top = new VysyxSoCFull;
 VerilatedVcdC* tfp = new VerilatedVcdC;
 
 static struct timeval tv;
