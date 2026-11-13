@@ -648,8 +648,18 @@ int main(int argc, char** argv) {
   {
 	top->clock = 0;
 	top->eval();
+#ifdef CONFIG_WAVE
+	tfp->dump(contextp->time());
+	contextp->timeInc(1);
+	tfp->flush();
+#endif
 	top->clock = 1;
 	top->eval();
+#ifdef CONFIG_WAVE
+	tfp->dump(contextp->time());
+	contextp->timeInc(1);
+	tfp->flush();
+#endif
   }
   top->reset = 0;
   time_init();
