@@ -45,9 +45,11 @@ SECTIONS {
   . = ORIGIN(sram);
   end = .;
   _end = .;
+  /*
   _heap_start = ALIGN(0x1000);
   . = _heap_start + 0x800;
   _heap_end = .;
+  */
   _stack_top = ALIGN(0x1000);
   . = 0x0f001fff;
   _stack_pointer = ALIGN(0x1000);
@@ -56,4 +58,8 @@ SECTIONS {
   _end = .;
   _heap_start = ALIGN(0x1000);
   */
+  . = _data_end;
+  _heap_start = ALIGN(0x1000);
+  . = 0x803fffff;
+  _heap_end = .;
 }
