@@ -28,7 +28,7 @@ SECTIONS {
 	*(.sdata)
 	*(.sdata*)
 	_data_end = .;
-  } > sram AT > flash : data
+  } > psram AT > flash : data
   _data_load_start = LOADADDR(.data);
   _data_size = _data_end - _data_start;
   edata = .;
@@ -40,8 +40,9 @@ SECTIONS {
     *(.scommon)
 	*(COMMON)
 	_bss_end = .;
-  } > sram : bss
+  } > psram : bss
   . = _bss_end;
+  . = ORIGIN(sram);
   end = .;
   _end = .;
   _heap_start = ALIGN(0x1000);
