@@ -512,6 +512,7 @@ void run_cycle(uint64_t n)
 	full_inst = isa_inst;
 #else
 	full_inst = c_get_Inst();
+	uint32_t pc = c_get_Pc();
 #endif
 	uint8_t opcode = full_inst & 0x7f;
 	if(opcode == 0x6f || opcode == 0x67)
