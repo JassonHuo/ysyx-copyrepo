@@ -70,6 +70,7 @@ void halt(int code) {
 }
 
 void _trm_init() {
+  printf("test\n");
   data_copy();
   clear_bss();
   uint8_t LCR = 0;
