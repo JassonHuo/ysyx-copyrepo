@@ -23,13 +23,13 @@ SECTIONS {
   etext = .;
   _etext = .;
   .rodata : {
-	_rodata_start = .;
-    *(.rodata*)
-	*(.srodata*)
-	_rodata_end = .;
+  _rodata_start = .;
+  *(.rodata*)
+  *(.srodata*)
+  _rodata_end = .;
   } > sram AT > flash : rodata
-  _rodata_size = _rodata_end - _rodata_start;
   _rodata_load_start = LOADADDR(.rodata);
+  _rodata_size = _rodata_end - _rodata_start;
   .data : {
 	_data_start = .;
     *(.data*)
@@ -48,7 +48,7 @@ SECTIONS {
     *(.scommon)
 	*(COMMON)
 	_bss_end = .;
-  } > psram : bss
+  } > sram : bss
   . = _bss_end;
   . = ORIGIN(sram);
   end = .;
