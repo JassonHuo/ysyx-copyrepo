@@ -11,7 +11,7 @@ MEMORY {
 SECTIONS {
   /* _pmem_start and _entry_offset are defined in LDFLAGS */
   . = _pmem_start + _entry_offset;
-  . = ORIGIN(flash);
+  . = ORIGIN(sram);
   .text : {
 	_text_start = .;
     *(entry)
@@ -27,7 +27,7 @@ SECTIONS {
     *(.rodata*)
 	*(.srodata*)
 	_rodata_end = .;
-  } > flash AT > flash : rodata
+  } > sram AT > flash : rodata
   _rodata_size = _rodata_end - _rodata_start;
   _rodata_load_start = LOADADDR(.rodata);
   .data : {
