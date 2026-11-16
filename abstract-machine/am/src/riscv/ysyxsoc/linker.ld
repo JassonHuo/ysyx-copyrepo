@@ -25,7 +25,7 @@ SECTIONS {
   .rodata : {
     *(.rodata*)
 	*(.srodata*)
-  } > flash AT > flash
+  } > flash AT > flash : rodata
   .data : {
 	_data_start = .;
     *(.data*)
