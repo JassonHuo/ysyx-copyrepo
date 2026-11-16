@@ -198,7 +198,6 @@ void read_arg(int argc, char **args)
 	printf("Arg num Error\n");
 	exit(1);
   }
-  printf("test\n");
   for(int i = 1; i < argc; i++)
   {
 	/*
@@ -211,8 +210,10 @@ void read_arg(int argc, char **args)
 	  {
 
 		char *arg_arr = NULL;
+  printf("test1\n");
 		if(arg_table[j].arg_num)
 		  arg_arr = (char*)malloc(arg_table[j].arg_num * 200 * sizeof(char));
+  printf("test2\n");
 		int p = 0;
 //		printf("%d %d\n", i, j);
 //		printf("%s %s\n", args[i], arg_table[j].signal);
