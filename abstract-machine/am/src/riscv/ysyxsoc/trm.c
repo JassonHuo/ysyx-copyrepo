@@ -28,9 +28,11 @@ void data_copy()
   if((uintptr_t)_text_start != (uintptr_t)_text_load_start)
 	memcpy(_text_start, _text_load_start, (size_t)_text_size);
   printf("code copy end\n");
+  /*
   if((uintptr_t)_rodata_start != (uintptr_t)_rodata_load_start)
 	memcpy(_rodata_start, _rodata_load_start, (size_t)_rodata_size);
   printf("read only data copy end\n");
+  */
 }
 
 void clear_bss()
@@ -70,7 +72,6 @@ void halt(int code) {
 }
 
 void _trm_init() {
-  printf("test\n");
   data_copy();
   clear_bss();
   uint8_t LCR = 0;

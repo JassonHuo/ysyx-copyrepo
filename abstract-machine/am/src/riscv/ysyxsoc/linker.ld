@@ -27,7 +27,7 @@ SECTIONS {
     *(.rodata*)
 	*(.srodata*)
 	_rodata_end = .;
-  } > sram AT > flash : rodata
+  } > flash AT > flash : rodata
   _rodata_size = _rodata_end - _rodata_start;
   _rodata_load_start = LOADADDR(.rodata);
   .data : {
