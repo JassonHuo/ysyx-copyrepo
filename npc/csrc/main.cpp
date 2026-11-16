@@ -250,6 +250,7 @@ void init_file(char *args)
 void init_batch_mode(char *args)
 {
 //  int batch_mode_open();
+  printf("test\n");
   batch_mode_open();
 }
 
