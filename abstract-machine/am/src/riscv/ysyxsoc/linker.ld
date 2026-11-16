@@ -36,7 +36,7 @@ SECTIONS {
 	*(.sdata)
 	*(.sdata*)
 	_data_end = .;
-  } > psram AT > flash : data
+  } > sram AT > flash : data
   _data_load_start = LOADADDR(.data);
   _data_size = _data_end - _data_start;
   edata = .;
