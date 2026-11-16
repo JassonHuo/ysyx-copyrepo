@@ -645,7 +645,6 @@ int main(int argc, char** argv) {
   for(int p = 0; p < 0x1000; p += 4)
 	*(volatile uint32_t*)(flash + p) = p + 0x30000000;
 	*/
-  printf("test\n");
 
   for(int i = 0; i < 10; i ++)
   {
