@@ -224,8 +224,8 @@ void read_arg(int argc, char **args)
   printf("test1\n");
 		arg_table[j].init(arg_arr);
 		free(arg_arr);
-		i += arg_table[j].arg_num;
   printf("test2\n");
+		i += arg_table[j].arg_num;
 		break;
 	  }
 	}
