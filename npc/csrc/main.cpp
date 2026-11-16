@@ -637,6 +637,7 @@ int main(int argc, char** argv) {
 
   read_arg(argc, argv);
   init_disasm();
+  printf("test\n");
 
   top->reset = 1;
 
