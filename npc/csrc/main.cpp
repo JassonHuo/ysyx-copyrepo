@@ -636,8 +636,8 @@ int main(int argc, char** argv) {
   printf(BLUE "Open device rtc at [0x10000048, 0x1000004f]" RESET "\n");
 
   read_arg(argc, argv);
-  init_disasm();
   printf("test\n");
+  init_disasm();
 
   top->reset = 1;
 
