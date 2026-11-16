@@ -198,6 +198,7 @@ void read_arg(int argc, char **args)
 	printf("Arg num Error\n");
 	exit(1);
   }
+  printf("test\n");
   for(int i = 1; i < argc; i++)
   {
 	/*
@@ -635,7 +636,6 @@ int main(int argc, char** argv) {
   printf(BLUE "Open device serial at [0x10000000, 0x10000004]" RESET "\n");
   printf(BLUE "Open device rtc at [0x10000048, 0x1000004f]" RESET "\n");
 
-  printf("test\n");
   read_arg(argc, argv);
   init_disasm();
 
