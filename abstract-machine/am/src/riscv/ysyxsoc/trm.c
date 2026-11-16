@@ -22,12 +22,15 @@ extern char _rodata_load_start[];
 
 void data_copy()
 {
+  
   if((uintptr_t)_data_start != (uintptr_t)_data_load_start)
 	memcpy(_data_start, _data_load_start, (size_t)_data_size);
   printf("data copy end\n");
+  /*
   if((uintptr_t)_text_start != (uintptr_t)_text_load_start)
 	memcpy(_text_start, _text_load_start, (size_t)_text_size);
   printf("code copy end\n");
+  */
   /*
   if((uintptr_t)_rodata_start != (uintptr_t)_rodata_load_start)
 	memcpy(_rodata_start, _rodata_load_start, (size_t)_rodata_size);
