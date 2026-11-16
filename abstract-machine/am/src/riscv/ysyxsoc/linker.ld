@@ -13,9 +13,13 @@ SECTIONS {
   . = _pmem_start + _entry_offset;
   . = ORIGIN(flash);
   .text : {
+	_text_start = .;
     *(entry)
     *(.text*)
-  } > flash AT > flash : text
+	_text_end = .;
+  } > sram AT > flash : text
+  _text_load_start = LOADADDR(.text);
+  _text_size = _text_end - _text_start;
   etext = .;
   _etext = .;
   .rodata : {
