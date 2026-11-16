@@ -250,6 +250,7 @@ void init_batch_mode(char *args)
 {
 //  int batch_mode_open();
   printf("test\n");
+  fflush(stdout);
   batch_mode_open();
 }
 
