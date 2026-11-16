@@ -221,9 +221,7 @@ void read_arg(int argc, char **args)
 //		  printf("%d\n", k);
 		  p += sprintf(arg_arr, "%s,", args[k]);
 		}
-  printf("test1\n");
 		arg_table[j].init(arg_arr);
-  printf("test2\n");
 		free(arg_arr);
 		i += arg_table[j].arg_num;
 		break;
@@ -249,7 +247,6 @@ void init_file(char *args)
 void init_batch_mode(char *args)
 {
 //  int batch_mode_open();
-  printf("test\n");
   fflush(stdout);
   batch_mode_open();
 }

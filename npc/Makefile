@@ -60,8 +60,8 @@ CXXFLAGS += -O0 -g
 #CXXFLAGS += -DCONFIG_MEMDIFFTEST
 CXXFLAGS += -DCONFIG_WAVE
 
-CXXFLAGS += -fsanitize=address
-LDFLAGS += -fsanitize=address
+//CXXFLAGS += -fsanitize=address
+//LDFLAGS += -fsanitize=address
 
 LDFLAGS += -lreadline -g
 
