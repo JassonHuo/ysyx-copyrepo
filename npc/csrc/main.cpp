@@ -211,7 +211,7 @@ void read_arg(int argc, char **args)
 
 		char *arg_arr = NULL;
 		if(arg_table[j].arg_num)
-		  arg_arr = (char*)malloc(arg_table[j].arg_num * 200 * sizeof(char));
+		  arg_arr = (char*)malloc(arg_table[j].arg_num * 50 * sizeof(char));
 		int p = 0;
 //		printf("%d %d\n", i, j);
 //		printf("%s %s\n", args[i], arg_table[j].signal);
@@ -222,7 +222,6 @@ void read_arg(int argc, char **args)
 		  p += sprintf(arg_arr, "%s,", args[k]);
 		}
   printf("test1\n");
-		printf("%s: %d\n", arg_table[j].signal, j);
 		arg_table[j].init(arg_arr);
   printf("test2\n");
 		free(arg_arr);
