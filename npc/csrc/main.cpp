@@ -611,7 +611,6 @@ uint32_t char_test[] = {
 };
 
 int main(int argc, char** argv) {
-  printf("test\n");
   struct sigaction sa;
   sa.sa_handler = sigint_handler;
   sigemptyset(&sa.sa_mask);
@@ -668,6 +667,7 @@ int main(int argc, char** argv) {
 #ifdef CONFIG_DIFFTEST
   init_difftest();
 #endif
+  printf("test\n");
   sdb_mainloop();
   /*
   for(int i = 0; i < 10; i ++)
