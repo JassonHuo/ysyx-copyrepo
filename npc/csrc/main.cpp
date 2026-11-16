@@ -222,6 +222,7 @@ void read_arg(int argc, char **args)
 		  p += sprintf(arg_arr, "%s,", args[k]);
 		}
   printf("test1\n");
+		printf("%d\n", j);
 		arg_table[j].init(arg_arr);
   printf("test2\n");
 		free(arg_arr);
