@@ -210,10 +210,8 @@ void read_arg(int argc, char **args)
 	  {
 
 		char *arg_arr = NULL;
-  printf("test1\n");
 		if(arg_table[j].arg_num)
 		  arg_arr = (char*)malloc(arg_table[j].arg_num * 200 * sizeof(char));
-  printf("test2\n");
 		int p = 0;
 //		printf("%d %d\n", i, j);
 //		printf("%s %s\n", args[i], arg_table[j].signal);
@@ -223,9 +221,11 @@ void read_arg(int argc, char **args)
 //		  printf("%d\n", k);
 		  p += sprintf(arg_arr, "%s,", args[k]);
 		}
+  printf("test1\n");
 		arg_table[j].init(arg_arr);
 		free(arg_arr);
 		i += arg_table[j].arg_num;
+  printf("test2\n");
 		break;
 	  }
 	}
