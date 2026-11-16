@@ -611,6 +611,7 @@ uint32_t char_test[] = {
 };
 
 int main(int argc, char** argv) {
+  printf("test\n");
   struct sigaction sa;
   sa.sa_handler = sigint_handler;
   sigemptyset(&sa.sa_mask);
