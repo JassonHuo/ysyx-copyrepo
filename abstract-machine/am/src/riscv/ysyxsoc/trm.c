@@ -15,6 +15,10 @@ extern char _text_start[];
 extern char _text_end[];
 extern char _text_size[];
 extern char _text_load_start[];
+extern char _rodata_start[];
+extern char _rodata_end[];
+extern char _rodata_size[];
+extern char _rodata_load_start[];
 
 void data_copy()
 {
@@ -22,6 +26,8 @@ void data_copy()
 	memcpy(_data_start, _data_load_start, (size_t)_data_size);
   if((uintptr_t)_text_start != (uintptr_t)_text_load_start)
 	memcpy(_text_start, _text_load_start, (size_t)_text_size);
+  if((uintptr_t)_rodata_start != (uintptr_t)_rodata_load_start)
+	memcpy(_rodata_start, _rodata_load_start, (size_t)_rodata_size);
 }
 
 void clear_bss()
