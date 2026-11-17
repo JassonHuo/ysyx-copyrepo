@@ -1,5 +1,5 @@
 ENTRY(_start)
-PHDRS { text PT_LOAD; data PT_LOAD; bss PT_LOAD; rodata PT_LOAD;}
+PHDRS { text PT_LOAD; data PT_LOAD; bss PT_LOAD; rodata PT_LOAD; entry PT_LOAD;}
 
 MEMORY {
   mrom : ORIGIN = 0x20000000, LENGTH = 4K
@@ -13,7 +13,8 @@ SECTIONS {
   . = _pmem_start + _entry_offset;
   entry : {
 	*(entry)
-  } > flash AT > flash
+  } > flash AT > flash : entry
+
   . = ORIGIN(sram);
   .text : {
 	_text_start = .;
