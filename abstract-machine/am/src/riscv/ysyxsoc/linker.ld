@@ -53,7 +53,7 @@ SECTIONS {
 	*(COMMON)
 	_bss_end = .;
   } > sram : bss
-  . = _bss_end;
+  _bss_size = _bss_end - _bss_start;
 /*  . = ORIGIN(sram);*/
   end = .;
   _end = .;

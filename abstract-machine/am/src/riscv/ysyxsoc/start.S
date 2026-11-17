@@ -16,6 +16,16 @@ loop\@:
 out\@:
 .endm
 
+.macro clear
+  beq a2, x0, out\@
+loop\@:
+  sw x0, 0(a1)
+  addi a1, a1, 4
+  addi a2, a2, -4
+  bne a2, x0, loop\@
+out\@:
+.endm
+
 
 _start:
   mv s0, zero
@@ -35,6 +45,9 @@ _start:
   la a1, _rodata_start
   la a2, _rodata_size
   load
+
+  la a1, _bss_start
+  la a2, _bss_size
 
   call _trm_init
 
