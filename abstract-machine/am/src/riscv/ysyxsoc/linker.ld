@@ -50,7 +50,7 @@ SECTIONS {
 	_bss_end = .;
   } > sram : bss
   . = _bss_end;
-  . = ORIGIN(sram);
+/*  . = ORIGIN(sram);*/
   end = .;
   _end = .;
   /*
@@ -66,7 +66,8 @@ SECTIONS {
   _end = .;
   _heap_start = ALIGN(0x1000);
   */
-  . = _data_end;
+/*  . = _data_end;*/
+  . = ORIGIN(psram);
   _heap_start = ALIGN(0x1000);
   . = 0x803fffff;
   _heap_end = .;
