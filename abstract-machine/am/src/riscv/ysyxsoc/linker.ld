@@ -13,7 +13,7 @@ SECTIONS {
   . = _pmem_start + _entry_offset;
   entry : {
 	*(entry)
-  } > flash AT > flash : text
+  } > flash AT > flash
   . = ORIGIN(sram);
   .text : {
 	_text_start = .;
