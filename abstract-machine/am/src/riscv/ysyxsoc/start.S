@@ -5,6 +5,7 @@
 
 .macro load
   beq a0, a1, out\@
+  beq a2, x0, out\@
 loop\@:
   lw t0, 0(a0)
   sw t0, 0(a1)
