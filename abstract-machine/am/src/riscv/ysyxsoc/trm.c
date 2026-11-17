@@ -5,16 +5,20 @@
 
 extern char _heap_start;
 extern char _heap_end;
+
 extern char _data_start[];
 extern char _data_load_start[];
 extern char _data_end[];
 extern char _data_size[];
+
 extern char _bss_start[];
 extern char _bss_end[];
+
 extern char _text_start[];
 extern char _text_end[];
 extern char _text_size[];
 extern char _text_load_start[];
+
 extern char _rodata_start[];
 extern char _rodata_end[];
 extern char _rodata_size[];
@@ -71,8 +75,10 @@ void halt(int code) {
 }
 
 void _trm_init() {
+  /*
   data_copy();
   clear_bss();
+  */
   uint8_t LCR = 0;
   volatile uint8_t* base = (volatile uint8_t *)0x10000000;
   LCR = base[3];

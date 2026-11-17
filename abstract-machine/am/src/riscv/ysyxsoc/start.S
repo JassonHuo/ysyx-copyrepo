@@ -2,9 +2,39 @@
 .globl _start
 .type _start, @function
 
+
+.macro load
+  beq a0, a1, out\@
+loop\@:
+  lw t0, 0(a0)
+  sw t0, 0(a1)
+  addi a0, a0, 4
+  addi a1, a1, 4
+  addi a2, a2, -4
+  bne a2, x0, loop\@
+out\@:
+.endm
+
+
 _start:
   mv s0, zero
   la sp, _stack_pointer
+
+  la a0, _data_load_start
+  la a1, _data_start
+  la a2, _data_size
+  load
+
+  la a0, _text_load_start
+  la a1, _text_start
+  la a2, _text_size
+  load
+
+  la a0, _rodata_load_start
+  la a1, _rodata_start
+  la a2, _rodata_size
+  load
+
   call _trm_init
 
 .size _start, . - _start
