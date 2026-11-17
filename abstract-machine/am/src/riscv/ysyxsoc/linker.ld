@@ -11,10 +11,13 @@ MEMORY {
 SECTIONS {
   /* _pmem_start and _entry_offset are defined in LDFLAGS */
   . = _pmem_start + _entry_offset;
+  entry : {
+	*(.entry)
+  } > flash AT > flash : text
   . = ORIGIN(sram);
   .text : {
 	_text_start = .;
-    *(entry)
+/*    *(entry)*/
     *(.text*)
 	_text_end = .;
   } > sram AT > flash : text
