@@ -33,11 +33,6 @@ SECTIONS {
   } > psram AT > flash : data
   _rodata_load_start = LOADADDR(.rodata);
   _rodata_size = _rodata_end - _rodata_start;
-  /*
-  .data.extra : {
-	*(.data.extra)
-  } > psram AT > flash : data
-  */
   .data : {
 	_data_start = .;
 /*	*(.data.extra)*/
@@ -60,11 +55,6 @@ SECTIONS {
 	_bss_end = .;
   } > psram : bss
   _bss_size = _bss_end - _bss_start;
-  /*
-  .bss.extra : {
-	*(.bss.extra)
-  } > psram : bss
-  */
 /*  . = ORIGIN(sram);*/
   end = .;
   _end = .;
