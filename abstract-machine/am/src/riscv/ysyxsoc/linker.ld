@@ -66,7 +66,10 @@ SECTIONS {
     __am_apps_data_end = .;
     . = ALIGN(8);
 	_data_extra_end = .;
+	/*
   } > psram AT > flash : data
+  */
+ }
 
   _data_extra_load_start = LOADADDR(.data.extra);
   _data_extra_size = _data_extra_end - _data_extra_start;
@@ -92,7 +95,10 @@ SECTIONS {
     __am_apps_bss_end = .;
     . = ALIGN(8);
 	_bss_extra_end = .;
+	/*
   } > psram : bss
+  */
+  }
   _bss_extra_load_start = LOADADDR(.bss.extra);
   _bss_extra_size = _bss_extra_end - _bss_extra_start;
 
