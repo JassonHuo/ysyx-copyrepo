@@ -1,5 +1,5 @@
 ENTRY(_start)
-PHDRS { text PT_LOAD; data PT_LOAD; bss PT_LOAD; rodata PT_LOAD; entry PT_LOAD;}
+PHDRS { text PT_LOAD; data PT_LOAD; bss PT_LOAD; entry PT_LOAD;}
 
 MEMORY {
   mrom : ORIGIN = 0x20000000, LENGTH = 4K
@@ -30,7 +30,7 @@ SECTIONS {
   *(.rodata*)
   *(.srodata*)
   _rodata_end = .;
-  } > psram AT > flash : rodata
+  } > psram AT > flash : data
   _rodata_load_start = LOADADDR(.rodata);
   _rodata_size = _rodata_end - _rodata_start;
   .data : {
@@ -38,8 +38,10 @@ SECTIONS {
     *(.data*)
 	*(.sdata)
 	*(.sdata*)
-	*(.data.extra*)
 	_data_end = .;
+  } > psram AT > flash : data
+  .data.extra : {
+	*(.data.extra*)
   } > psram AT > flash : data
   _data_load_start = LOADADDR(.data);
   _data_size = _data_end - _data_start;
@@ -50,11 +52,13 @@ SECTIONS {
     *(.bss*)
     *(.sbss*)
     *(.scommon)
-	*(.bss.extra*)
 	*(COMMON)
 	_bss_end = .;
   } > psram : bss
   _bss_size = _bss_end - _bss_start;
+  .bss.extra : {
+	*(.bss.extra*)
+  } > psram : bss
 /*  . = ORIGIN(sram);*/
   end = .;
   _end = .;
