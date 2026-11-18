@@ -11,7 +11,7 @@ static csh handle;
 
 void init_disasm()
 {
-  void *dl_handle = dlopen("$NPC_HOME/capstone/repo/libcapstone.so.5", RTLD_LAZY);
+  void *dl_handle = dlopen("/home/jasonhuo/ysyx/ysyx-workbench/npc/capstone/repo/libcapstone.so.5", RTLD_LAZY);
   assert(dl_handle);
 
   cs_err (*cs_open_dl) (cs_arch arch, cs_mode mode, csh *handle) = NULL;
