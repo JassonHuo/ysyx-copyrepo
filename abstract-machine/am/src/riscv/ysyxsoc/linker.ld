@@ -40,7 +40,7 @@ SECTIONS {
   */
   .data : {
 	_data_start = .;
-	*(.data.extra)
+/*	*(.data.extra)*/
     *(.data*)
 	*(.sdata)
 	*(.sdata*)
@@ -52,7 +52,7 @@ SECTIONS {
   _data = .;
   .bss : {
 	_bss_start = .;
-	*(.bss.extra)
+/*	*(.bss.extra)*/
     *(.bss*)
     *(.sbss*)
     *(.scommon)
