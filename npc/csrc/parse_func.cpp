@@ -35,6 +35,7 @@ char *march_func(uint32_t addr)
 
 void init_elf(char *file_name)
 {
+#ifdef CONFIG_FTRACE
   file_name = strtok(file_name, ",");
   if(file_name == NULL)
   {
@@ -94,4 +95,5 @@ void init_elf(char *file_name)
 	  func_top++;
 	}
   }
+#endif
 }
