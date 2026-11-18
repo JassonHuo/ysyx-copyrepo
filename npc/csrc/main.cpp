@@ -21,7 +21,6 @@
 #include <signal.h>
 
 #define EBREAK 0x00100073 
-#define MEM_SIZE 134217727
 #define GREEN "\033[32m"
 #define RED "\033[31m"
 #define BLUE "\033[34m"
@@ -51,7 +50,7 @@
   for(int i = 0; i < layer; i ++) p += sprintf(tmp + p, "--");\
 }while(0)
 
-uint32_t mem[MEM_SIZE] = {0};
+uint32_t mem[0xfff] = {0};
 uint8_t flash[0x10000000] = {0};
 uint8_t psram[4 * 1024 * 1024] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
