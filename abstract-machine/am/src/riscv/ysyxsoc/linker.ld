@@ -60,8 +60,12 @@ SECTIONS {
   . = 0x803fffff;
   _heap_end = .;
 
-/*  . = ORIGIN(sram);*/
-  _stack_top = ALIGN(0x0f000000);
-/*  . = 0x0f001fff;*/
-  _stack_pointer = ALIGN(0x0f001fff);
+  /*
+  . = ORIGIN(sram);
+  _stack_top = ALIGN(0x1000);
+  . = 0x0f001fff;
+  _stack_pointer = ALIGN(0x1000);
+  */
+  _stack_top = 0x0f000000;
+  _stack_pointer = 0x0f001fff;
 }
