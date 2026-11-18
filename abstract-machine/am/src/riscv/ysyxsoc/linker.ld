@@ -37,6 +37,7 @@ SECTIONS {
   _erodata = .;
   .data : {
 	_data_start = .;
+	*(.data.extra)
     *(.data*)
 	*(.sdata)
 	*(.sdata*)
@@ -48,6 +49,7 @@ SECTIONS {
   _data = .;
   .bss : {
 	_bss_start = .;
+	*(.bss.extra)
     *(.bss*)
     *(.sbss*)
     *(.scommon)
