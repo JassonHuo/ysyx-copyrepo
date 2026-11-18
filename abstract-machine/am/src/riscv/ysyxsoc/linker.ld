@@ -42,6 +42,7 @@ SECTIONS {
   } > psram AT > flash : data
   .data.extra : {
 	*(.data.extra*)
+	*(.data.extra)
   } > psram AT > flash : data
   _data_load_start = LOADADDR(.data);
   _data_size = _data_end - _data_start;
@@ -58,6 +59,7 @@ SECTIONS {
   _bss_size = _bss_end - _bss_start;
   .bss.extra : {
 	*(.bss.extra*)
+	*(.bss.extra)
   } > psram : bss
 /*  . = ORIGIN(sram);*/
   end = .;
