@@ -15,13 +15,12 @@ SECTIONS {
 	*(entry)
   } > flash AT > flash : entry
 
-  . = ORIGIN(sram);
+  . = ORIGIN(psram);
   .text : {
 	_text_start = .;
-/*    *(entry)*/
     *(.text*)
 	_text_end = .;
-  } > sram AT > flash : text
+  } > psram AT > flash : text
   _text_load_start = LOADADDR(.text);
   _text_size = _text_end - _text_start;
   etext = .;
@@ -31,7 +30,7 @@ SECTIONS {
   *(.rodata*)
   *(.srodata*)
   _rodata_end = .;
-  } > sram AT > flash : rodata
+  } > psram AT > flash : rodata
   _rodata_load_start = LOADADDR(.rodata);
   _rodata_size = _rodata_end - _rodata_start;
   .data : {
@@ -40,7 +39,7 @@ SECTIONS {
 	*(.sdata)
 	*(.sdata*)
 	_data_end = .;
-  } > sram AT > flash : data
+  } > psram AT > flash : data
   _data_load_start = LOADADDR(.data);
   _data_size = _data_end - _data_start;
   edata = .;
@@ -52,27 +51,17 @@ SECTIONS {
     *(.scommon)
 	*(COMMON)
 	_bss_end = .;
-  } > sram : bss
+  } > psram : bss
   _bss_size = _bss_end - _bss_start;
 /*  . = ORIGIN(sram);*/
   end = .;
   _end = .;
-  /*
-  _heap_start = ALIGN(0x1000);
-  . = _heap_start + 0x800;
-  _heap_end = .;
-  */
-  _stack_top = ALIGN(0x1000);
-  . = 0x0f001fff;
-  _stack_pointer = ALIGN(0x1000);
-  /*
-  end = .;
-  _end = .;
-  _heap_start = ALIGN(0x1000);
-  */
-/*  . = _data_end;*/
-  . = ORIGIN(psram);
   _heap_start = ALIGN(0x1000);
   . = 0x803fffff;
   _heap_end = .;
+
+  . = ORIGIN(sram);
+  _stack_top = ALIGN(0x1000);
+  . = 0x0f001fff;
+  _stack_pointer = ALIGN(0x1000);
 }
