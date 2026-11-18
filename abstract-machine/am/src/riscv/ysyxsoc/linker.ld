@@ -82,7 +82,7 @@ SECTIONS {
   _data_size = _data_end - _data_start;
   edata = .;
   _data = .;
-  .bss.extra : {
+  .bss.extra (NOLOAD) : {
 	_bss_extra_start = .;
     . = ALIGN(8);
     __am_apps_bss_start = .;
@@ -96,7 +96,7 @@ SECTIONS {
   _bss_extra_load_start = LOADADDR(.bss.extra);
   _bss_extra_size = _bss_extra_end - _bss_extra_start;
 
-  .bss : {
+  .bss (NOLOAD): {
 	_bss_start = .;
     *(.bss*)
     *(.sbss*)
