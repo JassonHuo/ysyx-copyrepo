@@ -38,7 +38,6 @@ SECTIONS {
 
   .data.extra : {
 	_data_extra_start = .;
-  /* section information for finsh shell */
 	__fsymtab_start = .;
     KEEP(*(FSymTab))
     __fsymtab_end = .;
@@ -48,7 +47,6 @@ SECTIONS {
     __vsymtab_end = .;
     . = ALIGN(8);
 
-    /* section information for initial. */
     . = ALIGN(8);
     __rt_init_start = .;
     KEEP(*(SORT(.rti_fn*)))

@@ -54,7 +54,7 @@ _start:
   la a0,  _bss_extra_load_start
   la a1, _bss_extra_start
   la a2, _bss_extra_size
-  load
+  clear
 
   la a1, _bss_start
   la a2, _bss_size
