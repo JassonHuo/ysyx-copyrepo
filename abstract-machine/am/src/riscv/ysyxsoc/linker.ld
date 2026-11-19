@@ -69,6 +69,7 @@ SECTIONS {
   _data_extra_load_start = LOADADDR(.data.extra);
   _data_extra_size = _data_extra_end - _data_extra_start;
 
+    . = ALIGN(8);
   .data : {
 	_data_start = .;
     *(.data*)
@@ -80,6 +81,8 @@ SECTIONS {
   _data_size = _data_end - _data_start;
   edata = .;
   _data = .;
+
+  . = ALIGN(8);
   .bss.extra (NOLOAD) : {
 	_bss_extra_start = .;
     . = ALIGN(8);
@@ -94,6 +97,7 @@ SECTIONS {
   _bss_extra_load_start = LOADADDR(.bss.extra);
   _bss_extra_size = _bss_extra_end - _bss_extra_start;
 
+  . = ALIGN(8);
   .bss (NOLOAD): {
 	_bss_start = .;
     *(.bss*)
