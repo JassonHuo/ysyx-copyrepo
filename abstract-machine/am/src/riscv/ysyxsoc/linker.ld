@@ -36,6 +36,7 @@ SECTIONS {
   erodata = .;
   _erodata = .;
 
+  /*
   .data.extra : {
 	_data_extra_start = .;
 	__fsymtab_start = .;
@@ -68,6 +69,7 @@ SECTIONS {
 
   _data_extra_load_start = LOADADDR(.data.extra);
   _data_extra_size = _data_extra_end - _data_extra_start;
+  */
 
     . = ALIGN(8);
   .data : {
@@ -82,6 +84,7 @@ SECTIONS {
   edata = .;
   _data = .;
 
+  /*
   . = ALIGN(8);
   .bss.extra (NOLOAD) : {
 	_bss_extra_start = .;
@@ -96,6 +99,7 @@ SECTIONS {
   } > psram : bss
   _bss_extra_load_start = LOADADDR(.bss.extra);
   _bss_extra_size = _bss_extra_end - _bss_extra_start;
+  */
 
   . = ALIGN(8);
   .bss (NOLOAD): {

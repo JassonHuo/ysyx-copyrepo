@@ -46,15 +46,15 @@ _start:
   la a2, _rodata_size
   load
 
-  la a0,  _data_extra_load_start
-  la a1, _data_extra_start
-  la a2, _data_extra_size
-  load
+  #la a0,  _data_extra_load_start
+  #la a1, _data_extra_start
+  #la a2, _data_extra_size
+  #load
 
-  la a0,  _bss_extra_load_start
-  la a1, _bss_extra_start
-  la a2, _bss_extra_size
-  clear
+  #la a0,  _bss_extra_load_start
+  #la a1, _bss_extra_start
+  #la a2, _bss_extra_size
+  #clear
 
   la a1, _bss_start
   la a2, _bss_size
