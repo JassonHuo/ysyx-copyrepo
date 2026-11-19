@@ -93,6 +93,10 @@ void init_elf(char *file_name)
 	  FUNC_table[func_top].name[tmp_pos] = '\0';
 //	  printf("%s\n", FUNC_table[func_top].name);
 	  func_top++;
+	  if(func_top >= 100)
+	  {
+		printf("[%s %s] %d: Function num out of range, break!!\n", __FILE__, __func__, __LINE__);
+	  }
 	}
   }
 #endif
