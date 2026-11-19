@@ -1,5 +1,9 @@
 ENTRY(_start)
-PHDRS { text PT_LOAD; data PT_LOAD; bss PT_LOAD; entry PT_LOAD;}
+PHDRS { text PT_LOAD; 
+		data PT_LOAD; 
+		bss PT_LOAD; 
+		entry PT_LOAD; 
+		ssbl PT_LOAD;}
 
 MEMORY {
   mrom : ORIGIN = 0x20000000, LENGTH = 4K
@@ -156,6 +160,14 @@ SECTIONS {
   _heap_end = .;
 
   . = ORIGIN(sram);
+  ssbl : {
+	_ssbl_start = .;
+	*(ssbl)
+	_ssbl_end = .;
+  } > sram AT > flash : ssbl
+  _ssbl_size = _ssbl_end - _ssbl_start;
+  _ssbl_load_start = LOADADDR(ssbl);
+
   _stack_top = ALIGN(0x1000);
   . = 0x0f001fff;
   _stack_pointer = ALIGN(0x1000);

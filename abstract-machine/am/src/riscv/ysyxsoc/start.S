@@ -31,6 +31,23 @@ _start:
   mv s0, zero
   la sp, _stack_pointer
 
+  la a0, _ssbl_load_start
+  la a1, _ssbl_start
+  la a2, _ssbl_size
+  load
+  #jal ra, _ssbl
+  call _ssbl
+
+  call _trm_init
+
+.size _start, . - _start
+
+
+.section ssbl, "ax"
+.globl _ssbl
+.type _ssbl, @function
+
+_ssbl:
   la a0, _data_load_start
   la a1, _data_start
   la a2, _data_size
@@ -46,20 +63,10 @@ _start:
   la a2, _rodata_size
   load
 
-  #la a0,  _data_extra_load_start
-  #la a1, _data_extra_start
-  #la a2, _data_extra_size
-  #load
-
-  #la a0,  _bss_extra_load_start
-  #la a1, _bss_extra_start
-  #la a2, _bss_extra_size
-  #clear
-
   la a1, _bss_start
   la a2, _bss_size
   clear
 
-  call _trm_init
+  ret
 
-.size _start, . - _start
+.size _ssbl, . - _ssbl
