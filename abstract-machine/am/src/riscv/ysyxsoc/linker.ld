@@ -1,9 +1,11 @@
 ENTRY(_start)
-PHDRS { text PT_LOAD; 
-		data PT_LOAD; 
-		bss PT_LOAD; 
-		entry PT_LOAD; 
-		ssbl PT_LOAD;}
+PHDRS { 
+  text PT_LOAD; 
+  data PT_LOAD; 
+  bss PT_LOAD; 
+  entry PT_LOAD; 
+  ssbl PT_LOAD;
+}
 
 MEMORY {
   mrom : ORIGIN = 0x20000000, LENGTH = 4K
@@ -23,6 +25,7 @@ SECTIONS {
   .text : {
 	_text_start = .;
     *(.text*)
+	. = ALIGN(0x1000);
 	_text_end = .;
   } > psram AT > flash : text
   _text_load_start = LOADADDR(.text);
@@ -33,6 +36,7 @@ SECTIONS {
 	_rodata_start = .;
 	*(.rodata*)
 	*(.srodata*)
+	. = ALIGN(0x1000);
 	_rodata_end = .;
   } > psram AT > flash : data
   _rodata_load_start = LOADADDR(.rodata);
@@ -109,6 +113,7 @@ SECTIONS {
     *(.data*)
 	*(.sdata)
 	*(.sdata*)
+	. = ALIGN(0x1000);
 	_data_end = .;
   } > psram AT > flash : data
   _data_load_start = LOADADDR(.data);
@@ -149,6 +154,7 @@ SECTIONS {
     *(.sbss*)
     *(.scommon)
 	*(COMMON)
+	. = ALIGN(0x1000);
 	_bss_end = .;
   } > psram : bss
   _bss_size = _bss_end - _bss_start;
@@ -163,6 +169,7 @@ SECTIONS {
   ssbl : {
 	_ssbl_start = .;
 	*(ssbl)
+	. = ALIGN(0x1000);
 	_ssbl_end = .;
   } > sram AT > flash : ssbl
   _ssbl_size = _ssbl_end - _ssbl_start;
