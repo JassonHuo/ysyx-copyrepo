@@ -6,6 +6,7 @@
 extern char _heap_start;
 extern char _heap_end;
 
+/*
 extern char _data_start[];
 extern char _data_load_start[];
 extern char _data_end[];
@@ -44,6 +45,7 @@ void clear_bss()
   for(p = _bss_start; p <= _bss_end; p ++)
 	*p = 0;
 }
+*/
 
 int main(const char *args);
 
