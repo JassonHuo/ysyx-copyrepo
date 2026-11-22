@@ -399,7 +399,7 @@ extern "C" void psram_write(int addr, int data)
 
 extern "C" int sdram_read(int addr)
 {
-  uint32_t read_num = (uint32_t)(*(sdram + addr));
+  uint32_t read_num = (uint32_t)sdram[addr];
 //  printf("read data: %08x from %08x\n", read_num, addr);
   return read_num;
 }
@@ -407,7 +407,7 @@ extern "C" int sdram_read(int addr)
 extern "C" void sdram_write(int addr, int data)
 {
 //  printf("write data: %08x at %08x\n", data, addr);
-  sdram[addr] = (uint8_t)data;
+  sdram[addr] = (uint16_t)data;
 }
 
 extern "C" void do_quitcheck()
