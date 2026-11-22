@@ -691,7 +691,8 @@ int main(int argc, char** argv) {
 	printf("%08x\n", psram[i]);
 	*/
   delete top;
-  printf("%04x\n", sdram[0]);
+  for(int i = 0; i < 5; i ++)
+	printf("%04x\n", sdram[i]);
 #ifdef CONFIG_FTRACE
   display_fb();
 #endif
