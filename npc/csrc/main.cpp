@@ -53,6 +53,7 @@
 uint32_t mem[0xfff] = {0};
 uint8_t flash[0x10000000] = {0};
 uint8_t psram[4 * 1024 * 1024] = {0};
+uint16_t sdram[8192 * 512] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
 //static TOP_NAME *top = new TOP_NAME;
 static VysyxSoCFull *top = new VysyxSoCFull;
@@ -394,6 +395,19 @@ extern "C" void psram_write(int addr, int data)
 {
 //  printf("write data: %08x at %08x\n", data, addr);
   psram[addr] = (uint8_t)data;
+}
+
+extern "C" int sdram_read(int addr)
+{
+  uint32_t read_num = (uint32_t)(*(sdram + addr));
+//  printf("read data: %08x from %08x\n", read_num, addr);
+  return read_num;
+}
+
+extern "C" void sdram_write(int addr, int data)
+{
+//  printf("write data: %08x at %08x\n", data, addr);
+  sdram[addr] = (uint8_t)data;
 }
 
 extern "C" void do_quitcheck()
