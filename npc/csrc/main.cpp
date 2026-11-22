@@ -400,13 +400,13 @@ extern "C" void psram_write(int addr, int data)
 extern "C" int sdram_read(int addr)
 {
   uint32_t read_num = (uint32_t)sdram[addr];
-//  printf("read data: %08x from %08x\n", read_num, addr);
+  printf("read data: %08x from %08x\n", read_num, addr);
   return read_num;
 }
 
 extern "C" void sdram_write(int addr, int data, int mask)
 {
-//  printf("write data: %08x at %08x\n", data, addr);
+  printf("write data: %08x at %08x\n", data, addr);
   uint16_t local_mask = 0;
   for(int i = 0; i < 8; i ++)
   {
