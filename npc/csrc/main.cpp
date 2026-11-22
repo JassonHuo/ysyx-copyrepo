@@ -405,17 +405,11 @@ extern "C" int sdram_read(int addr)
 
 extern "C" void sdram_write(int addr, int data, int mask)
 {
+  uint16_t dqm = (uint16_t)(mask & 0x3);
   uint16_t local_mask = 0;
-  for(int i = 0; i < 8; i ++)
-  {
-	local_mask |= ~((mask >> 1) % 2);
-	local_mask <<= 1;
-  }
-  for(int i = 0; i < 8; i ++)
-  {
-	local_mask |= ~(mask % 2);
-	local_mask <<= 1;
-  }
+  if((dqm & 0x1) == 0) local_mask |= 0x00FF;
+  if((dqm & 0x2) == 0) local_mask |= 0xFF00;
+
   uint16_t tmp = sdram[addr];
   sdram[addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
 }
