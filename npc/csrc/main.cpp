@@ -409,9 +409,9 @@ extern "C" void sdram_write(int addr, int data, int mask)
   uint16_t local_mask = 0;
   if((dqm & 0x1) == 0) local_mask |= 0x00FF;
   if((dqm & 0x2) == 0) local_mask |= 0xFF00;
-
   uint16_t tmp = sdram[addr];
   sdram[addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
+  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
 }
 
 extern "C" void do_quitcheck()
