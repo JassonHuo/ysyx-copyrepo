@@ -408,12 +408,12 @@ extern "C" void sdram_write(int addr, int data, int mask)
   uint16_t local_mask = 0;
   for(int i = 0; i < 8; i ++)
   {
-	local_mask |= ((mask >> 1) % 2);
+	local_mask |= ~((mask >> 1) % 2);
 	local_mask <<= 1;
   }
   for(int i = 0; i < 8; i ++)
   {
-	local_mask |= (mask % 2);
+	local_mask |= ~(mask % 2);
 	local_mask <<= 1;
   }
   uint16_t tmp = sdram[addr];
