@@ -400,6 +400,7 @@ extern "C" void psram_write(int addr, int data)
 extern "C" int sdram_read(int addr)
 {
   uint32_t read_num = (uint32_t)sdram[addr];
+  printf("addr %08x: %08x\n", addr, read_num);
   return read_num;
 }
 
@@ -411,7 +412,7 @@ extern "C" void sdram_write(int addr, int data, int mask)
   if((dqm & 0x2) == 0) local_mask |= 0xFF00;
   uint16_t tmp = sdram[addr];
   sdram[addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
-  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
+//  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
 }
 
 extern "C" void do_quitcheck()
