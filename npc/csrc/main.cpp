@@ -404,10 +404,22 @@ extern "C" int sdram_read(int addr)
   return read_num;
 }
 
-extern "C" void sdram_write(int addr, int data)
+extern "C" void sdram_write(int addr, int data, int mask)
 {
 //  printf("write data: %08x at %08x\n", data, addr);
-  sdram[addr] = (uint16_t)data;
+  uint16_t local_mask = 0;
+  for(int i = 0; i < 8; i ++)
+  {
+	local_mask |= ((mask >> 1) % 2);
+	local_mask <<= 1;
+  }
+  for(int i = 0; i < 8; i ++)
+  {
+	local_mask |= (mask % 2);
+	local_mask <<= 1;
+  }
+  uint16_t tmp = sdram[addr];
+  sdram[addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
 }
 
 extern "C" void do_quitcheck()
