@@ -28,7 +28,7 @@ SECTIONS {
     *(.text*)
 	. = ALIGN(0x1000);
 	_text_end = .;
-  } > sdram AT > flash : text
+  } > flash AT > flash : text
   _text_load_start = LOADADDR(.text);
   _text_size = _text_end - _text_start;
   etext = .;
