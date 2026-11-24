@@ -109,8 +109,10 @@ SECTIONS {
 /*  . = ORIGIN(sram);*/
   end = .;
   _end = .;
+  . = ORIGIN(psram);
   _heap_start = ALIGN(0x1000);
-  . = _heap_start + 1024 * 100;
+  . = 0x803fffff;
+  . = ALIGN(0x1000);
   _heap_end = .;
 
   . = ORIGIN(sram);
