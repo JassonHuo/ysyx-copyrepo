@@ -63,6 +63,7 @@ static struct timeval tv;
 static uint8_t *serial_base = NULL;
 static uint64_t start_time;
 static uint32_t before_pc;
+static bool done = false;
 
 void sdb_mainloop();
 char *march_func(uint32_t addr);
@@ -438,6 +439,11 @@ extern "C" void npc_abort()
   NPC_state = NPC_ABORT;
 }
 
+extern "C" void out_done(svLogic npc_done)
+{
+  done = npc_done;
+}
+
 uint32_t hex2num(std::string &hex)
 {
   return std::stoul(hex, nullptr, 16);
@@ -497,7 +503,6 @@ uint32_t c_get_Csr(int idx)
 	return 0;
 }
 
-
 void run_cycle(uint64_t n)
 {
   bool output_pc = false;
@@ -519,7 +524,8 @@ void run_cycle(uint64_t n)
 	for(int i = 3; i >= 0; i --)
 	  p += sprintf(inst_str + strlen(inst_str), "%02x ", inst[i]);
 	sprintf(tmp, "\t%s", inst_str);
-	if(top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done)
+//	if(top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done)
+	if(done)
 	  ib_inQue(tmp);
 	if(output_pc)
 	  printf("%s\n", inst_str);
@@ -603,10 +609,10 @@ void run_cycle(uint64_t n)
 	tfp->flush();
 #endif
 #ifdef CONFIG_DIFFTEST
-	static bool done;
+//	static bool done;
 	static bool pre_done;
 	pre_done = done;
-	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
+//	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
 	if(pre_done & ~done)
 	  difftest_step();
 #endif

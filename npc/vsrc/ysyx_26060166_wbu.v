@@ -1,3 +1,7 @@
+`ifdef VERILATOR
+  import "DPI-C" function void out_done(input npc_done);
+`endif
+
 `include "global.vh"
 module ysyx_26060166_wbu(
   input clk,
@@ -65,6 +69,9 @@ module ysyx_26060166_wbu(
         else begin
           state <= next_state;
         end
+`ifdef VERILATOR
+		out_done(done);
+`endif
   end
 
   assign ready_pre = valid_pre;
