@@ -110,7 +110,7 @@ SECTIONS {
   end = .;
   _end = .;
   _heap_start = ALIGN(0x1000);
-  . = 0x803fffff;
+  . = _heap_start + 1024 * 100;
   _heap_end = .;
 
   . = ORIGIN(sram);
