@@ -22,13 +22,13 @@ SECTIONS {
 	*(entry)
   } > flash AT > flash : entry
 
-  . = ORIGIN(psram);
+  . = ORIGIN(sdram);
   .text : {
 	_text_start = .;
     *(.text*)
 	. = ALIGN(0x1000);
 	_text_end = .;
-  } > psram AT > flash : text
+  } > sdram AT > flash : text
   _text_load_start = LOADADDR(.text);
   _text_size = _text_end - _text_start;
   etext = .;
@@ -39,7 +39,7 @@ SECTIONS {
 	*(.srodata*)
 	. = ALIGN(0x1000);
 	_rodata_end = .;
-  } > psram AT > flash : data
+  } > sdram AT > flash : data
   _rodata_load_start = LOADADDR(.rodata);
   _rodata_size = _rodata_end - _rodata_start;
   erodata = .;
@@ -81,7 +81,7 @@ SECTIONS {
 	*(.sdata*)
 	. = ALIGN(0x1000);
 	_data_end = .;
-  } > psram AT > flash : data
+  } > sdram AT > flash : data
   _data_load_start = LOADADDR(.data);
   _data_size = _data_end - _data_start;
   edata = .;
@@ -104,7 +104,7 @@ SECTIONS {
 	*(COMMON)
 	. = ALIGN(0x1000);
 	_bss_end = .;
-  } > psram : bss
+  } > sdram : bss
   _bss_size = _bss_end - _bss_start;
 /*  . = ORIGIN(sram);*/
   end = .;
