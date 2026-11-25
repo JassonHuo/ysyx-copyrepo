@@ -53,7 +53,7 @@
 uint32_t mem[0xfff] = {0};
 uint8_t flash[0x10000000] = {0};
 uint8_t psram[4 * 1024 * 1024] = {0};
-uint16_t sdram[4 * 8192 * 512] = {0};
+uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
 //static VysyxSoCFull *top = new VysyxSoCFull;
@@ -398,21 +398,21 @@ extern "C" void psram_write(int addr, int data)
   psram[addr] = (uint8_t)data;
 }
 
-extern "C" int sdram_read(int addr)
+extern "C" int sdram_read(int addr, int chip_no)
 {
-  uint32_t read_num = (uint32_t)sdram[addr];
+  uint32_t read_num = (uint32_t)sdram[chip_no * addr];
 //  printf("addr %08x: %08x\n", addr, read_num);
   return read_num;
 }
 
-extern "C" void sdram_write(int addr, int data, int mask)
+extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
 {
   uint16_t dqm = (uint16_t)(mask & 0x3);
   uint16_t local_mask = 0;
   if((dqm & 0x1) == 0) local_mask |= 0x00FF;
   if((dqm & 0x2) == 0) local_mask |= 0xFF00;
-  uint16_t tmp = sdram[addr];
-  sdram[addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
+  uint16_t tmp = sdram[addr * chip_no];
+  sdram[addr * chip_no] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
 //  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
 }
 
