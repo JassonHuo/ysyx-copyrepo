@@ -707,8 +707,8 @@ int main(int argc, char** argv) {
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();
-  printf("%04x\n", sdram[0]);
-  printf("%04x\n", sdram[1 * 8192 * 512]);
+//  printf("%04x\n", sdram[0]);
+ // printf("%04x\n", sdram[1 * 8192 * 512]);
 //  return c_get_Reg(10);
   return (NPC_state == NPC_ABORT | c_get_Reg(10));
 }
