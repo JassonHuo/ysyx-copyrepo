@@ -400,7 +400,7 @@ extern "C" void psram_write(int addr, int data)
 
 extern "C" int sdram_read(int addr, int chip_no)
 {
-  uint32_t read_num = (uint32_t)sdram[chip_no * addr];
+  uint32_t read_num = (uint32_t)sdram[chip_no * 8192 * 512 + addr];
 //  printf("addr %08x: %08x\n", addr, read_num);
   return read_num;
 }
@@ -411,8 +411,8 @@ extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
   uint16_t local_mask = 0;
   if((dqm & 0x1) == 0) local_mask |= 0x00FF;
   if((dqm & 0x2) == 0) local_mask |= 0xFF00;
-  uint16_t tmp = sdram[addr * chip_no];
-  sdram[addr * chip_no] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
+  uint16_t tmp = sdram[chip_no * 8192 * 512 + addr];
+  sdram[chip_no * 8192 * 512 + addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
 //  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
 }
 
