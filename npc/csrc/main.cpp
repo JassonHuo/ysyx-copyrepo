@@ -19,9 +19,9 @@
 //#include "Vtop___024root.h"
 #include "VysyxSoCFull___024root.h"
 #include <signal.h>
+#include <nvboard.h>
 
 #define EBREAK 0x00100073 
-#define MEM_SIZE 134217727
 #define GREEN "\033[32m"
 #define RED "\033[31m"
 #define BLUE "\033[34m"
@@ -51,16 +51,21 @@
   for(int i = 0; i < layer; i ++) p += sprintf(tmp + p, "--");\
 }while(0)
 
-uint32_t mem[MEM_SIZE] = {0};
+uint32_t mem[0xfff] = {0};
 uint8_t flash[0x10000000] = {0};
+uint8_t psram[4 * 1024 * 1024] = {0};
+uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
+void nvboard_bind_all_pins(TOP_NAME *top);
+//static VysyxSoCFull *top = new VysyxSoCFull;
 VerilatedVcdC* tfp = new VerilatedVcdC;
 
 static struct timeval tv;
 static uint8_t *serial_base = NULL;
 static uint64_t start_time;
 static uint32_t before_pc;
+static bool done = false;
 
 void sdb_mainloop();
 char *march_func(uint32_t addr);
@@ -245,6 +250,7 @@ void init_file(char *args)
 void init_batch_mode(char *args)
 {
 //  int batch_mode_open();
+  fflush(stdout);
   batch_mode_open();
 }
 
@@ -381,6 +387,37 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
   }
 }
 
+extern "C" int psram_read(int addr)
+{
+  uint32_t read_num = *(uint32_t*)(psram + addr);
+//  printf("read data: %08x from %08x\n", read_num, addr);
+  return read_num;
+}
+
+extern "C" void psram_write(int addr, int data)
+{
+//  printf("write data: %08x at %08x\n", data, addr);
+  psram[addr] = (uint8_t)data;
+}
+
+extern "C" int sdram_read(int addr, int chip_no)
+{
+  uint32_t read_num = (uint32_t)sdram[chip_no * 4 * 8192 * 512 + addr];
+//  printf("addr %08x: %08x\n", addr, read_num);
+  return read_num;
+}
+
+extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
+{
+  uint16_t dqm = (uint16_t)(mask & 0x3);
+  uint16_t local_mask = 0;
+  if((dqm & 0x1) == 0) local_mask |= 0x00FF;
+  if((dqm & 0x2) == 0) local_mask |= 0xFF00;
+  uint16_t tmp = sdram[chip_no * 4 * 8192 * 512 + addr];
+  sdram[chip_no * 4 * 8192 * 512 + addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
+//  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
+}
+
 extern "C" void do_quitcheck()
 {
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
@@ -402,6 +439,11 @@ extern "C" void do_quitcheck()
 extern "C" void npc_abort()
 {
   NPC_state = NPC_ABORT;
+}
+
+extern "C" void out_done(svLogic npc_done)
+{
+  done = npc_done;
 }
 
 uint32_t hex2num(std::string &hex)
@@ -463,7 +505,6 @@ uint32_t c_get_Csr(int idx)
 	return 0;
 }
 
-
 void run_cycle(uint64_t n)
 {
   bool output_pc = false;
@@ -485,7 +526,8 @@ void run_cycle(uint64_t n)
 	for(int i = 3; i >= 0; i --)
 	  p += sprintf(inst_str + strlen(inst_str), "%02x ", inst[i]);
 	sprintf(tmp, "\t%s", inst_str);
-	if(top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done)
+//	if(top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done)
+	if(done)
 	  ib_inQue(tmp);
 	if(output_pc)
 	  printf("%s\n", inst_str);
@@ -497,6 +539,7 @@ void run_cycle(uint64_t n)
 	full_inst = isa_inst;
 #else
 	full_inst = c_get_Inst();
+	uint32_t pc = c_get_Pc();
 #endif
 	uint8_t opcode = full_inst & 0x7f;
 	if(opcode == 0x6f || opcode == 0x67)
@@ -568,10 +611,10 @@ void run_cycle(uint64_t n)
 	tfp->flush();
 #endif
 #ifdef CONFIG_DIFFTEST
-	static bool done;
+//	static bool done;
 	static bool pre_done;
 	pre_done = done;
-	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
+//	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
 	if(pre_done & ~done)
 	  difftest_step();
 #endif
@@ -595,6 +638,8 @@ uint32_t char_test[] = {
 };
 
 int main(int argc, char** argv) {
+  nvboard_bind_all_pins(top);
+  nvboard_init();
   struct sigaction sa;
   sa.sa_handler = sigint_handler;
   sigemptyset(&sa.sa_mask);
@@ -633,8 +678,18 @@ int main(int argc, char** argv) {
   {
 	top->clock = 0;
 	top->eval();
+#ifdef CONFIG_WAVE
+	tfp->dump(contextp->time());
+	contextp->timeInc(1);
+	tfp->flush();
+#endif
 	top->clock = 1;
 	top->eval();
+#ifdef CONFIG_WAVE
+	tfp->dump(contextp->time());
+	contextp->timeInc(1);
+	tfp->flush();
+#endif
   }
   top->reset = 0;
   time_init();
@@ -642,6 +697,10 @@ int main(int argc, char** argv) {
   init_difftest();
 #endif
   sdb_mainloop();
+  /*
+  for(int i = 0; i < 10; i ++)
+	printf("%08x\n", psram[i]);
+	*/
   delete top;
 #ifdef CONFIG_FTRACE
   display_fb();
@@ -649,9 +708,12 @@ int main(int argc, char** argv) {
 #ifdef CONFIG_WAVE
   tfp->close();
 #endif
+  nvboard_quit();
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();
+//  printf("%04x\n", sdram[0]);
+ // printf("%04x\n", sdram[1 * 8192 * 512]);
 //  return c_get_Reg(10);
   return (NPC_state == NPC_ABORT | c_get_Reg(10));
 }

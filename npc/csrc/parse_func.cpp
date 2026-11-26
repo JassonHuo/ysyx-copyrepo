@@ -35,6 +35,7 @@ char *march_func(uint32_t addr)
 
 void init_elf(char *file_name)
 {
+#ifdef CONFIG_FTRACE
   file_name = strtok(file_name, ",");
   if(file_name == NULL)
   {
@@ -92,6 +93,11 @@ void init_elf(char *file_name)
 	  FUNC_table[func_top].name[tmp_pos] = '\0';
 //	  printf("%s\n", FUNC_table[func_top].name);
 	  func_top++;
+	  if(func_top >= 100)
+	  {
+		printf("[%s %s] %d: Function num out of range, break!!\n", __FILE__, __func__, __LINE__);
+	  }
 	}
   }
+#endif
 }
