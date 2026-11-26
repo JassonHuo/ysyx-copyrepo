@@ -19,6 +19,7 @@
 //#include "Vtop___024root.h"
 #include "VysyxSoCFull___024root.h"
 #include <signal.h>
+#include <nvboard.h>
 
 #define EBREAK 0x00100073 
 #define GREEN "\033[32m"
@@ -56,6 +57,7 @@ uint8_t psram[4 * 1024 * 1024] = {0};
 uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
+void nvboard_bind_all_pins(TOP_NAME *top);
 //static VysyxSoCFull *top = new VysyxSoCFull;
 VerilatedVcdC* tfp = new VerilatedVcdC;
 
@@ -636,6 +638,8 @@ uint32_t char_test[] = {
 };
 
 int main(int argc, char** argv) {
+  nvboard_bind_all_pins(top);
+  nvboard_init();
   struct sigaction sa;
   sa.sa_handler = sigint_handler;
   sigemptyset(&sa.sa_mask);
@@ -704,6 +708,7 @@ int main(int argc, char** argv) {
 #ifdef CONFIG_WAVE
   tfp->close();
 #endif
+  nvboard_quit();
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();

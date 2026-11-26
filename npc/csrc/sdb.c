@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "sdb.h"
 #include <stdint.h>
+#include <nvboard.h>
 
 static int cmd_help(char *args);
 static int cmd_si(char *args);
@@ -171,7 +172,7 @@ int cmd_q(char *args)
 
 void sdb_mainloop()
 {
-  while(NPC_state != NPC_QUIT || NPC_state != NPC_INTERUPT)
+  while(NPC_state != NPC_QUIT && NPC_state != NPC_INTERUPT && nvboard_update())
   {
   if(batch_mode)
   {
