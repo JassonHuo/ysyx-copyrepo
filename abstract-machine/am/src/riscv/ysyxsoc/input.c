@@ -1,6 +1,7 @@
 #include <am.h>
 
 void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd) {
+  volatile uint32_t *kbd_base = (volatile uint32_t*)0x10011000;
   kbd->keydown = 0;
-  kbd->keycode = AM_KEY_NONE;
+  kbd->keycode = *kbd_base;
 }
