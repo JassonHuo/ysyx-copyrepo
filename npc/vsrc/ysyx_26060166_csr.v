@@ -14,7 +14,7 @@ module ysyx_26060166_csr(
 );
 
   parameter ysyx_ascii = 32'h79737978;
-  parameter ysyx_code = 32'd26060166;
+  parameter ysyx_code = 32'h26060166;
 
   reg [31: 0] mcycle = 32'b0;
   reg [31: 0] mcycleh = 32'b0;
