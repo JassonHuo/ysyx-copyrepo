@@ -98,7 +98,6 @@ void _trm_init() {
   printf("YSYX ASCII : %08x\n", ysyx_ascii);
   printf("YSYX IDCODE: %08x\n", ysyx_idcode);
   *seg = ysyx_idcode;
-//  *seg = 0x26060166;
   while(*sw != 0xf3);
 
   int ret = main(mainargs);
