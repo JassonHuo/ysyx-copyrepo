@@ -71,6 +71,13 @@ void putch(char ch) {
   outb(0x10000000,ch);
 }
 
+char getch()
+{
+  volatile uint8_t* uart = (volatile uint8_t*)0x10000000;
+  if (uart[5] & 0x01) return uart[0];
+  else return 0xff;
+}
+
 void halt(int code) {
   asm volatile("mv a0, %0; ebreak": :"r"(code));
   while(1);
