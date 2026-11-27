@@ -97,7 +97,7 @@ void _trm_init() {
   asm volatile ("csrrs %0, 0xf12, x0": "=r"(ysyx_idcode));
   printf("YSYX ASCII : %08x\n", ysyx_ascii);
   printf("YSYX IDCODE: %d\n", ysyx_idcode);
-  *seg = 0x26060166;
+  *seg = ysyx_idcode;
   while(*sw != 0xf3);
 
   int ret = main(mainargs);
