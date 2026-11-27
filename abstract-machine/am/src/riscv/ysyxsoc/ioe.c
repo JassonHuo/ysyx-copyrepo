@@ -18,8 +18,8 @@ static void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {cfg->present = false; }
 static void __am_uart_rx(AM_UART_RX_T *rec)
 {
   volatile uint8_t* uart = (volatile uint8_t*)0x10000000;
-  while(!(uart[5] & 0x01));
-  rec->data = uart[0];
+  if (uart[5] & 0x01) rec->data = uart[0];
+  else rec->data = 0xff;
 }
 
 typedef void (*handler_t)(void *buf);
