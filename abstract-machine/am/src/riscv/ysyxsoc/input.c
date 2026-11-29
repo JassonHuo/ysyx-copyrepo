@@ -104,12 +104,12 @@ void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd) {
   if(key_code == 0xE0)
   {
 	e0 = true;
-	key_code = *kbd_base;
+	while(!(key_code = *kbd_base));
   }
   if(key_code == 0xF0) 
   {
 	f0 = true;
-	key_code = *kbd_base;
+	while(!(key_code = *kbd_base));
   }
   kbd->keydown = (key_code == 0 || f0 ? 0: 1);
   kbd->keycode = e0 ? e0_lut[key_code]: lut[key_code];
