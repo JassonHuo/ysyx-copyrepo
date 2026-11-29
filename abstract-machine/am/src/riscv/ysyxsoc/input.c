@@ -9,9 +9,6 @@ void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd) {
 	key_code = *kbd_base;
   }
   else kbd->keydown = 1;
-  uint32_t key_ascii = 0;
-  switch (key_code) {
-	case 0x15: key_ascii = 'q';
-  }
+  uint32_t key_ascii = 'q';
   kbd->keycode = key_ascii;
 }
