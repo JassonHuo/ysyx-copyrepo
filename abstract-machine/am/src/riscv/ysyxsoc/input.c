@@ -99,18 +99,32 @@ const static uint8_t e0_lut[] =
 void __am_input_keybrd(AM_INPUT_KEYBRD_T *kbd) {
   volatile uint8_t *kbd_base = (volatile uint8_t*)0x10011000;
   uint32_t key_code = *kbd_base;
+  uint8_t counter = 10;
   bool e0 = false;
   bool f0 = false;
   if(key_code == 0xE0)
   {
 	e0 = true;
-	while(!(key_code = *kbd_base));
+	while(!(key_code = *kbd_base) && counter) counter --;
   }
+  counter = 10;
   if(key_code == 0xF0) 
   {
 	f0 = true;
-	while(!(key_code = *kbd_base));
+	while(!(key_code = *kbd_base) && counter) counter --;
   }
-  kbd->keydown = (key_code == 0 || f0 ? 0: 1);
+  if(e0 && key_code >= sizeof(e0_lut)/sizeof(e0_lut[0]))
+  {
+	kbd->keydown = 0;
+	kbd->keycode = 0;
+	return;
+  }
+  if(!e0 && key_code >= sizeof(lut)/sizeof(lut[0]))
+  {
+	kbd->keydown = 0;
+	kbd->keycode = 0;
+	return;
+  }
+  kbd->keydown = !f0;
   kbd->keycode = e0 ? e0_lut[key_code]: lut[key_code];
 }
