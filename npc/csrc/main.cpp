@@ -38823,12 +38823,12 @@ extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
 
 extern "C" int vm_read(int addr)
 {
-  return video_ram[addr >> 2];
+  return video_ram[addr];
 }
 
 extern "C" void vm_write(int addr, int data, int mask)
 {
-  uint32_t tmp = video_ram[addr >> 2];
+  uint32_t tmp = video_ram[addr];
 //  printf("write %08x at %08x\n", data, addr >> 2);
   video_ram[addr >> 2] = (tmp & ~mask) | (data & mask);
 }
