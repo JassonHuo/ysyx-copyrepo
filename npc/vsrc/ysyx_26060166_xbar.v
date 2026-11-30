@@ -164,6 +164,9 @@ module ysyx_26060166_xbar(
   assign wlast = lsu_wlast;
   assign lsu_bid = bid;
   assign io_master_wlast = lsu_wlast;
+  assign io_master_awlen   = lsu_awlen;     
+  assign io_master_awsize  = awsize;        
+  assign io_master_awburst = lsu_awburst; 
 
   reg arbiter_state, next_arbiter;
   parameter IFU = 0, LSU = 1;
