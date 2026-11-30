@@ -17,6 +17,15 @@ static void __am_audio_config(AM_AUDIO_CONFIG_T *cfg) {cfg->present = false; }
 //
 static void __am_uart_rx(AM_UART_RX_T *rec) {rec->data = getch(); }
 
+static void __am_gpu_config(AM_GPU_CONFIG_T *cfg)
+{
+  cfg->present = true;
+  cfg->has_accel = false;
+  cfg->width = 640;
+  cfg->height = 480;
+  cfg->vmemsz = 640 * 460 * 4;
+}
+
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
   [AM_TIMER_CONFIG] = __am_timer_config,
@@ -27,6 +36,7 @@ static void *lut[128] = {
   [AM_UART_CONFIG]  = __am_uart_config,
   [AM_UART_RX     ] = __am_uart_rx,
   [AM_AUDIO_CONFIG] = __am_audio_config,
+  [AM_GPU_CONFIG  ] = __am_gpu_config,
 };
 
 static void fail(void *buf) { panic("access nonexist register"); }
