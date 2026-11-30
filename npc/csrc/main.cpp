@@ -57,6 +57,9 @@ uint8_t psram[4 * 1024 * 1024] = {0};
 uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 uint32_t video_ram[640 * 480] = {0};
 
+uint64_t cycle_num = 0;
+uint64_t inst_num = 0;
+
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
 void nvboard_bind_all_pins(TOP_NAME *top);
@@ -434,6 +437,7 @@ extern "C" void vm_write(int addr, int data, int mask)
 
 extern "C" void do_quitcheck()
 {
+  printf("All cycle: %ld, Inst num: %ld, IPC: %.2f\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
   if(NPC_state == NPC_ABORT)
   {
@@ -628,6 +632,9 @@ void run_cycle(uint64_t n)
 //	static bool done;
 	static bool pre_done;
 	pre_done = done;
+	cycle_num ++;
+	if(done)
+	  inst_num ++;
 //	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
 	if(pre_done & ~done)
 	  difftest_step();
