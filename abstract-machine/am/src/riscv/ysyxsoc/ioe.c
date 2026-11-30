@@ -44,6 +44,17 @@ static void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl)
   }
 }
 
+static void __am_gpu_init()
+{
+  int w = io_read(AM_GPU_CONFIG).width;
+  int h = io_read(AM_GPU_CONFIG).height;
+  volatile uint32_t *fb = (volatile uint32_t*)0x21000000;
+  for(int i = 0; i < w; i ++)
+	for(int j = 0; j < h; j ++)
+	  fb[i * w + j] = 0;
+}
+
+
 typedef void (*handler_t)(void *buf);
 static void *lut[128] = {
   [AM_TIMER_CONFIG] = __am_timer_config,
@@ -65,6 +76,7 @@ bool ioe_init() {
   for (int i = 0; i < LENGTH(lut); i++)
     if (!lut[i]) lut[i] = fail;
   __am_timer_init();
+  __am_gpu_init();
   return true;
 }
 
