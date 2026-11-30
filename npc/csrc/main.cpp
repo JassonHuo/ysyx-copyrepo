@@ -55,6 +55,8 @@ uint32_t mem[0xfff] = {0};
 uint8_t flash[0x10000000] = {0};
 uint8_t psram[4 * 1024 * 1024] = {0};
 uint16_t sdram[4 * 4 * 8192 * 512] = {0};
+uint32_t video_ram[640 * 480] = {0};
+
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
 void nvboard_bind_all_pins(TOP_NAME *top);
@@ -418,6 +420,18 @@ extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
 //  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
 }
 
+extern "C" int vm_read(int addr)
+{
+  return video_ram[addr >> 2];
+}
+
+extern "C" void vm_write(int addr, int data, int mask)
+{
+  uint32_t tmp = video_ram[addr >> 2];
+//  printf("write %08x at %08x\n", data, addr >> 2);
+  video_ram[addr >> 2] = (tmp & ~mask) | (data & mask);
+}
+
 extern "C" void do_quitcheck()
 {
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
@@ -510,7 +524,7 @@ void run_cycle(uint64_t n)
   bool output_pc = false;
   if(n != (uint64_t)-1)
 	output_pc = true;
-  for(uint64_t i = 0; i < n && NPC_state != NPC_END; i ++)
+  for(uint64_t i = 0; i < n && NPC_state != NPC_END && nvboard_update(); i ++)
   {
 #ifdef CONFIG_ITRACE
 	uint32_t isa_inst = c_get_Inst();
@@ -701,7 +715,6 @@ int main(int argc, char** argv) {
   for(int i = 0; i < 10; i ++)
 	printf("%08x\n", psram[i]);
 	*/
-  delete top;
 #ifdef CONFIG_FTRACE
   display_fb();
 #endif

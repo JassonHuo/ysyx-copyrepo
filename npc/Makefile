@@ -68,7 +68,7 @@ CXXFLAGS += -O3 -g
 LDFLAGS += -lreadline -g
 
 
-$(BIN): $(VSRC) $(CSRC)
+$(BIN): $(VSRC) $(CSRC) $(NVBOARD_ARCHIVE)
 	@rm -rf $(OBJ_DIR)
 	$(VERILATOR) $(VERILATOR_CFLAGS) \
 		--top-module $(TOPNAME) $^ \
