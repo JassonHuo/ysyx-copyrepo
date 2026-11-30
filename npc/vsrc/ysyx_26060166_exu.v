@@ -1,4 +1,7 @@
 `include "global.vh"
+`ifdef VERILATOR
+//  import "DPI-C" function exu_plusOne();
+`endif
 module ysyx_26060166_exu(
   input clk,
   input rst,

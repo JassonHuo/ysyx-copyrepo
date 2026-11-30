@@ -1,9 +1,10 @@
-/*
 `ifdef VERILATOR
+  /*
 import "DPI-C" function int pmem_read(input int raddr);
 import "DPI-C" function void pmem_write(input int waddr, input int wdata, input byte wmask);
-`endif
 */
+import "DPI-C" function void lsu_plusOne();
+`endif
 
 module ysyx_26060166_lsu(
   input clk,
@@ -198,5 +199,12 @@ module ysyx_26060166_lsu(
 	  ifu_wdata = 32'b0;
 	end
   end
+
+`ifdef VERILATOR
+  always@(posedge clk)begin
+	if(rValid && rReady)
+	  lsu_plusOne();
+  end
+`endif
 
 endmodule

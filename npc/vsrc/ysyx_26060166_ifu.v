@@ -1,4 +1,7 @@
 `include "global.vh"
+`ifdef VERILATOR
+  import "DPI-C" function void ifu_plusOne();
+`endif
 module ysyx_26060166_ifu(
   input clk,
   input rst,
@@ -59,19 +62,6 @@ module ysyx_26060166_ifu(
 	  state <= next_state;
   end
 
-  //lsfm
-  reg [3: 0] lsfm;
-  initial begin
-	lsfm = 4'b1001;
-  end
-  always@(posedge clk)begin
-	if(lsfm == 0)
-	  lsfm <= 4'b1001;
-	lsfm <= {lsfm[2: 0], lsfm[0] ^ lsfm[1] ^ lsfm[3]};
-  end
-  reg [3: 0] counter;
-  //end
-
   assign valid = (state == IF_RUN);
   
   reg [31: 0] inst;
@@ -94,5 +84,11 @@ module ysyx_26060166_ifu(
 	.pc_sync(pc_sync_out)
   );
 
+`ifdef VERILATOR
+  always@(posedge clk)begin
+	if(rValid && rReady)
+	  ifu_plusOne();
+  end
+`endif
 
 endmodule

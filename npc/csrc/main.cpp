@@ -59,6 +59,9 @@ uint32_t video_ram[640 * 480] = {0};
 
 uint64_t cycle_num = 0;
 uint64_t inst_num = 0;
+uint64_t ifu_times = 0;
+uint64_t lsu_times = 0;
+uint64_t exu_times = 0;
 
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
@@ -438,6 +441,7 @@ extern "C" void vm_write(int addr, int data, int mask)
 extern "C" void do_quitcheck()
 {
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
+  printf("IFU: %ld, LSU: %ld, EXU: %ld\n", ifu_times, lsu_times, exu_times);
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
   if(NPC_state == NPC_ABORT)
   {
@@ -463,6 +467,23 @@ extern "C" void out_done(svLogic npc_done)
 {
   done = npc_done;
 }
+
+extern "C" void ifu_plusOne()
+{
+  ifu_times ++;
+}
+
+extern "C" void lsu_plusOne()
+{
+  lsu_times ++;
+}
+
+/*
+extern "C" void exu_plusOne()
+{
+  exu_times ++;
+}
+*/
 
 uint32_t hex2num(std::string &hex)
 {
