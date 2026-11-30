@@ -55,6 +55,7 @@ uint32_t mem[0xfff] = {0};
 uint8_t flash[0x10000000] = {0};
 uint8_t psram[4 * 1024 * 1024] = {0};
 uint16_t sdram[4 * 4 * 8192 * 512] = {0};
+uint32_t video_ram[640 * 480] = {};
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
 void nvboard_bind_all_pins(TOP_NAME *top);
@@ -416,6 +417,17 @@ extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
   uint16_t tmp = sdram[chip_no * 4 * 8192 * 512 + addr];
   sdram[chip_no * 4 * 8192 * 512 + addr] = (tmp & ~local_mask) | ((uint16_t)data & local_mask);
 //  printf("addr %08x, before %08x, after %08x\n", addr, tmp, sdram[addr]);
+}
+
+extern "C" int vm_read(int addr)
+{
+  return video_ram[addr];
+}
+
+extern "C" void vm_write(int addr, int data, int mask)
+{
+  uint32_t tmp = video_ram[addr];
+  video_ram[addr] = (tmp & ~mask) | (data & mask);
 }
 
 extern "C" void do_quitcheck()
