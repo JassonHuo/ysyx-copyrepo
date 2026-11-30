@@ -714,6 +714,8 @@ int main(int argc, char** argv) {
 	printf("%08x\n", psram[i]);
 	*/
   delete top;
+  for(int i = 0; i < 10; i ++)
+	printf("%08x\n", video_ram[i]);
 #ifdef CONFIG_FTRACE
   display_fb();
 #endif
