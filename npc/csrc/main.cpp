@@ -421,13 +421,13 @@ extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
 
 extern "C" int vm_read(int addr)
 {
-  return video_ram[addr];
+  return video_ram[addr >> 2];
 }
 
 extern "C" void vm_write(int addr, int data, int mask)
 {
-  uint32_t tmp = video_ram[addr];
-  video_ram[addr] = (tmp & ~mask) | (data & mask);
+  uint32_t tmp = video_ram[addr >> 2];
+  video_ram[addr >> 2] = (tmp & ~mask) | (data & mask);
 }
 
 extern "C" void do_quitcheck()
