@@ -429,7 +429,7 @@ extern "C" void vm_write(int addr, int data, int mask)
 {
   uint32_t tmp = video_ram[addr];
 //  printf("write %08x at %08x\n", data, addr >> 2);
-  video_ram[addr >> 2] = (tmp & ~mask) | (data & mask);
+  video_ram[addr] = (tmp & ~mask) | (data & mask);
 }
 
 extern "C" void do_quitcheck()
@@ -715,7 +715,6 @@ int main(int argc, char** argv) {
   for(int i = 0; i < 10; i ++)
 	printf("%08x\n", psram[i]);
 	*/
-  delete top;
 #ifdef CONFIG_FTRACE
   display_fb();
 #endif
@@ -726,6 +725,7 @@ int main(int argc, char** argv) {
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();
+  delete top;
 //  printf("%04x\n", sdram[0]);
  // printf("%04x\n", sdram[1 * 8192 * 512]);
 //  return c_get_Reg(10);
