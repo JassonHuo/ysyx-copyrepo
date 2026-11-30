@@ -23,7 +23,7 @@ static void __am_gpu_config(AM_GPU_CONFIG_T *cfg)
   cfg->has_accel = false;
   cfg->width = 640;
   cfg->height = 480;
-  cfg->vmemsz = 640 * 460 * 4;
+  cfg->vmemsz = 640 * 480 * 4;
 }
 static void __am_gpu_status(AM_GPU_STATUS_T *st)
 {
@@ -46,12 +46,11 @@ static void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl)
 
 static void __am_gpu_init()
 {
+  /*
   int w = io_read(AM_GPU_CONFIG).width;
   int h = io_read(AM_GPU_CONFIG).height;
   volatile uint32_t *fb = (volatile uint32_t*)0x21000000;
-  for(int i = 0; i < w; i ++)
-	for(int j = 0; j < h; j ++)
-	  fb[i * w + j] = 0;
+  */
 }
 
 
