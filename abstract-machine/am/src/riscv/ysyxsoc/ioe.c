@@ -2,6 +2,8 @@
 #include <klib-macros.h>
 #include <riscv/riscv.h>
 
+#define SYNC_ADDR (0x21000000 + 4)
+
 void __am_timer_init();
 
 void __am_timer_rtc(AM_TIMER_RTC_T *);
@@ -42,6 +44,7 @@ static void __am_gpu_fbdraw(AM_GPU_FBDRAW_T *ctl)
 	for(int j = y; j < y + h; j ++)
 	  fb[j * sw + i] = ((uint32_t*)ctl->pixels)[(j - y) * w + (i - x)];
   }
+  outl(SYNC_ADDR, 1);
 }
 
 static void __am_gpu_init()
