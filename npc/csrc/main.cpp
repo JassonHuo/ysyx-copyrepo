@@ -422,7 +422,7 @@ extern "C" void sdram_write(int addr, int data, int mask, int chip_no)
 
 extern "C" int vm_read(int addr)
 {
-  return video_ram[addr];
+  return video_ram[addr >> 2];
 }
 
 extern "C" void vm_write(int addr, int data, int mask)
