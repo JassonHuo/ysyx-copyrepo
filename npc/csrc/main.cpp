@@ -641,6 +641,9 @@ void run_cycle(uint64_t n)
 	contextp->timeInc(1);
 	tfp->flush();
 #endif
+	cycle_num ++;
+	if(done)
+	  inst_num ++;
 	before_pc = c_get_Pc();
 	top->clock = 1;
 	top->eval();
@@ -657,9 +660,11 @@ void run_cycle(uint64_t n)
 	if(pre_done & ~done)
 	  difftest_step();
 #endif
+	/*
 	cycle_num ++;
 	if(done)
 	  inst_num ++;
+	  */
 	if(NPC_state != NPC_RUNNING)
 	{
 #ifdef CONFIG_ITRACE
