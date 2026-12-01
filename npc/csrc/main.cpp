@@ -733,6 +733,7 @@ int main(int argc, char** argv) {
 #endif
 	top->clock = 1;
 	top->eval();
+	nvboard_update();
 #ifdef CONFIG_WAVE
 	tfp->dump(contextp->time());
 	contextp->timeInc(1);
