@@ -50,9 +50,9 @@ bool mem_check()
 }
 #endif
 
-uint32_t csr_idx[] = {0x300, 0x305, 0x341, 0x342};
+uint32_t csr_idx[] = {0xb00, 0xb80, 0xf11, 0xf12, 0x300, 0x305, 0x341, 0x342};
 const char* csr_name[] = {
-  "mstatus", "mtvec", "mepc", "mcause"
+  "mcycle", "mcycleh", "mvendorid", "marchid", "mstatus", "mtvec", "mepc", "mcause"
 };
 int CSR_SIZE = ARR_SIZE(csr_idx);
 
