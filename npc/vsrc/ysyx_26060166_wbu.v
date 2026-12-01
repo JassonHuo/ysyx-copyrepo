@@ -47,23 +47,24 @@ module ysyx_26060166_wbu(
   output done
 );
 
-  localparam IDLE = 0, DONE = 1;
-  reg state, next_state;
+  localparam IDLE = 0, DONE = 2, OUT_PC = 1;
+  reg [1: 0] state, next_state;
 
   always@(*)begin
     if(rst)
       next_state = `IDLE;
     else begin
       case(state)
-        IDLE: next_state = valid_pre ? DONE: IDLE;
+        IDLE: next_state = valid_pre ? OUT_PC: IDLE;
+		OUT_PC: next_state = DONE;
         DONE: next_state = IDLE;
         default: next_state = IDLE;
       endcase
     end
   end
 
-  assign ready_pre = ~state;
-  assign done = pre_succ;
+  assign ready_pre = (state == IDLE);
+  assign done = (state == DONE);
 
   always@(posedge clk)begin
         if(rst)
