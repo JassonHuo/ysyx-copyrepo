@@ -155,7 +155,7 @@ module ysyx_26060166_idu(
 	is_branch = 0;
 	is_signed = 0;
 	csr_type = `CSR_NO;
-	if(pre_succ)begin
+	if(state == WAIT_READY)begin
 	case(opcode)
 	  7'b0110111:begin   //LUI
 		imm = Uimm;

@@ -49,7 +49,7 @@ module ysyx_26060166_ifu(
 		IF_WAITARREADY: next_state = arReady ? IF_WAITRVALID: IF_WAITARREADY;
 		IF_WAITRVALID: next_state = rValid ? IF_RREADY: IF_WAITRVALID;
 		IF_RREADY: next_state = IF_RUN;
-		IF_RUN: next_state = WAIT_DONE;
+		IF_RUN: next_state = ready ? WAIT_DONE: IF_RUN;
 		WAIT_DONE: next_state = done ? IF_WAITARREADY: WAIT_DONE;
 		default: next_state = IF_WAITARREADY;
 	  endcase

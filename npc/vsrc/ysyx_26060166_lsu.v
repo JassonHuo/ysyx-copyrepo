@@ -115,7 +115,7 @@ module ysyx_26060166_lsu(
 		IDLE: next_state = pre_succ ? (mem_valid ? (mem_wen ? WAIT_READY: WAIT_ARREADY): RUN): IDLE;
 		WAIT_ARREADY: next_state = arReady ? WAIT_RVALID: WAIT_ARREADY;
 		WAIT_RVALID: next_state = rValid ? RREADY: WAIT_RVALID;
-		RREADY: next_state = IDLE;
+		RREADY: next_state = RUN;
 		WAIT_READY: next_state = (awReady & wReady) ? WAIT_BVALID: WAIT_READY;
 		WAIT_BVALID: next_state = bValid ? BREADY: WAIT_BVALID;
 		BREADY: next_state = RUN;
