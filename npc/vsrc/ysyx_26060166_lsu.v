@@ -205,8 +205,16 @@ module ysyx_26060166_lsu(
 	if(rValid && rReady)
 	  lsu_plusOne();
   end
+  wire [31: 0] addr_diff = arValid ? araddr: awaddr;
   always@(posedge clk)begin
-	if((arValid && arReady) || (awValid && awReady))
+	if(((arValid && arReady) || (awValid && awReady)) && 
+	!(
+	  (addr_diff >= 32'h0f000000 && addr_diff <= 32'h0fffffff)||
+	  (addr_diff >= 32'h20000000 && addr_diff <= 32'h20000fff)||
+	  (addr_diff >= 32'h30000000 && addr_diff <= 32'h3fffffff)||
+	  (addr_diff >= 32'h80000000 && addr_diff <= 32'h9fffffff)||
+	  (addr_diff >= 32'ha0000000 && addr_diff <= 32'hbfffffff)
+	))
 	  TO_device();
   end
 `endif
