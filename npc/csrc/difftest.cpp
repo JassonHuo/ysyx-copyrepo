@@ -131,9 +131,9 @@ void difftest_step()
 {
   if(to_device)
   {
-  printf("test\n");
 	if(c_get_Pc() == skip_pc)
 	{
+  printf("test\n");
 	  difftest_skip();
 	  return;
 	}

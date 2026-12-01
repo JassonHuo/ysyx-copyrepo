@@ -136,6 +136,7 @@ module ysyx_26060166_xbar(
   wire rlast;
   wire [3:0] rid;
 
+  /*
 `ifdef VERILATOR
   always@(posedge clk)begin
 	if(arValid & araddr < 32'h02000000 | awValid & awaddr < 32'h02000000)
@@ -146,6 +147,7 @@ module ysyx_26060166_xbar(
 	  TO_device();
   end
 `endif
+*/
 
   assign awaddr = lsu_awaddr;
   assign awValid = lsu_awValid;
