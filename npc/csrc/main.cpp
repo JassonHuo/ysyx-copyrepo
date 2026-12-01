@@ -62,6 +62,12 @@ uint64_t inst_num = 1;
 uint64_t ifu_times = 0;
 uint64_t lsu_times = 0;
 uint64_t exu_times = 0;
+uint64_t compute_times = 0;
+uint64_t lsinst_times = 0;
+uint64_t csr_times = 0;
+uint64_t sys_times = 0;
+uint64_t jmp_times = 0;
+uint64_t branch_times = 0;
 
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
@@ -442,6 +448,12 @@ extern "C" void do_quitcheck()
 {
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld, LSU: %ld, EXU: %ld\n", ifu_times, lsu_times, exu_times);
+  printf("Inst: \n");
+  printf("Compute	Inst: %ld\n", compute_times);
+  printf("LoadStore Inst: %ld\n", lsinst_times);
+  printf("Csr		Inst: %ld\n", csr_times);
+  printf("System	Inst: %ld\n", sys_times);
+	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
   if(NPC_state == NPC_ABORT)
   {
@@ -481,6 +493,36 @@ extern "C" void lsu_plusOne()
 extern "C" void exu_plusOne()
 {
   exu_times ++;
+}
+
+extern "C" void compute_plusOne()
+{
+  compute_times ++;
+}
+
+extern "C" void lsinst_plusOne()
+{
+  lsinst_times ++;
+}
+
+extern "C" void csr_plusOne()
+{
+  csr_times ++;
+}
+
+extern "C" void branch_plusOne()
+{
+  branch_times ++;
+}
+
+extern "C" void jmp_plusOne()
+{
+  jmp_times ++;
+}
+
+extern "C" void sys_plusOne()
+{
+  sys_times ++;
 }
 
 uint32_t hex2num(std::string &hex)

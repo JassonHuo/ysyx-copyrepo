@@ -2,6 +2,12 @@
 `ifdef VERILATOR
 import "DPI-C" function void ebreak();
 import "DPI-C" function void npc_abort();
+import "DPI-C" function void compute_plusOne();
+import "DPI-C" function void lsinst_plusOne();
+import "DPI-C" function void csr_plusOne();
+import "DPI-C" function void branch_plusOne();
+import "DPI-C" function void jmp_plusOne();
+import "DPI-C" function void sys_plusOne();
 `endif
 module ysyx_26060166_idu(
   input clk,
@@ -447,5 +453,26 @@ module ysyx_26060166_idu(
 	endcase
   end
   end
+
+`ifdef VERILATOR
+  always@(posedge clk)begin
+	if(valid_aft)begin
+	  case(opcode)
+		7'b0110111, 7'b0010111, 7'b0010011, 7'b0110011: compute_plusOne();
+		7'b0000011, 7'b0100011: lsinst_plusOne();
+		7'b1101111, 7'b1100111: jmp_plusOne();
+		7'b1100011: branch_plusOne();
+		7'b1110011: begin
+		  case(funct3)
+			3'b000: sys_plusOne();
+			3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: csr_plusOne();
+			default:;
+		  endcase
+		end
+		default:;
+	  endcase
+	end
+  end
+`endif
 
 endmodule
