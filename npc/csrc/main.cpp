@@ -696,15 +696,17 @@ int main(int argc, char** argv) {
   }
   */
   Verilated::commandArgs(argc, argv);
+  /*
+  printf(BLUE "Open physical memory area [0x80000000, 0x87ffffff]" RESET "\n");
+  printf(BLUE "Open device serial at [0x10000000, 0x10000004]" RESET "\n");
+  printf(BLUE "Open device rtc at [0x10000048, 0x1000004f]" RESET "\n");
+  */
 #ifdef CONFIG_WAVE
   Verilated::traceEverOn(true);
   top->trace(tfp, 99);
   tfp->open("wave.vcd");
   printf(BLUE "[%s %d %s] Open wave dump to wave.vcd" RESET "\n", __FILE__, __LINE__, __func__);
 #endif
-  printf(BLUE "Open physical memory area [0x80000000, 0x87ffffff]" RESET "\n");
-  printf(BLUE "Open device serial at [0x10000000, 0x10000004]" RESET "\n");
-  printf(BLUE "Open device rtc at [0x10000048, 0x1000004f]" RESET "\n");
 
   read_arg(argc, argv);
   init_disasm();
