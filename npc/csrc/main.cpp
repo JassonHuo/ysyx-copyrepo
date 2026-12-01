@@ -549,7 +549,7 @@ void run_cycle(uint64_t n)
   bool output_pc = false;
   if(n != (uint64_t)-1)
 	output_pc = true;
-  for(uint64_t i = 0; i < n /*&& NPC_state != NPC_END*/ && nvboard_update(); i ++)
+  for(uint64_t i = 0; i < n && NPC_state != NPC_END && nvboard_update(); i ++)
   {
 #ifdef CONFIG_ITRACE
 	uint32_t isa_inst = c_get_Inst();
@@ -651,10 +651,10 @@ void run_cycle(uint64_t n)
 #endif
 #ifdef CONFIG_DIFFTEST
 //	static bool done;
-	static bool pre_done;
-	pre_done = done;
+//	static bool pre_done;
+//	pre_done = done;
 //	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
-	if(pre_done & ~done)
+	if(done)
 	  difftest_step();
 #endif
 	cycle_num ++;
@@ -667,8 +667,6 @@ void run_cycle(uint64_t n)
 #endif
 	  return;
 	}
-	if(NPC_state == NPC_END && done)
-	  break;
   }
 }
 
