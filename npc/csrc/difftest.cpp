@@ -52,7 +52,7 @@ bool mem_check()
 
 uint32_t csr_idx[] = {0xb00, 0xb80, 0xf11, 0xf12, 0x300, 0x305, 0x341, 0x342};
 const char* csr_name[] = {
-  "mcycle", "mcycleh", "mvendorid", "marchid", "mstatus", "mtvec", "mepc", "mcause"
+  "mcycle", "mcycleh", "endorid", "marchid", "mstatus", "mtvec", "mepc", "mcause"
 };
 int CSR_SIZE = ARR_SIZE(csr_idx);
 
@@ -93,7 +93,7 @@ bool reg_check()
 		printf(RED);
 	  else if(npc_reg[idx])
 		printf(YELLOW);
-	  printf("%-10s: nemu: %08x | npc: %08x\n" RESET, csr_name[i], ref_reg[idx], npc_reg[idx]);
+	  printf("%-7s: nemu: %08x | npc: %08x\n" RESET, csr_name[i], ref_reg[idx], npc_reg[idx]);
 	}
   }
   return ret == 0;
