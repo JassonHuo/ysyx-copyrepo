@@ -249,8 +249,14 @@ module ysyx_26060166_lsu(
   wire [3: 0] mask = (width_reg == `MEM_WORD ? 4'b1111:
 	(width_reg == `MEM_HALF ? 4'b11 << alu_reg[1: 0]:
 	(width_reg == `MEM_BYTE ? 4'b1  << alu_reg[1: 0] : 4'b0)));
-  reg [31: 0] ifu_wdata;
+//  reg [31: 0] ifu_wdata;
 
+  reg [31: 0] rdata_buf;
+  always@(posedge clk)begin
+	if(rValid & rReady)
+	  rdata_buf <= lsu_rdata;
+  end
+  
   always@(*)begin
 	if(mem_valid_reg & valid_aft)begin
 	  /*
@@ -258,22 +264,24 @@ module ysyx_26060166_lsu(
 	  for(i = 0; i < 4; i = i + 1)
 		rdata[i * 8 +: 8] = lsu_rdata[(3 - i) * 8 +: 8];
 	  */
-	  rdata = (lsu_rdata >> {alu_reg[1: 0], 3'b0}) & (width_reg == `MEM_WORD ? ~32'b0:
+	  rdata = (rdata_buf >> {alu_reg[1: 0], 3'b0}) & (width_reg == `MEM_WORD ? ~32'b0:
 		(width_reg == `MEM_HALF ? 32'hFFFF:
 		(width_reg == `MEM_BYTE ? 32'hFF: 32'b0)));
 	  rdata = rdata | (width_reg == `MEM_HALF ? {{16{is_signed_reg & rdata[15]}}, 16'b0}:
 		(width_reg == `MEM_BYTE ? {{24{is_signed_reg & rdata[7]}}, 8'b0}: 32'b0));
 //	  rdata = lsu_rdata;
+/*
 	  if(mem_wen_reg)begin
 		ifu_wdata = src2_reg;
 	  end
 	  else begin
 		ifu_wdata = 32'b0;
 	  end
+	  */
 	end
 	else begin
 	  rdata = 32'b0;
-	  ifu_wdata = 32'b0;
+//	  ifu_wdata = 32'b0;
 	end
   end
 
