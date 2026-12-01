@@ -205,6 +205,10 @@ module ysyx_26060166_lsu(
 	if(rValid && rReady)
 	  lsu_plusOne();
   end
+  always@(posedge clk)begin
+	if((arValid && arReady) || (awValid && awReady))
+	  TO_device();
+  end
 `endif
 
 endmodule
