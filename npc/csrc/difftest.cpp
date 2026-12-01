@@ -123,6 +123,7 @@ void init_difftest()
 
 void difftest_skip()
 {
+  printf("skip\n");
   get_all_Regs();
   difftest_regcpy((void*)npc_reg, DIFFTEST_TO_REF);
 }
