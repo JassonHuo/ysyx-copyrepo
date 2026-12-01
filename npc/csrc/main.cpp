@@ -478,12 +478,10 @@ extern "C" void lsu_plusOne()
   lsu_times ++;
 }
 
-/*
 extern "C" void exu_plusOne()
 {
   exu_times ++;
 }
-*/
 
 uint32_t hex2num(std::string &hex)
 {

@@ -1,6 +1,6 @@
 `include "global.vh"
 `ifdef VERILATOR
-//  import "DPI-C" function exu_plusOne();
+  import "DPI-C" function void exu_plusOne();
 `endif
 module ysyx_26060166_exu(
   input clk,
@@ -226,5 +226,9 @@ module ysyx_26060166_exu(
 	.is_signed(is_signed_reg)
   );
 
+  always@(posedge clk)begin
+	if(pre_succ && alu_op != `ALU_STOP)
+	  exu_plusOne();
+  end
 
 endmodule
