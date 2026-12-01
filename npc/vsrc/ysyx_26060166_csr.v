@@ -22,9 +22,9 @@ module ysyx_26060166_csr(
   reg [31: 0] mvendorid = ysyx_ascii;
   reg [31: 0] marchid = ysyx_code;
   */
-  `ifdef VERILATOR
   reg [31: 0] mcycle = 32'b0;
-  (* verilator public_flat_rw *)reg [31: 0] mcycleh = 32'b0;
+  reg [31: 0] mcycleh = 32'b0;
+  `ifdef VERILATOR
   (* verilator public_flat_rw *)reg [31: 0] mvendorid = ysyx_ascii;
   (* verilator public_flat_rw *)reg [31: 0] marchid = ysyx_code;
   (* verilator public_flat_rw *)reg [31: 0] mepc = 32'b0;
@@ -32,8 +32,6 @@ module ysyx_26060166_csr(
   (* verilator public_flat_rw *)reg [31: 0] mcause = 32'b0;
   (* verilator public_flat_rw *)reg [31: 0] mtvec = 32'b0;
   `else
-  reg [31: 0] mcycle = 32'b0;
-  reg [31: 0] mcycleh = 32'b0;
   reg [31: 0] mvendorid = ysyx_ascii;
   reg [31: 0] marchid = ysyx_code;
   reg [31: 0] mepc = 32'b0;
