@@ -48,42 +48,64 @@ module ysyx_26060166_idu(
   input ready_aft
 );
   
+/*
 `ifdef VERILATOR
   (* verilator public_flat_wb *) wire [31: 0] inst = inst_in;
 `else
   wire [31: 0] inst = inst_in;
 `endif
+*/
 
-  assign pc_out = pc_in;
-  assign pc_sync_out = pc_sync_in;
+`ifdef VERILATOR
+  (* verilator public_flat_wb *) reg [31: 0] inst;
+`else
+  reg [31: 0] inst;
+`endif
+
+  reg [31: 0] pc_reg;
+  reg [31: 0] pc_sync_reg;
+  assign pc_out = pc_reg;
+  assign pc_sync_out = pc_sync_reg;
   wire pre_succ = valid_pre & ready_pre;
 
+  localparam IDLE = 0, WAIT_READY = 1;
   reg state, next_state;
 
   always@(*)begin
 	if(rst)
-	  next_state = `IDLE;
+	  next_state = IDLE;
 	else begin
 	  case(state)
-		`IDLE: next_state = valid_aft ? `WAIT_READY: `IDLE;
-		`WAIT_READY: next_state = ready_aft ? `IDLE: `WAIT_READY;
-		default: next_state = `IDLE;
+		IDLE: next_state = valid_pre ? WAIT_READY: IDLE;
+		WAIT_READY: next_state = ready_aft ? IDLE: WAIT_READY;
+		default: next_state = IDLE;
 	  endcase
 	end
   end
-
-//  assign ready_pre = valid_pre & (state == `IDLE);
+  assign ready_pre = ~state;
+  assign valid_aft = state;
 
   always@(posedge clk)begin
 	if(rst)
-	  state <= `IDLE;
+	  state <= IDLE;
 	else begin
 	  state <= next_state;
 	end
   end
 
-  assign ready_pre = valid_pre;
-  assign valid_aft = ready_pre & valid_pre;
+  always@(posedge clk)begin
+	if(rst)begin
+	  inst <= 32'b0;
+	  pc_reg <= 32'b0;
+	  pc_sync_reg <= 32'b0;
+	end
+	else
+	  if(pre_succ)begin
+		inst <= inst_in;
+		pc_reg <= pc_in;
+		pc_sync_reg <= pc_sync_in;
+	  end
+  end
 
   wire [6: 0] opcode;
   wire [4: 0] rs1;

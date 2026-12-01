@@ -40,7 +40,7 @@ module ysyx_26060166_ifu(
   assign arburst = `BURST_FIXED;
 
   reg [2: 0] state, next_state;
-  parameter IF_WAITARREADY = 0, IF_WAITRVALID = 1, IF_RREADY = 2, IF_RUN = 3;
+  parameter IF_WAITARREADY = 0, IF_WAITRVALID = 1, IF_RREADY = 2, IF_RUN = 3, WAIT_DONE = 4;
   always@(*)begin
 	if(rst)
 	  next_state = IF_WAITARREADY;
@@ -49,7 +49,8 @@ module ysyx_26060166_ifu(
 		IF_WAITARREADY: next_state = arReady ? IF_WAITRVALID: IF_WAITARREADY;
 		IF_WAITRVALID: next_state = rValid ? IF_RREADY: IF_WAITRVALID;
 		IF_RREADY: next_state = IF_RUN;
-		IF_RUN: next_state = done ? IF_WAITARREADY: IF_RUN;
+		IF_RUN: next_state = done ? WAIT_DONE: IF_RUN;
+		WAIT_DONE: next_state = done ? IF_WAITARREADY: WAIT_DONE;
 		default: next_state = IF_WAITARREADY;
 	  endcase
 	end

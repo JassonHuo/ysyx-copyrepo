@@ -70,7 +70,7 @@ module ysyx_26060166_exu(
 	  next_state = `IDLE;
 	else begin
 	  case(state)
-		`IDLE: next_state = valid_aft ? `WAIT_READY: `IDLE;
+		`IDLE: next_state = valid_pre ? `WAIT_READY: `IDLE;
 		`WAIT_READY: next_state = ready_aft ? `IDLE: `WAIT_READY;
 		default: next_state = `IDLE;
 	  endcase
