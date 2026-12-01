@@ -192,6 +192,36 @@ static void pmem_write(paddr_t addr, int len, word_t data) {
 		break;
 	}
   }
+  else if(addr >= 0x80000000 && addr <= 0x9fffffff)
+  {
+	switch(len)
+	{
+	  case 1:
+		*(uint8_t*)(psram + addr - 0x80000000) = (uint8_t)data;
+		break;
+	  case 2:
+		*(uint16_t*)(psram + addr - 0x80000000) = (uint16_t)data;
+		break;
+	  case 4:
+		*(uint32_t*)(psram + addr - 0x80000000) = (uint32_t)data;
+		break;
+	}
+  }
+  else if(addr >= 0xa0000000 && addr <= 0xbfffffff)
+  {
+	switch(len)
+	{
+	  case 1:
+		*(uint8_t*)(sdram + addr - 0xa0000000) = (uint8_t)data;
+		break;
+	  case 2:
+		*(uint16_t*)(sdram + addr - 0xa0000000) = (uint16_t)data;
+		break;
+	  case 4:
+		*(uint32_t*)(sdram + addr - 0xa0000000) = (uint32_t)data;
+		break;
+	}
+  }
   else
 	host_write(guest_to_host(addr), len, data);
 }
