@@ -123,7 +123,6 @@ void init_difftest()
 
 void difftest_skip()
 {
-  printf("skip\n");
   get_all_Regs();
   difftest_regcpy((void*)npc_reg, DIFFTEST_TO_REF);
 }
@@ -134,7 +133,6 @@ void difftest_step()
   {
 	if(c_get_Pc() == skip_pc)
 	{
-	  printf("test\n");
 	  difftest_skip();
 	  return;
 	}
@@ -146,6 +144,7 @@ void difftest_step()
 	  return;
 	}
   }
+  printf("test\n");
   difftest_exec(1);
   difftest_regcpy((void*)ref_reg, DIFFTEST_TO_DUT);
   get_all_Regs();
