@@ -63,7 +63,7 @@ module ysyx_26060166_wbu(
   end
 
   assign ready_pre = ~state;
-  assign done = state;
+  assign done = pre_succ;
 
   always@(posedge clk)begin
         if(rst)
