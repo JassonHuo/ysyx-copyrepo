@@ -36,7 +36,6 @@ module ysyx_26060166_idu(
   output [31: 0] pc_out,
   output [31: 0] pc_sync_out,
 
-  output reg [7: 0] wmask,
   output reg mem_wen,
 
   output reg mem_valid,
@@ -150,7 +149,6 @@ module ysyx_26060166_idu(
 	alu_op = `ALU_STOP;
 	reg_src = `RD_ALU;
 	wen = 0;
-	wmask = 8'b0;
 	mem_wen = 0;
 	mem_valid = 0;
 	width = 0;

@@ -119,8 +119,6 @@ module ysyx_26060166(
 
   wire mem_wen_idu_exu;
   wire mem_wen_exu_lsu;
-  wire [7: 0] wmask_idu_exu;
-  wire [7: 0] wmask_exu_lsu;
 
   wire mem_valid_idu_exu;
   wire mem_valid_exu_lsu;
@@ -486,7 +484,6 @@ module ysyx_26060166(
 	.pc_sync_out(pc_sync_idu_exu),
 
 	.mem_wen(mem_wen_idu_exu),
-	.wmask(wmask_idu_exu),
 	.mem_valid(mem_valid_idu_exu),
 	.width(width_idu_exu),
 
@@ -536,9 +533,7 @@ module ysyx_26060166(
 	.imm_out(imm_exu_lsu),
 	.pc_plus_imm(pc_imm_exu_lsu),
 	.mem_wen(mem_wen_idu_exu),
-	.wmask(wmask_idu_exu),
 	.mem_wen_out(mem_wen_exu_lsu),
-	.wmask_out(wmask_exu_lsu),
 	.mem_valid(mem_valid_idu_exu),
 	.mem_valid_out(mem_valid_exu_lsu),
 	.src2_out(src2_exu_lsu),
@@ -586,7 +581,6 @@ module ysyx_26060166(
 	.wen_out(wen_lsu_wbu),
 	.imm_out(imm_lsu_wbu),
 	.pc_plus_imm_out(pc_imm_lsu_wbu),
-	.wmask(wmask_exu_lsu),
 	.mem_wen(mem_wen_exu_lsu),
 	.mem_valid(mem_valid_exu_lsu),
 	.rdata(rdata_lsu_wbu),
