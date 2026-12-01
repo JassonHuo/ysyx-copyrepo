@@ -386,29 +386,50 @@ module ysyx_26060166_idu(
 			  wen = 0;
 			  csr_type = `CSR_NO;
 			  pc_src = `PC_MEPC;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 			end
 		  end
 		  3'b001:begin  //csrrw
 			csr_type = `CSR_RW;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 		  end
 		  3'b010:begin  //csrrs
 			csr_type = `CSR_RS;
 			alu_op = `ALU_OR;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 		  end
 		  3'b011:begin  //csrrc
 			csr_type = `CSR_RC;
 			alu_op = `ALU_AND;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 		  end
 		  3'b101:begin  //csrrwi
 			csr_type = `CSR_RWI;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 		  end
 		  3'b110:begin  //csrrsi
 			csr_type = `CSR_RSI;
 			alu_op = `ALU_OR;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 		  end
 		  3'b111:begin  //csrrci
 			csr_type = `CSR_RCI;
 			alu_op = `ALU_AND;
+			  `ifdef VERILATOR
+				TO_device();
+			  `endif
 		  end
 		  default:begin
 `ifdef VERILATOR
