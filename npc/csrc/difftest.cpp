@@ -93,7 +93,7 @@ bool reg_check()
 		printf(RED);
 	  else if(npc_reg[idx])
 		printf(YELLOW);
-	  printf("%-7s: nemu: %08x | npc: %08x\n" RESET, csr_name[i], ref_reg[idx], npc_reg[idx]);
+	  printf("%-10s: nemu: %08x | npc: %08x\n" RESET, csr_name[i], ref_reg[idx], npc_reg[idx]);
 	}
   }
   return ret == 0;
