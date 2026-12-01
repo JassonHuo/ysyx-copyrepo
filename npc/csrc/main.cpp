@@ -532,11 +532,7 @@ uint32_t c_get_Csr(int idx)
   svSetScope(svGetScopeFromName("TOP.top.csr0"));
   return (uint32_t)get_Csr(idx);
   */
-  if(idx == 0xb00)
-	return CSRCAT(mcycle);
-  else if(idx == 0xb80)
-	return CSRCAT(mcycleh);
-  else if(idx == 0xf11)
+  if(idx == 0xf11)
 	return CSRCAT(mvendorid);
   else if(idx == 0xf12)
 	return CSRCAT(marchid);
