@@ -34,6 +34,8 @@ static uint8_t pmem[CONFIG_MSIZE] PG_ALIGN = {};
 static uint8_t mrom[0x00001000];
 static uint8_t sram[0x00002000];
 static uint8_t flash[0x10000000];
+static uint8_t psram[4 * 1024 * 1024];
+static uint8_t sdram[4 * 32 * 1024 * 1024];
 
 #ifdef CONFIG_MTRACE
 #define MB_SIZE 100
@@ -106,6 +108,36 @@ static word_t pmem_read(paddr_t addr, int len) {
 		break;
 	  case 4:
 		ret = *(uint32_t*)(flash + addr - 0x30000000);
+		break;
+	}
+  }
+  else if(addr >= 0x80000000 && addr <= 0x9fffffff)
+  {
+	switch(len)
+	{
+	  case 1:
+		ret = *(uint8_t*)(psram + addr - 0x80000000);
+		break;
+	  case 2:
+		ret = *(uint16_t*)(psram + addr - 0x80000000);
+		break;
+	  case 4:
+		ret = *(uint32_t*)(psram + addr - 0x80000000);
+		break;
+	}
+  }
+  else if(addr >= 0xa0000000 && addr <= 0xbfffffff)
+  {
+	switch(len)
+	{
+	  case 1:
+		ret = *(uint8_t*)(sdram + addr - 0xa0000000);
+		break;
+	  case 2:
+		ret = *(uint16_t*)(sdram + addr - 0xa0000000);
+		break;
+	  case 4:
+		ret = *(uint32_t*)(sdram + addr - 0xa0000000);
 		break;
 	}
   }
