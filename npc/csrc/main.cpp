@@ -533,7 +533,8 @@ uint32_t c_get_Csr(int idx)
   return (uint32_t)get_Csr(idx);
   */
   if(idx == 0xf11)
-	return CSRCAT(mvendorid);
+//	return CSRCAT(mvendorid);
+	return 9;
   else if(idx == 0xf12)
 	return CSRCAT(marchid);
   else if(idx == 0x341)
