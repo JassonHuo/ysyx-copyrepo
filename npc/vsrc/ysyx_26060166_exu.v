@@ -232,9 +232,11 @@ module ysyx_26060166_exu(
 	.is_signed(is_signed_reg)
   );
 
+`ifdef VERILATOR
   always@(posedge clk)begin
 	if(pre_succ && alu_op != `ALU_STOP)
 	  exu_plusOne();
   end
+`endif
 
 endmodule

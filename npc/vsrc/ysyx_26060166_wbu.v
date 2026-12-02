@@ -139,7 +139,8 @@ module ysyx_26060166_wbu(
 	end
   end
 
-  (* verilator public_flat_rw *)wire pre_succ;
+//  (* verilator public_flat_rw *)wire pre_succ;
+  wire pre_succ;
   assign pre_succ = ready_pre & valid_pre;
 
   assign rd_addr_out = rd_addr_reg;
@@ -151,6 +152,8 @@ module ysyx_26060166_wbu(
 	csr_en = |csr_type_reg & done;
 	yield_csren = 1'b0;
 	csr_waddr = csr_addr_reg;
+	csr_wdata_out = 32'b0;
+	mepc_out = 0;
 //	$display("at pc: %08x mepc_out: %08x mepc_in: %08x", pc_in, mepc_out, mepc_in);
 	case(pc_src_reg)
 	  `PC_NEXT: begin

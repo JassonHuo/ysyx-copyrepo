@@ -94,6 +94,7 @@ module ysyx_26060166_lsu(
   input [3:0] rid
 );
 
+/*
   //lsfm
   reg [7: 0] lsfm;
   reg [7: 0] counter;
@@ -105,6 +106,8 @@ module ysyx_26060166_lsu(
 	lsfm <= {lsfm[6: 0], lsfm[0] ^ lsfm[3] ^ lsfm[7] ^ lsfm[2]};
   end
   //end
+*/
+  assign awid = 4'b0;
 
   parameter IDLE = 0, WAIT_ARREADY = 1, WAIT_RVALID = 2, RREADY = 3;
   parameter WAIT_READY = 4, WAIT_BVALID = 5, BREADY = 6;

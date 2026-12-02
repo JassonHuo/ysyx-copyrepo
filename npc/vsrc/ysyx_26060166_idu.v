@@ -161,6 +161,7 @@ module ysyx_26060166_idu(
 	is_branch = 0;
 	is_signed = 0;
 	csr_type = `CSR_NO;
+	csr_imm = 0;
 	if(state == WAIT_READY)begin
 	case(opcode)
 	  7'b0110111:begin   //LUI
