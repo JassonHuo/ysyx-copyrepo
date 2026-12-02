@@ -139,12 +139,13 @@ module ysyx_26060166_wbu(
 
   assign rd_addr_out = rd_addr_reg;
   assign wen_out = wen_reg & done;
-  assign csr_waddr = csr_addr_reg;
+//  assign csr_waddr = csr_addr_reg;
 
   always@(*)begin
 	pc_wen = 1'b0;
 	csr_en = |csr_type_reg & done;
 	yield_csren = 1'b0;
+	csr_waddr = csr_addr_reg;
 //	$display("at pc: %08x mepc_out: %08x mepc_in: %08x", pc_in, mepc_out, mepc_in);
 	case(pc_src_reg)
 	  `PC_NEXT: begin
