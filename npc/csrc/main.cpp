@@ -745,17 +745,17 @@ void run_cycle(uint64_t n)
 	{
 	  inst_num ++;
 	  if(compute_running)
-		compute_len += compute_running;
+		compute_len += cycle_num - compute_running;
 	  else if(lsinst_running)
-		lsinst_len += lsinst_running;
+		lsinst_len += cycle_num - lsinst_running;
 	  else if(csr_running)
-		csr_len += csr_running;
+		csr_len += cycle_num - csr_running;
 	  else if(sys_running)
-		sys_len += sys_running;
+		sys_len += cycle_num - sys_running;
 	  else if(jmp_running)
-		jmp_len += jmp_running;
+		jmp_len += cycle_num - jmp_running;
 	  else if(branch_running)
-		branch_len += branch_running;
+		branch_len += cycle_num - branch_running;
       compute_running = 0;
       lsinst_running = 0;
       csr_running = 0;
