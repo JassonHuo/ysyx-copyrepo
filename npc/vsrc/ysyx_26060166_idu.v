@@ -1,6 +1,5 @@
 `include "global.vh"
 `ifdef VERILATOR
-import "DPI-C" function void ebreak();
 import "DPI-C" function void npc_abort();
 import "DPI-C" function void compute_plusOne();
 import "DPI-C" function void lsinst_plusOne();
@@ -27,6 +26,7 @@ module ysyx_26060166_idu(
   output reg wen,
   output is_branch,
   output is_signed,
+  output reg ebreak,
 
   output [3: 0] raddr1,
   output [3: 0] raddr2,
@@ -399,9 +399,12 @@ module ysyx_26060166_idu(
 		  3'b000:begin
 			wen = 1'b0;
 			if(csr_addr == 12'h001)begin  //ebreak
+			  /*
 `ifdef VERILATOR
 			  ebreak();
 `endif
+*/
+			  ebreak = 1'b1;
 			end
 			else if(csr_addr == 12'h000)begin  //ecall
 			  wen = 0;

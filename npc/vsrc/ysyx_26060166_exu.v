@@ -28,6 +28,7 @@ module ysyx_26060166_exu(
   input [31: 0] csr_imm,
   input [31: 0] csr_data_in,
   input [11: 0] csr_addr,
+  input ebreak,
 
   output [2: 0] csr_type_out,
   output [31: 0] csr_imm_out,
@@ -53,6 +54,7 @@ module ysyx_26060166_exu(
   output [31: 0] src2_out,
   output [1: 0] width_out,
   output is_signed_out,
+  output ebreak_out,
 
   input valid_pre,
   output ready_pre,
@@ -111,6 +113,7 @@ module ysyx_26060166_exu(
   reg [31: 0] csr_imm_reg;
   reg [31: 0] csr_data_reg;
   reg [11: 0] csr_addr_reg;
+  reg ebreak_reg;
 
   always@(posedge clk)begin
 	if(rst)begin
@@ -134,6 +137,7 @@ module ysyx_26060166_exu(
   	  csr_imm_reg<=0;
   	  csr_data_reg<=0;
   	  csr_addr_reg<=0;
+	  ebreak_reg <= 0;
 	end
 	else begin
 	  if(pre_succ)begin
@@ -157,11 +161,13 @@ module ysyx_26060166_exu(
 		csr_imm_reg<=csr_imm;
 		csr_data_reg<=csr_data_in;
 		csr_addr_reg<=csr_addr;
+		ebreak_reg <= ebreak;
 	  end
 	end
   end
 
 
+  assign ebreak_out = ebreak_reg;
   assign pc_sync_out = pc_sync_reg;
   assign pc_out = pc_reg;
   assign pc_src_out = pc_src_reg;

@@ -1,5 +1,6 @@
 `ifdef VERILATOR
   import "DPI-C" function void out_done(input npc_done);
+  import "DPI-C" function void ebreak();
 `endif
 
 `include "global.vh"
@@ -24,6 +25,7 @@ module ysyx_26060166_wbu(
   input [31: 0] csr_imm,
   input [31: 0] csr_data_in,
   input [11: 0] csr_addr,
+  input ebreak_in,
 
   output reg csr_en,
   output reg [31: 0] csr_wdata_out,
@@ -228,6 +230,13 @@ module ysyx_26060166_wbu(
 	  end
 	endcase
   end
+
+`ifdef VERILATOR
+  always@(posedge clk)begin
+	if(pre_succ && ebreak_in)
+	  ebreak();
+  end
+`endif
 
 
 endmodule

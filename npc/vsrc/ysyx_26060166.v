@@ -241,6 +241,10 @@ module ysyx_26060166(
   wire rlast_xbar_clint;
   wire [3: 0] rid_xbar_clint;
 
+  wire ebreak_idu_exu;
+  wire ebreak_exu_lsu;
+  wire ebreak_lsu_wbu;
+
   ysyx_26060166_clint clint0(
 	.clk(clock),
   	.arValid(arValid_xbar_clint),
@@ -495,7 +499,8 @@ module ysyx_26060166(
 	.valid_pre(valid_ifu_idu),
 	.ready_pre(ready_idu_ifu),
 	.valid_aft(valid_idu_exu),
-	.ready_aft(ready_exu_idu)
+	.ready_aft(ready_exu_idu),
+	.ebreak(ebreak_idu_exu)
   );
 
   ysyx_26060166_gpr gpr0(
@@ -557,7 +562,10 @@ module ysyx_26060166(
 	.valid_pre(valid_idu_exu),
 	.ready_pre(ready_exu_idu),
 	.valid_aft(valid_exu_lsu),
-	.ready_aft(ready_lsu_exu)
+	.ready_aft(ready_lsu_exu),
+
+	.ebreak(ebreak_idu_exu),
+	.ebreak_out(ebreak_exu_lsu)
   );
 
   ysyx_26060166_lsu lsu0(
@@ -633,7 +641,10 @@ module ysyx_26060166(
 	.rresp(rresp_xbar_lsu),
 	.lsu_rdata(rdata_xbar_lsu),
 	.rlast(rlast_xbar_lsu),
-	.rid(rid_xbar_lsu)
+	.rid(rid_xbar_lsu),
+
+	.ebreak(ebreak_exu_lsu),
+	.ebreak_out(ebreak_lsu_wbu)
   );
 
   ysyx_26060166_wbu wbu0(
@@ -672,9 +683,8 @@ module ysyx_26060166(
 	.yield_csren(yield_csren_wbu_csr),
 
 	.valid_pre(valid_lsu_wbu),
-	.ready_pre(ready_wbu_lsu)
-//	.valid_aft(valid_lsu_wbu),
-//	.ready_aft(ready_wbu_lsu)
+	.ready_pre(ready_wbu_lsu),
+	.ebreak_in(ebreak_lsu_wbu)
   );
 
   ysyx_26060166_csr csr0(
