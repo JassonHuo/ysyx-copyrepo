@@ -464,7 +464,7 @@ extern "C" void vm_write(int addr, int data, int mask)
 
 extern "C" void do_quitcheck()
 {
-  printf("\n==================Performance Report===================\n");
+  printf("\n===================Performance Report====================\n");
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
   printf("\nInst: \n");
@@ -479,7 +479,7 @@ extern "C" void do_quitcheck()
   printf("LSU   : %10lf\n", (double)lslayout_times / (double)lsinst_times);
   printf("IF BUS: %10lf\n", (double)ifbuswait_times / (double)inst_num);
   printf("IF AFT: %10lf\n", (double)ifvalidwait_times / (double)inst_num);
-  printf("=======================================================\n");
+  printf("=========================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
   if(NPC_state == NPC_ABORT)
