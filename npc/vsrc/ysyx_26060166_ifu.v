@@ -4,6 +4,7 @@
   import "DPI-C" function void if_layplusOne();
   import "DPI-C" function void if_buswait_plusOne();
   import "DPI-C" function void if_validwait_plusOne();
+  import "DPI-C" function void if_donewait_plusOne();
 `endif
 module ysyx_26060166_ifu(
   input clk,
@@ -98,6 +99,8 @@ module ysyx_26060166_ifu(
 	  if_buswait_plusOne();
 	if(state == IF_RUN && !ready)
 	  if_validwait_plusOne();
+	if(state == WAIT_DONE && !done)
+	  if_donewait_plusOne();
   end
 
   wire [6: 0] opcode = inst_out[6: 0];

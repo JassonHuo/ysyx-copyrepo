@@ -72,6 +72,7 @@ uint64_t lslayout_times = 0;
 uint64_t iflayout_times = 0;
 uint64_t ifbuswait_times = 0;
 uint64_t ifvalidwait_times = 0;
+uint64_t ifdonewait_times = 0;
 
 uint64_t compute_len = 0;
 uint64_t lsinst_len = 0;
@@ -576,6 +577,11 @@ extern "C" void if_buswait_plusOne()
 extern "C" void if_validwait_plusOne()
 {
   ifvalidwait_times ++;
+}
+
+extern "C" void if_donewait_plusOne()
+{
+  ifdonewait_times ++;
 }
 
 uint32_t hex2num(std::string &hex)
