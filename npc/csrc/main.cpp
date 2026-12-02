@@ -65,10 +65,11 @@ uint64_t exu_times = 0;
 uint64_t compute_times = 0;
 uint64_t lsinst_times = 0;
 uint64_t csr_times = 0;
-uint64_t sys_times = 0;
+uint64_t sys_times = 1;
 uint64_t jmp_times = 0;
 uint64_t branch_times = 0;
-uint64_t layout_times = 0;
+uint64_t lslayout_times = 0;
+uint64_t iflayout_times = 0;
 
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
@@ -450,13 +451,16 @@ extern "C" void do_quitcheck()
   printf("\n==================Performance Report===================\n");
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
-  printf("Inst: \n");
+  printf("\nInst: \n");
   printf("Compute   Inst: %10ld(%%%lf)\n", compute_times, 100 * (double)compute_times / (double)inst_num);
   printf("LoadStore Inst: %10ld(%%%lf)\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num);
   printf("Jump      Inst: %10ld(%%%lf)\n", jmp_times, 100 * (double)jmp_times / (double)inst_num);
   printf("Branch    Inst: %10ld(%%%lf)\n", branch_times, 100 * (double)branch_times / (double)inst_num);
   printf("Csr       Inst: %10ld(%%%lf)\n", csr_times, 100 * (double)csr_times / (double)inst_num);
   printf("System    Inst: %10ld(%%%lf)\n", sys_times, 100 * (double)sys_times / (double)inst_num);
+  printf("\nLayout: \n");
+  printf("IFU :           %10ld\n", iflayout_times);
+  printf("LSU :           %10ld\n", lslayout_times);
   printf("=======================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
@@ -528,6 +532,16 @@ extern "C" void jmp_plusOne()
 extern "C" void sys_plusOne()
 {
   sys_times ++;
+}
+
+extern "C" void ls_layplusOne()
+{
+  lslayout_times ++;
+}
+
+extern "C" void if_layplusOne()
+{
+  iflayout_times ++;
 }
 
 uint32_t hex2num(std::string &hex)

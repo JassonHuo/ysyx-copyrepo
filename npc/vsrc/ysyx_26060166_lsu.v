@@ -4,6 +4,7 @@ import "DPI-C" function int pmem_read(input int raddr);
 import "DPI-C" function void pmem_write(input int waddr, input int wdata, input byte wmask);
 */
 import "DPI-C" function void lsu_plusOne();
+import "DPI-C" function void ls_layplusOne();
 `endif
 
 module ysyx_26060166_lsu(
@@ -289,6 +290,8 @@ module ysyx_26060166_lsu(
   always@(posedge clk)begin
 	if(rValid && rReady)
 	  lsu_plusOne();
+	if(state != IDLE && state != RUN)
+	  ls_layplusOne();
   end
   wire [31: 0] addr_diff = arValid ? araddr: awaddr;
   always@(posedge clk)begin

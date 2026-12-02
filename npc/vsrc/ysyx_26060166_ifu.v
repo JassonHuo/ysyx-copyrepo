@@ -1,6 +1,7 @@
 `include "global.vh"
 `ifdef VERILATOR
   import "DPI-C" function void ifu_plusOne();
+  import "DPI-C" function void if_layplusOne();
 `endif
 module ysyx_26060166_ifu(
   input clk,
@@ -89,6 +90,8 @@ module ysyx_26060166_ifu(
   always@(posedge clk)begin
 	if(rValid && rReady)
 	  ifu_plusOne();
+	if((state == IF_WAITARREADY && arReady) || state == IF_WAITRVALID || state == IF_RREADY)
+	  if_layplusOne();
   end
 `endif
 
