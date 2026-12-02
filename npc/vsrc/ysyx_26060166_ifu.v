@@ -93,6 +93,27 @@ module ysyx_26060166_ifu(
 	if((state == IF_WAITARREADY && arReady) || state == IF_WAITRVALID || state == IF_RREADY)
 	  if_layplusOne();
   end
+
+  wire [6: 0] opcode = inst_out[6: 0];
+  wire [2: 0] funct3 = inst_out[14: 12];
+  always@(posedge clk)begin
+	if(valid)begin
+	  case(opcode)
+		7'b0110111, 7'b0010111, 7'b0010011, 7'b0110011: compute_plusOne();
+		7'b0000011, 7'b0100011: lsinst_plusOne();
+		7'b1101111, 7'b1100111: jmp_plusOne();
+		7'b1100011: branch_plusOne();
+		7'b1110011: begin
+		  case(funct3)
+			3'b000: sys_plusOne();
+			3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: csr_plusOne();
+			default:;
+		  endcase
+		end
+		default:;
+	  endcase
+	end
+  end
 `endif
 
 endmodule

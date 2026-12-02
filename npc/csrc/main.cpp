@@ -71,6 +71,20 @@ uint64_t branch_times = 0;
 uint64_t lslayout_times = 0;
 uint64_t iflayout_times = 0;
 
+uint64_t compute_len = 0;
+uint64_t lsinst_len = 0;
+uint64_t csr_len = 0;
+uint64_t sys_len = 1;
+uint64_t jmp_len = 0;
+uint64_t branch_len = 0;
+
+uint64_t compute_running = 0;
+uint64_t lsinst_running = 0;
+uint64_t csr_running = 0;
+uint64_t sys_running = 0;
+uint64_t jmp_running = 0;
+uint64_t branch_running = 0;
+
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
 void nvboard_bind_all_pins(TOP_NAME *top);
@@ -452,12 +466,12 @@ extern "C" void do_quitcheck()
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
   printf("\nInst: \n");
-  printf("Compute   Inst: %10ld(%%%lf)\n", compute_times, 100 * (double)compute_times / (double)inst_num);
-  printf("LoadStore Inst: %10ld(%%%lf)\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num);
-  printf("Jump      Inst: %10ld(%%%lf)\n", jmp_times, 100 * (double)jmp_times / (double)inst_num);
-  printf("Branch    Inst: %10ld(%%%lf)\n", branch_times, 100 * (double)branch_times / (double)inst_num);
-  printf("Csr       Inst: %10ld(%%%lf)\n", csr_times, 100 * (double)csr_times / (double)inst_num);
-  printf("System    Inst: %10ld(%%%lf)\n", sys_times, 100 * (double)sys_times / (double)inst_num);
+  printf("Compute   Inst: %10ld(%%%lf) Average Cycle: %lf\n", compute_times, 100 * (double)compute_times / (double)inst_num, (double)compute_len / (double)compute_times);
+  printf("LoadStore Inst: %10ld(%%%lf) Average Cycle: %lf\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num, (double)lsinst_len / (double)lsinst_times);
+  printf("Jump      Inst: %10ld(%%%lf) Average Cycle: %lf\n", jmp_times, 100 * (double)jmp_times / (double)inst_num, (double)jmp_len / (double)jmp_times);
+  printf("Branch    Inst: %10ld(%%%lf) Average Cycle: %lf\n", branch_times, 100 * (double)branch_times / (double)inst_num, (double)branch_len / (double)branch_times);
+  printf("Csr       Inst: %10ld(%%%lf) Average Cycle: %lf\n", csr_times, 100 * (double)csr_times / (double)inst_num, (double)csr_len / (double)csr_times);
+  printf("System    Inst: %10ld(%%%lf) Average Cycle: %lf\n", sys_times, 100 * (double)sys_times / (double)inst_num, (double)sys_len / (double)sys_times);
   printf("\nAverage Layout: \n");
   printf("IFU : %10lf\n", (double)iflayout_times / (double)inst_num);
   printf("LSU : %10lf\n", (double)lslayout_times / (double)lsinst_times);
@@ -507,31 +521,37 @@ extern "C" void exu_plusOne()
 extern "C" void compute_plusOne()
 {
   compute_times ++;
+  compute_running = cycle_num;
 }
 
 extern "C" void lsinst_plusOne()
 {
   lsinst_times ++;
+  lsinst_running = cycle_num;
 }
 
 extern "C" void csr_plusOne()
 {
   csr_times ++;
+  csr_running = cycle_num;
 }
 
 extern "C" void branch_plusOne()
 {
   branch_times ++;
+  branch_running = cycle_num;
 }
 
 extern "C" void jmp_plusOne()
 {
   jmp_times ++;
+  jmp_running = cycle_num;
 }
 
 extern "C" void sys_plusOne()
 {
   sys_times ++;
+  sys_running = cycle_num;
 }
 
 extern "C" void ls_layplusOne()
@@ -722,7 +742,27 @@ void run_cycle(uint64_t n)
 #endif
 	cycle_num ++;
 	if(done)
+	{
 	  inst_num ++;
+	  if(compute_running)
+		compute_len += compute_running;
+	  else if(lsinst_running)
+		lsinst_len += lsinst_running;
+	  else if(csr_running)
+		csr_len += csr_running;
+	  else if(sys_running)
+		sys_len += sys_running;
+	  else if(jmp_running)
+		jmp_len += jmp_running;
+	  else if(branch_running)
+		branch_len += branch_running;
+      compute_running = 0;
+      lsinst_running = 0;
+      csr_running = 0;
+      sys_running = 0;
+      jmp_running = 0;
+      branch_running = 0;
+	}
 	if(NPC_state != NPC_RUNNING)
 	{
 #ifdef CONFIG_ITRACE

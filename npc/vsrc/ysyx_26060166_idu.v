@@ -454,6 +454,7 @@ module ysyx_26060166_idu(
   end
   end
 
+  /*
 `ifdef VERILATOR
   always@(posedge clk)begin
 	if(valid_aft)begin
@@ -474,5 +475,6 @@ module ysyx_26060166_idu(
 	end
   end
 `endif
+*/
 
 endmodule
