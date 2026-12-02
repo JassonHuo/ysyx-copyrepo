@@ -70,6 +70,8 @@ uint64_t jmp_times = 0;
 uint64_t branch_times = 0;
 uint64_t lslayout_times = 0;
 uint64_t iflayout_times = 0;
+uint64_t ifbuswait_times = 0;
+uint64_t ifvalidwait_times = 0;
 
 uint64_t compute_len = 0;
 uint64_t lsinst_len = 0;
@@ -473,8 +475,9 @@ extern "C" void do_quitcheck()
   printf("Csr       Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", csr_times, 100 * (double)csr_times / (double)inst_num, (double)csr_len / (double)csr_times);
   printf("System    Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", sys_times, 100 * (double)sys_times / (double)inst_num, (double)sys_len / (double)sys_times);
   printf("\nAverage Layout: \n");
-  printf("IFU : %10lf\n", (double)iflayout_times / (double)inst_num);
-  printf("LSU : %10lf\n", (double)lslayout_times / (double)lsinst_times);
+  printf("IFU   : %10lf\n", (double)iflayout_times / (double)inst_num);
+  printf("LSU	: %10lf\n", (double)lslayout_times / (double)lsinst_times);
+  printf("IF BUS: %10lf\n", (double)ifbuswait_times / (double)inst_num);
   printf("=======================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
@@ -562,6 +565,16 @@ extern "C" void ls_layplusOne()
 extern "C" void if_layplusOne()
 {
   iflayout_times ++;
+}
+
+extern "C" void if_buswait_plusOne()
+{
+  ifbuswait_times ++;
+}
+
+extern "C" void if_validwait_plusOne()
+{
+  ifvalidwait_times ++;
 }
 
 uint32_t hex2num(std::string &hex)

@@ -2,6 +2,8 @@
 `ifdef VERILATOR
   import "DPI-C" function void ifu_plusOne();
   import "DPI-C" function void if_layplusOne();
+  import "DPI-C" function void if_buswait_plusOne();
+  import "DPI-C" function void if_validwait_plusOne();
 `endif
 module ysyx_26060166_ifu(
   input clk,
@@ -92,6 +94,10 @@ module ysyx_26060166_ifu(
 	  ifu_plusOne();
 	if((state == IF_WAITARREADY && arReady) || state == IF_WAITRVALID || state == IF_RREADY)
 	  if_layplusOne();
+	if(rValid && !rReady)
+	  if_buswait_plusOne();
+	if(state == IF_RUN && !ready)
+	  if_validwait_plusOne();
   end
 
   wire [6: 0] opcode = inst_out[6: 0];
