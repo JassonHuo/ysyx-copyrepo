@@ -459,8 +459,8 @@ extern "C" void do_quitcheck()
   printf("Csr       Inst: %10ld(%%%lf)\n", csr_times, 100 * (double)csr_times / (double)inst_num);
   printf("System    Inst: %10ld(%%%lf)\n", sys_times, 100 * (double)sys_times / (double)inst_num);
   printf("\nAverage Layout: \n");
-  printf("IFU :           %10lf\n", (double)iflayout_times / (double)inst_num);
-  printf("LSU :           %10lf\n", (double)lslayout_times / (double)lsinst_times);
+  printf("IFU : %10lf\n", (double)iflayout_times / (double)inst_num);
+  printf("LSU : %10lf\n", (double)lslayout_times / (double)lsinst_times);
   printf("=======================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
