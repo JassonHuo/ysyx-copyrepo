@@ -452,11 +452,11 @@ extern "C" void do_quitcheck()
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
   printf("Inst: \n");
   printf("Compute   Inst: %10ld(%%%lf)\n", compute_times, 100 * (double)compute_times / (double)inst_num);
-  printf("LoadStore Inst: %10ld\n", lsinst_times);
-  printf("Jump      Inst: %10ld\n", jmp_times);
-  printf("Branch    Inst: %10ld\n", branch_times);
-  printf("Csr       Inst: %10ld\n", csr_times);
-  printf("System    Inst: %10ld\n", sys_times);
+  printf("LoadStore Inst: %10ld(%%%lf)\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num);
+  printf("Jump      Inst: %10ld(%%%lf)\n", jmp_times, 100 * (double)jmp_times / (double)inst_num);
+  printf("Branch    Inst: %10ld(%%%lf)\n", branch_times, 100 * (double)branch_times / (double)inst_num);
+  printf("Csr       Inst: %10ld(%%%lf)\n", csr_times, 100 * (double)csr_times / (double)inst_num);
+  printf("System    Inst: %10ld(%%%lf)\n", sys_times, 100 * (double)sys_times / (double)inst_num);
   printf("=======================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
