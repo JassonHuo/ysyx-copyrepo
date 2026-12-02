@@ -466,12 +466,12 @@ extern "C" void do_quitcheck()
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
   printf("\nInst: \n");
-  printf("Compute   Inst: %10ld(%%%6.4lf) Average Cycle: %lf\n", compute_times, 100 * (double)compute_times / (double)inst_num, (double)compute_len / (double)compute_times);
-  printf("LoadStore Inst: %10ld(%%%6.4lf) Average Cycle: %lf\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num, (double)lsinst_len / (double)lsinst_times);
-  printf("Jump      Inst: %10ld(%%%6.4lf) Average Cycle: %lf\n", jmp_times, 100 * (double)jmp_times / (double)inst_num, (double)jmp_len / (double)jmp_times);
-  printf("Branch    Inst: %10ld(%%%6.4lf) Average Cycle: %lf\n", branch_times, 100 * (double)branch_times / (double)inst_num, (double)branch_len / (double)branch_times);
-  printf("Csr       Inst: %10ld(%%%6.4lf) Average Cycle: %lf\n", csr_times, 100 * (double)csr_times / (double)inst_num, (double)csr_len / (double)csr_times);
-  printf("System    Inst: %10ld(%%%6.4lf) Average Cycle: %lf\n", sys_times, 100 * (double)sys_times / (double)inst_num, (double)sys_len / (double)sys_times);
+  printf("Compute   Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", compute_times, 100 * (double)compute_times / (double)inst_num, (double)compute_len / (double)compute_times);
+  printf("LoadStore Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num, (double)lsinst_len / (double)lsinst_times);
+  printf("Jump      Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", jmp_times, 100 * (double)jmp_times / (double)inst_num, (double)jmp_len / (double)jmp_times);
+  printf("Branch    Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", branch_times, 100 * (double)branch_times / (double)inst_num, (double)branch_len / (double)branch_times);
+  printf("Csr       Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", csr_times, 100 * (double)csr_times / (double)inst_num, (double)csr_len / (double)csr_times);
+  printf("System    Inst: %10ld(%%%7.4lf) Average Cycle: %lf\n", sys_times, 100 * (double)sys_times / (double)inst_num, (double)sys_len / (double)sys_times);
   printf("\nAverage Layout: \n");
   printf("IFU : %10lf\n", (double)iflayout_times / (double)inst_num);
   printf("LSU : %10lf\n", (double)lslayout_times / (double)lsinst_times);
