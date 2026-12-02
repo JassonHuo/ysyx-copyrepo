@@ -96,6 +96,7 @@ module ysyx_26060166_wbu(
   reg [31: 0] csr_imm_reg;
   reg [31: 0] csr_data_in_reg;
   reg [11: 0] csr_addr_reg;
+  reg ebreak_reg;
 
   always@(posedge clk)begin
 	if(rst)begin
@@ -114,6 +115,7 @@ module ysyx_26060166_wbu(
       csr_imm_reg <= 0;
       csr_data_in_reg <= 0;
       csr_addr_reg <= 0;
+	  ebreak_reg <= 0;
 	end
 	else begin
 	  if(pre_succ)begin
@@ -132,6 +134,7 @@ module ysyx_26060166_wbu(
 		csr_imm_reg <= csr_imm;
 		csr_data_in_reg <= csr_data_in;
 		csr_addr_reg <= csr_addr;
+		ebreak_reg <= ebreak_in;
 	  end
 	end
   end
@@ -233,7 +236,7 @@ module ysyx_26060166_wbu(
 
 `ifdef VERILATOR
   always@(posedge clk)begin
-	if(pre_succ && ebreak_in)
+	if(state && ebreak_reg)
 	  ebreak();
   end
 `endif
