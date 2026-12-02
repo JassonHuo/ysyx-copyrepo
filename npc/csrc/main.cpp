@@ -451,7 +451,7 @@ extern "C" void do_quitcheck()
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
   printf("Inst: \n");
-  printf("Compute   Inst: %10ld(%%%ld)\n", compute_times, 100 * (double)compute_times / (double)inst_num);
+  printf("Compute   Inst: %10ld(%%%lf)\n", compute_times, 100 * (double)compute_times / (double)inst_num);
   printf("LoadStore Inst: %10ld\n", lsinst_times);
   printf("Jump      Inst: %10ld\n", jmp_times);
   printf("Branch    Inst: %10ld\n", branch_times);
