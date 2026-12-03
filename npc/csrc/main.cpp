@@ -323,6 +323,10 @@ extern "C" void TO_device()
   skip_pc = c_get_Pc();
 }
 
+static void check_axi()
+{
+}
+
 extern "C" int pmem_read(int addr)
 {
 #ifdef CONFIG_MTRACE
