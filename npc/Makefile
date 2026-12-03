@@ -84,7 +84,7 @@ endif
 LDFLAGS += -lreadline -g
 
 
-ifneq ($(ARCH),riscv32e-ysyxsoc)
+ifeq ($(ARCH),riscv32e-ysyxsoc)
 $(BIN): $(VSRC) $(CSRC) $(NVBOARD_ARCHIVE)
 	@rm -rf $(OBJ_DIR)
 	$(VERILATOR) $(VERILATOR_CFLAGS) \
