@@ -916,7 +916,7 @@ int main(int argc, char** argv) {
 #ifndef CONFIG_NPC
   nvboard_quit();
 #endif // CONFIG_NPC
-  printf("%08x\n", ((uint32_t*)flash)[0x8fdc >> 2]);
+  printf("%08x\n", ((uint32_t*)flash)[0xd6d >> 2]);
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();
