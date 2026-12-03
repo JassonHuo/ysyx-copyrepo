@@ -353,6 +353,8 @@ module ysyx_26060166(
   wire [3:0] io_master_rid_xbar_bridge;
 
   ysyx_26060166_bridge bridge0(
+	.clk(clock),
+	.rst(reset),
 	.io_master_awReady(io_master_awReady_xbar_bridge),
 	.io_master_awValid(io_master_awValid_xbar_bridge),
 	.io_master_awaddr(io_master_awaddr_xbar_bridge),

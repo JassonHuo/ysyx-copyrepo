@@ -1,4 +1,6 @@
 module ysyx_26060166_bridge(
+  input clk,
+  input rst,
   output io_master_awReady,
   input  io_master_awValid,
   input  [31:0] io_master_awaddr,
@@ -92,6 +94,7 @@ module ysyx_26060166_bridge(
   assign io_master_arburst_o = io_master_arburst;
   assign io_master_rReady_o = io_master_rReady;
 `else
+  /*
   assign io_master_awReady = 1;
   assign io_master_wReady = 1;
   assign io_master_bValid = 1;
@@ -103,25 +106,84 @@ module ysyx_26060166_bridge(
   assign io_master_rdata = 1;
   assign io_master_rlast = 1;
   assign io_master_rid = 1;
+  */
+  reg [31: 0] addr;
+  reg [31: 0] data;
 
-  assign io_master_awValid_o = 1;
-  assign io_master_awaddr_o = 1;
-  assign io_master_awid_o = 1;
-  assign io_master_awlen_o = 1;
-  assign io_master_awsize_o = 1;
-  assign io_master_awburst_o = 1;
-  assign io_master_wValid_o = 1;
-  assign io_master_wdata_o = 1;
-  assign io_master_wstrb_o = 1;
-  assign io_master_wlast_o = 1;
-  assign io_master_bReady_o = 1;
-  assign io_master_arValid_o = 1;
-  assign io_master_araddr_o = 1;
-  assign io_master_arid_o = 1;
-  assign io_master_arlen_o = 1;
-  assign io_master_arsize_o = 1;
-  assign io_master_arburst_o = 1;
-  assign io_master_rReady_o = 1;
+  localparam IDLE = 0, WAIT_WDATA = 1, OUT_RDATA = 3;
+  localparam WAIT_BREADY = 4;
+  reg [2: 0] state, next_state;
+  always@(*)begin
+	if(rst)
+	  next_state = IDLE;
+	else begin
+	  case(state)
+		IDLE: next_state = io_master_arValid ? OUT_RDATA: 
+		  (io_master_awValid ? WAIT_WDATA: IDLE);
+		WAIT_WDATA: next_state = io_master_wValid ? WAIT_BREADY: WAIT_WDATA;
+		OUT_RDATA: next_state = io_master_rReady ? WAIT_BREADY: OUT_RDATA;
+		WAIT_BREADY: next_state = io_master_bReady ? IDLE: WAIT_BREADY;
+		default: next_state = IDLE;
+	  endcase
+	end
+  end
+
+  always@(posedge clk)begin
+	if(rst)
+	  state <= IDLE;
+	else
+	  state <= next_state;
+  end
+
+  always@(posedge clk)begin
+	if(rst)
+	  addr <= 32'b0;
+	else if(state == IDLE)
+		addr <= io_master_arValid ? io_master_araddr:
+			(io_master_awValid ? io_master_awaddr: 32'h0);
+  end
+
+  always@(posedge clk)begin
+	if(rst)
+	  data <= 32'b0;
+	else begin
+	  if(state == IDLE && io_master_arValid)
+		data = pmem_read(io_master_araddr);
+	end
+  end
+
+  always@(posedge clk)begin
+	if(!rst)begin
+	  if(state == WAIT_WDATA && io_master_wValid)
+		pmem_write(addr, io_master_wdata, {4'b0, io_master_wstrb});
+	end
+  end
+
+  assign io_master_arReady = (state == IDLE);
+  assign io_master_awReady = (state == IDLE);
+  assign io_master_rdata = data;
+  assign io_master_rValid = (state == OUT_RDATA);
+  assign io_master_bValid = (state == WAIT_BREADY);
+  assign io_master_bresp = 0;
+
+  assign io_master_awValid_o = 0;
+  assign io_master_awaddr_o = 0;
+  assign io_master_awid_o = 0;
+  assign io_master_awlen_o = 0;
+  assign io_master_awsize_o = 0;
+  assign io_master_awburst_o = 0;
+  assign io_master_wValid_o = 0;
+  assign io_master_wdata_o = 0;
+  assign io_master_wstrb_o = 0;
+  assign io_master_wlast_o = 0;
+  assign io_master_bReady_o = 0;
+  assign io_master_arValid_o = 0;
+  assign io_master_araddr_o = 0;
+  assign io_master_arid_o = 0;
+  assign io_master_arlen_o = 0;
+  assign io_master_arsize_o = 0;
+  assign io_master_arburst_o = 0;
+  assign io_master_rReady_o = 0;
 `endif
 
 endmodule
