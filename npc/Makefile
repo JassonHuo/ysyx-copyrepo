@@ -1,6 +1,7 @@
 TOPNAME = ysyxSoCFull
 NXDC_FILE = constr/top.nxdc
 INC_PATH ?= 
+$(info $(ARCH))
 
 include ../Makefile 
 include $(NVBOARD_HOME)/scripts/nvboard.mk
@@ -12,8 +13,6 @@ VERILATOR_CFLAGS += -MMD --build -cc -O3 --x-assign fast \
 					--timescale "1ns/1ns" --no-timing \
 					--autoflush
 
-#VERILATOR_CFLAGS += -DRANDOMIZE_MEM_INIT
-#VERILATOR_CFLAGS += +define+RANDOM=1
 BUILD_DIR = ./build
 OBJ_DIR = $(BUILD_DIR)/obj_dir
 BIN = $(BUILD_DIR)/$(TOPNAME)
