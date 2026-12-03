@@ -17,7 +17,11 @@ module ysyx_26060166_pc(
 
   always@(posedge clk)begin
 	if(rst)
+`ifdef BY_NPC
+	  pc <= 32'h80000000;
+`else
 	  pc <= 32'h30000000;
+`endif
 	else if(pc_en)
 	  pc <= pc_in;
 	else 

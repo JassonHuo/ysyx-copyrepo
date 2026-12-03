@@ -71,6 +71,10 @@ CXXFLAGS += -O3 -g
 #CXXFLAGS += -fsanitize=address
 #LDFLAGS += -fsanitize=address
 
+ifneq ($(ARCH),riscv32e-ysyxsoc)
+	CXXFLAGS += -DCONFIG_NPC
+endif
+
 LDFLAGS += -lreadline -g
 
 

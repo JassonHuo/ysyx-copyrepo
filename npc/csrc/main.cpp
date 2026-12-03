@@ -342,7 +342,6 @@ extern "C" int pmem_read(int addr)
   else if(addr == 0x10000048) {to_device = true;skip_pc = c_get_Pc(); return (uint32_t)get_time();}
   else if(addr == 0x1000004c){to_device = true;  skip_pc = c_get_Pc(); return get_time() >> 32;}
   else if(addr >= 0x80000000 && addr <= 0x87ffffff) return mem[((uint32_t)addr - 0x80000000) >> 2];
-  else if(addr >= 0x30000000 && addr <= 0x3fffffff) return flash[((uint32_t)addr - 0x30000000) >> 2];
   else 
   {
 #ifdef CONFIG_MTRACE
@@ -372,7 +371,6 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 #endif
 	if(waddr == 0x10000048) {to_device = true; skip_pc = c_get_Pc(); return;}
 	else if(waddr == 0x1000004c) {to_device = true; skip_pc = c_get_Pc(); return;}
-	else if(waddr >= 0x30000000 && waddr <= 0x3fffffff) {printf("You cannot change the flash!\n"); assert(1);}
 	else if(waddr == 0x10000000)
 	{
 	  to_device = true;
