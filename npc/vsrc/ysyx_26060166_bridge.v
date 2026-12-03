@@ -110,7 +110,7 @@ module ysyx_26060166_bridge(
   reg [31: 0] addr;
   reg [31: 0] data;
 
-  localparam IDLE = 0, READ = 1, OUT_RDATA = 3, WRITE = 4;
+  localparam IDLE = 0, READ_DUMMY = 1, READ = 2, OUT_RDATA = 3, WRITE = 4;
   localparam WAIT_BREADY = 5;
   reg [2: 0] state, next_state;
   always@(*)begin
@@ -118,8 +118,9 @@ module ysyx_26060166_bridge(
 	  next_state = IDLE;
 	else begin
 	  case(state)
-		IDLE: next_state = io_master_arValid ? READ:
+		IDLE: next_state = io_master_arValid ? READ_DUMMY:
 		  (io_master_awValid ? WRITE: IDLE);
+		READ_DUMMY: next_state = READ;
 		READ: next_state = OUT_RDATA;
 		WRITE: next_state = WAIT_BREADY;
 		OUT_RDATA: next_state = io_master_rReady ? IDLE: OUT_RDATA;
