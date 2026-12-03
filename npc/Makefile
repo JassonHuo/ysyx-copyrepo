@@ -112,7 +112,7 @@ ELF ?= $(NPC_HOME)/csrc/add.elf
 all: default
 #	@echo "Write this Makefile by your self."
 
-run: $(BIN) Makefile
+run: $(BIN)
 #	@$^
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	$(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) -b
