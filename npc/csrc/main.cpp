@@ -360,7 +360,7 @@ extern "C" int pmem_read(int addr)
   if(addr == 0x02000000) {to_device = true; skip_pc = c_get_Pc(); return 0;}
   else if(addr == 0x10000048) {to_device = true;skip_pc = c_get_Pc(); return (uint32_t)get_time();}
   else if(addr == 0x1000004c){to_device = true;  skip_pc = c_get_Pc(); return get_time() >> 32;}
-  else if(addr >= 0x80000000 && addr <= 0x87ffffff) return mem[((uint32_t)addr - 0x80000000) >> 2];
+  else if(addr >= 0x80000000 && addr <= 0x87ffffff) return flash[((uint32_t)addr - 0x80000000) >> 2];
   else 
   {
 #ifdef CONFIG_MTRACE
@@ -399,7 +399,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 	}
 	else if(waddr >= 0x80000000 && waddr <= 0x87ffffff)
 	{
-	  uint32_t tmp = mem[((uint32_t)waddr - 0x80000000) >> 2];
+	  uint32_t tmp = flash[((uint32_t)waddr - 0x80000000) >> 2];
 	  uint32_t byte_mask = 0;
 	  uint32_t mask = 0;
 	  for (int byte = 0; byte < 4; byte ++)
@@ -423,7 +423,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 		wdata = wdata << 4;
 	  }
 	  tmp = (tmp & ~mask) | (wdata & mask);
-	  mem[((uint32_t)waddr - 0x80000000) >> 2] = tmp;
+	  flash[((uint32_t)waddr - 0x80000000) >> 2] = tmp;
 	}
 	else
 	{
