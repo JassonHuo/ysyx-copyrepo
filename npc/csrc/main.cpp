@@ -1,11 +1,17 @@
 #include <stdio.h>
-//#include <Vtop.h>
+#ifdef BY_NPC
+#include <Vtop.h>
+#else
 #include <VysyxSoCFull.h>
+#endif
 #include <verilated.h>
 #include <stdint.h>
 #include "svdpi.h"
-//#include "Vtop__Dpi.h"
+#ifdef BY_NPC
+#include "Vtop__Dpi.h"
+#else
 #include "VysyxSoCFull__Dpi.h"
+#endif
 #include <limits.h>
 #include <fstream>
 #include <cstring>
@@ -16,8 +22,11 @@
 #include "sdb.h"
 #include <capstone/capstone.h>
 #include <verilated_vcd_c.h>
-//#include "Vtop___024root.h"
+#ifdef BY_NPC
+#include "Vtop___024root.h"
+#else
 #include "VysyxSoCFull___024root.h"
+#endif
 #include <signal.h>
 #include <nvboard.h>
 

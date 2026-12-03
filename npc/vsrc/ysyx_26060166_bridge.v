@@ -60,6 +60,7 @@ module ysyx_26060166_bridge(
   input [3:0] io_master_rid_o
 );
 
+`ifndef BY_NPC
   assign io_master_awReady = io_master_awReady_o;
   assign io_master_wReady = io_master_wReady_o;
   assign io_master_bValid = io_master_bValid_o;
@@ -90,5 +91,37 @@ module ysyx_26060166_bridge(
   assign io_master_arsize_o = io_master_arsize;
   assign io_master_arburst_o = io_master_arburst;
   assign io_master_rReady_o = io_master_rReady;
+`else
+  assign io_master_awReady = 1;
+  assign io_master_wReady = 1;
+  assign io_master_bValid = 1;
+  assign io_master_bresp = 1;
+  assign io_master_bid = 1;
+  assign io_master_arReady = 1;
+  assign io_master_rValid = 1;
+  assign io_master_rresp = 1;
+  assign io_master_rdata = 1;
+  assign io_master_rlast = 1;
+  assign io_master_rid = 1;
+
+  assign io_master_awValid_o = 1;
+  assign io_master_awaddr_o = 1;
+  assign io_master_awid_o = 1;
+  assign io_master_awlen_o = 1;
+  assign io_master_awsize_o = 1;
+  assign io_master_awburst_o = 1;
+  assign io_master_wValid_o = 1;
+  assign io_master_wdata_o = 1;
+  assign io_master_wstrb_o = 1;
+  assign io_master_wlast_o = 1;
+  assign io_master_bReady_o = 1;
+  assign io_master_arValid_o = 1;
+  assign io_master_araddr_o = 1;
+  assign io_master_arid_o = 1;
+  assign io_master_arlen_o = 1;
+  assign io_master_arsize_o = 1;
+  assign io_master_arburst_o = 1;
+  assign io_master_rReady_o = 1;
+`endif
 
 endmodule

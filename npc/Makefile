@@ -17,6 +17,9 @@ VERILATOR_CFLAGS += -MMD --build -cc -O3 --x-assign fast \
 					--x-initial fast --noassert \
 					--timescale "1ns/1ns" --no-timing \
 					--autoflush
+ifeq ($(ARCH),riscv32e-npc)
+	VERILATOR_CFLAGS += -DBY_NPC
+endif
 
 #BUILD_DIR = ./build
 OBJ_DIR = $(BUILD_DIR)/obj_dir
