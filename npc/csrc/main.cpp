@@ -1,14 +1,14 @@
 #include <stdio.h>
-#ifdef BY_NPC
-#include <Vysyx_26060111.h>
+#ifdef CONFIG_NPC
+#include <Vysyx_26060166.h>
 #else
 #include <VysyxSoCFull.h>
 #endif
 #include <verilated.h>
 #include <stdint.h>
 #include "svdpi.h"
-#ifdef BY_NPC
-#include "Vtop__Dpi.h"
+#ifdef CONFIG_NPC
+#include "Vysyx_26060166__Dpi.h"
 #else
 #include "VysyxSoCFull__Dpi.h"
 #endif
@@ -22,13 +22,13 @@
 #include "sdb.h"
 #include <capstone/capstone.h>
 #include <verilated_vcd_c.h>
-#ifdef BY_NPC
-#include "Vtop___024root.h"
+#ifdef CONFIG_NPC
+#include "Vysyx_26060166___024root.h"
 #else
 #include "VysyxSoCFull___024root.h"
+#include <nvboard.h>
 #endif
 #include <signal.h>
-#include <nvboard.h>
 
 #define EBREAK 0x00100073 
 #define GREEN "\033[32m"
@@ -46,7 +46,11 @@
 #define cat(a, b) a##b
 #define CONCAT(x, y) cat(x, y)
 #define CSRCAT(x) CONCAT(CSR_PUBLIC_PATH, x)
+#ifdef CONFIG_NPC
+#define CSR_PUBLIC_PATH top->rootp->ysyx_26060166__DOT__csr0__DOT__
+#else
 #define CSR_PUBLIC_PATH top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__csr0__DOT__
+#endif
 
 #define TRACE(a) CONFIG_##a##TRACE
 #define CONFIG_TRACES  \
@@ -99,7 +103,9 @@ uint64_t branch_running = 0;
 
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
+#ifndef CONFIG_NPC
 void nvboard_bind_all_pins(TOP_NAME *top);
+#endif
 //static VysyxSoCFull *top = new VysyxSoCFull;
 VerilatedVcdC* tfp = new VerilatedVcdC;
 
@@ -612,7 +618,11 @@ uint32_t c_get_Reg(int idx)
   return (uint32_t)get_Reg(idx);
   */
   if(idx >= 0 && idx <= 15)
+#ifdef CONFIG_NPC
+	return top->rootp->ysyx_26060166__DOT__gpr0__DOT__Gpr__DOT__rf[idx];
+#else
 	return top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__gpr0__DOT__Gpr__DOT__rf[idx];
+#endif
   return 0;
 }
 
@@ -623,7 +633,11 @@ uint32_t c_get_Inst()
   svSetScope(svGetScopeFromName("TOP.top.idu0"));
   return (uint32_t)get_Inst();
   */
+#ifdef CONFIG_NPC
+  return top->rootp->ysyx_26060166__DOT__ifu0__DOT__inst;
+#else
   return top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu0__DOT__inst;
+#endif
 }
 
 uint32_t c_get_Pc()
@@ -633,7 +647,11 @@ uint32_t c_get_Pc()
   svSetScope(svGetScopeFromName("TOP.top.ifu0.pc0"));
   return (uint32_t)get_Pc();
   */
+#ifdef CONFIG_NPC
+  return top->rootp->ysyx_26060166__DOT__ifu0__DOT__pc0__DOT__pc;
+#else
   return top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu0__DOT__pc0__DOT__pc;
+#endif
 }
 
 uint32_t c_get_Csr(int idx)
@@ -664,7 +682,11 @@ void run_cycle(uint64_t n)
   bool output_pc = false;
   if(n != (uint64_t)-1)
 	output_pc = true;
+#ifdef CONFIG_NPC
+  for(uint64_t i = 0; i < n && NPC_state != NPC_END; i ++)
+#else
   for(uint64_t i = 0; i < n && NPC_state != NPC_END && nvboard_update(); i ++)
+#endif
   {
 #ifdef CONFIG_ITRACE
 	uint32_t isa_inst = c_get_Inst();
@@ -815,8 +837,10 @@ uint32_t char_test[] = {
 };
 
 int main(int argc, char** argv) {
+#ifndef CONFIG_NPC
   nvboard_bind_all_pins(top);
   nvboard_init();
+#endif
   struct sigaction sa;
   sa.sa_handler = sigint_handler;
   sigemptyset(&sa.sa_mask);
@@ -864,7 +888,9 @@ int main(int argc, char** argv) {
 #endif
 	top->clock = 1;
 	top->eval();
+#ifndef CONFIG_NPC
 	nvboard_update();
+#endif
 #ifdef CONFIG_WAVE
 	tfp->dump(contextp->time());
 	contextp->timeInc(1);
@@ -887,7 +913,9 @@ int main(int argc, char** argv) {
 #ifdef CONFIG_WAVE
   tfp->close();
 #endif
+#ifndef CONFIG_NPC
   nvboard_quit();
+#endif // CONFIG_NPC
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();

@@ -60,7 +60,7 @@ module ysyx_26060166_bridge(
   input [3:0] io_master_rid_o
 );
 
-`ifndef BY_NPC
+`ifndef CONFIG_NPC
   assign io_master_awReady = io_master_awReady_o;
   assign io_master_wReady = io_master_wReady_o;
   assign io_master_bValid = io_master_bValid_o;
