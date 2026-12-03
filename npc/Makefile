@@ -1,7 +1,7 @@
 TOPNAME = ysyxSoCFull
 NXDC_FILE = constr/top.nxdc
 INC_PATH ?= 
-$(info $(ARCH))
+$(info ARCH = $(ARCH))
 
 include ../Makefile 
 include $(NVBOARD_HOME)/scripts/nvboard.mk
