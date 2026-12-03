@@ -151,7 +151,7 @@ module ysyx_26060166_bridge(
 	  if(state == READ)
 		data <= pmem_read(addr);
 	  else if(state == IDLE && io_master_wValid)
-		data <= io_master_rdata;
+		data <= io_master_wdata;
 	end
   end
 
