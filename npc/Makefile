@@ -6,7 +6,6 @@ else ifeq ($(ARCH),riscv32e-npc)
     TOPNAME = ysyx_26060166
 
 endif
-BUILD_DIR = ./build/
 #NXDC_FILE = constr/top.nxdc
 INC_PATH ?= 
 
@@ -24,7 +23,7 @@ ifeq ($(ARCH),riscv32e-npc)
 	VERILATOR_CFLAGS += -DCONFIG_NPC
 endif
 
-#BUILD_DIR = ./build
+BUILD_DIR = ./build
 OBJ_DIR = $(BUILD_DIR)/obj_dir
 BIN = $(BUILD_DIR)/$(TOPNAME)
 
