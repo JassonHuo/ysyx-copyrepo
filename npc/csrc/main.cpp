@@ -426,7 +426,7 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 	  }
 	  tmp = (tmp & ~mask) | (wdata & mask);
 	  if((waddr - 0x80000000)  == 0xd6d )
-		printf("tmp: %08x, mask: %08x\n", tmp, mask);
+		printf("tmp: %08x, mask: %08x, wdata: %08x\n", tmp, mask, wdata);
 	  ((uint32_t*)flash)[((uint32_t)waddr - 0x80000000) >> 2] = tmp;
 	}
 	else
