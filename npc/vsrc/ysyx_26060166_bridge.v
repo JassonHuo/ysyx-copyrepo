@@ -110,8 +110,8 @@ module ysyx_26060166_bridge(
   reg [31: 0] addr;
   reg [31: 0] data;
 
-  localparam IDLE = 0, WAIT_WDATA = 1, OUT_RDATA = 3;
-  localparam WAIT_BREADY = 4;
+  localparam IDLE = 0, WAIT_WDATA = 1, OUT_RDATA = 3, WRITE = 4;
+  localparam WAIT_BREADY = 5;
   reg [2: 0] state, next_state;
   always@(*)begin
 	if(rst)
@@ -120,7 +120,8 @@ module ysyx_26060166_bridge(
 	  case(state)
 		IDLE: next_state = io_master_arValid ? OUT_RDATA: 
 		  (io_master_awValid ? WAIT_WDATA: IDLE);
-		WAIT_WDATA: next_state = io_master_wValid ? WAIT_BREADY: WAIT_WDATA;
+		WAIT_WDATA: next_state = io_master_wValid ? WRITE: WAIT_WDATA;
+		WRITE: next_state = WAIT_BREADY;
 		OUT_RDATA: next_state = io_master_rReady ? IDLE: OUT_RDATA;
 		WAIT_BREADY: next_state = io_master_bReady ? IDLE: WAIT_BREADY;
 		default: next_state = IDLE;
@@ -161,6 +162,7 @@ module ysyx_26060166_bridge(
 
   assign io_master_arReady = (state == IDLE);
   assign io_master_awReady = (state == IDLE);
+  assign io_master_wReady = (state == WRITE);
   assign io_master_rdata = data;
   assign io_master_rValid = (state == OUT_RDATA);
   assign io_master_bValid = (state == WAIT_BREADY);
