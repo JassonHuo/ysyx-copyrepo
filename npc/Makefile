@@ -1,12 +1,11 @@
 ifeq ($(ARCH),riscv32e-ysyxsoc)
     TOPNAME = ysyxSoCFull
-    BUILD_DIR = ./build/ysyxsoc
 
 else ifeq ($(ARCH),riscv32e-npc)
     TOPNAME = ysyx_26060166
-    BUILD_DIR = ./build/npc
 
 endif
+BUILD_DIR = ./build/
 NXDC_FILE = constr/top.nxdc
 INC_PATH ?= 
 
