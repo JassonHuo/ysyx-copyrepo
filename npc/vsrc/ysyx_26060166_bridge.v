@@ -164,7 +164,7 @@ module ysyx_26060166_bridge(
 
   assign io_master_arReady = (state == IDLE);
   assign io_master_awReady = (state == IDLE);
-  assign io_master_wReady = (state == WRITE);
+  assign io_master_wReady = (state == IDLE);
   assign io_master_rdata = data;
   assign io_master_rValid = (state == OUT_RDATA);
   assign io_master_bValid = (state == WAIT_BREADY);
