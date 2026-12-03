@@ -399,6 +399,8 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 	}
 	else if(waddr >= 0x80000000 && waddr <= 0x87ffffff)
 	{
+	  if((waddr - 0x80000000) >> 2 == 0xd6d)
+		printf("data: %08x\n", wdata);
 	  uint32_t tmp = ((uint32_t*)flash)[((uint32_t)waddr - 0x80000000) >> 2];
 	  uint32_t byte_mask = 0;
 	  uint32_t mask = 0;
