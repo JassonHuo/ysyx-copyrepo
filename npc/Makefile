@@ -1,11 +1,17 @@
-TOPNAME = ysyxSoCFull
+ifeq ($(ARCH),riscv32e-ysyxsoc)
+    TOPNAME = ysyxSoCFull
+    BUILD_DIR = ./build/ysyxsoc
+
+else ifeq ($(ARCH),riscv32e-npc)
+    TOPNAME = ysyx_26060166
+    BUILD_DIR = ./build/npc
+
+endif
 NXDC_FILE = constr/top.nxdc
 INC_PATH ?= 
-$(info ARCH = $(ARCH))
 
 include ../Makefile 
 include $(NVBOARD_HOME)/scripts/nvboard.mk
-
 
 VERILATOR = verilator
 VERILATOR_CFLAGS += -MMD --build -cc -O3 --x-assign fast \
@@ -13,7 +19,7 @@ VERILATOR_CFLAGS += -MMD --build -cc -O3 --x-assign fast \
 					--timescale "1ns/1ns" --no-timing \
 					--autoflush
 
-BUILD_DIR = ./build
+#BUILD_DIR = ./build
 OBJ_DIR = $(BUILD_DIR)/obj_dir
 BIN = $(BUILD_DIR)/$(TOPNAME)
 
@@ -40,15 +46,16 @@ $(SRC_AUTO_BIND) : $(NXDC_FILE)
 	python3 $(NVBOARD_HOME)/scripts/auto_pin_bind.py $^ $@
 
 VSRC = $(NPC_HOME)/vsrc/*.v
-#VSRC += $(SOC_HOME)/perip/*/*.v
+ifeq ($(ARCH),riscv32e-ysyxsoc)
 VSRC += $(shell find $(SOC_HOME)/perip -name "*.v")
 VSRC += $(SOC_HOME)/build/ysyxSoCFull.v
+VERILATOR_INCPATH += $(SOC_HOME)/perip/uart16550/rtl
+VERILATOR_INCPATH += $(SOC_HOME)/perip/spi/rtl
+endif
 CSRC = $(NPC_HOME)/csrc/*.c
 CSRC += $(NPC_HOME)/csrc/*.cpp
 CSRC += $(SRC_AUTO_BIND)
 VERILATOR_INCPATH += $(NPC_HOME)/vsrc
-VERILATOR_INCPATH += $(SOC_HOME)/perip/uart16550/rtl
-VERILATOR_INCPATH += $(SOC_HOME)/perip/spi/rtl
 VERILATOR_INCFLAGS = $(addprefix -I, $(VERILATOR_INCPATH))
 
 INCFLAGS = $(addprefix -I, $(INC_PATH))
@@ -61,8 +68,8 @@ CXXFLAGS += -O3 -g
 #CXXFLAGS += -DCONFIG_MEMDIFFTEST
 #CXXFLAGS += -DCONFIG_WAVE
 
-//CXXFLAGS += -fsanitize=address
-//LDFLAGS += -fsanitize=address
+#CXXFLAGS += -fsanitize=address
+#LDFLAGS += -fsanitize=address
 
 LDFLAGS += -lreadline -g
 
