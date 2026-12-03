@@ -1,6 +1,6 @@
 #include <stdio.h>
 #ifdef BY_NPC
-#include <Vtop.h>
+#include <Vysyx_26060111.h>
 #else
 #include <VysyxSoCFull.h>
 #endif
