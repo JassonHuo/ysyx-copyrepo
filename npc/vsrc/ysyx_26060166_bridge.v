@@ -121,7 +121,7 @@ module ysyx_26060166_bridge(
 		IDLE: next_state = io_master_arValid ? OUT_RDATA: 
 		  (io_master_awValid ? WAIT_WDATA: IDLE);
 		WAIT_WDATA: next_state = io_master_wValid ? WAIT_BREADY: WAIT_WDATA;
-		OUT_RDATA: next_state = io_master_rReady ? WAIT_BREADY: OUT_RDATA;
+		OUT_RDATA: next_state = io_master_rReady ? IDLE: OUT_RDATA;
 		WAIT_BREADY: next_state = io_master_bReady ? IDLE: WAIT_BREADY;
 		default: next_state = IDLE;
 	  endcase
