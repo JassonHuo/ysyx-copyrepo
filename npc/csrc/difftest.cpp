@@ -50,9 +50,9 @@ bool mem_check()
 }
 #endif
 
-uint32_t csr_idx[] = {0x300, 0x305, 0x341, 0x342};
+uint32_t csr_idx[] = {0xf11, 0xf12, 0x300, 0x305, 0x341, 0x342};
 const char* csr_name[] = {
-  "mstatus", "mtvec", "mepc", "mcause"
+  "endorid", "marchid", "mstatus", "mtvec", "mepc", "mcause"
 };
 int CSR_SIZE = ARR_SIZE(csr_idx);
 
@@ -115,7 +115,11 @@ void init_difftest()
 
 //  difftest_memcpy(0x80000000, (void*)mem, 0x7ffffff, DIFFTEST_TO_REF);
   difftest_memcpy(0x20000000, (void*)mem, 0x1000, DIFFTEST_TO_REF);
+#ifdef CONFIG_NPC
+  difftest_memcpy(0x80000000, (void*)flash, 0x10000000, DIFFTEST_TO_REF);
+#else
   difftest_memcpy(0x30000000, (void*)flash, 0x10000000, DIFFTEST_TO_REF);
+#endif
   get_all_Regs();
   difftest_regcpy((void*)npc_reg, DIFFTEST_TO_REF);
 #endif

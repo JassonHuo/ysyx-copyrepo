@@ -1,7 +1,12 @@
 `include "global.vh"
 `ifdef VERILATOR
-import "DPI-C" function void ebreak();
 import "DPI-C" function void npc_abort();
+import "DPI-C" function void compute_plusOne();
+import "DPI-C" function void lsinst_plusOne();
+import "DPI-C" function void csr_plusOne();
+import "DPI-C" function void branch_plusOne();
+import "DPI-C" function void jmp_plusOne();
+import "DPI-C" function void sys_plusOne();
 `endif
 module ysyx_26060166_idu(
   input clk,
@@ -21,6 +26,7 @@ module ysyx_26060166_idu(
   output reg wen,
   output is_branch,
   output is_signed,
+  output reg ebreak,
 
   output [3: 0] raddr1,
   output [3: 0] raddr2,
@@ -36,7 +42,6 @@ module ysyx_26060166_idu(
   output [31: 0] pc_out,
   output [31: 0] pc_sync_out,
 
-  output reg [7: 0] wmask,
   output reg mem_wen,
 
   output reg mem_valid,
@@ -48,42 +53,64 @@ module ysyx_26060166_idu(
   input ready_aft
 );
   
+/*
 `ifdef VERILATOR
   (* verilator public_flat_wb *) wire [31: 0] inst = inst_in;
 `else
   wire [31: 0] inst = inst_in;
 `endif
+*/
 
-  assign pc_out = pc_in;
-  assign pc_sync_out = pc_sync_in;
+`ifdef VERILATOR
+  (* verilator public_flat_wb *) reg [31: 0] inst;
+`else
+  reg [31: 0] inst;
+`endif
+
+  reg [31: 0] pc_reg;
+  reg [31: 0] pc_sync_reg;
+  assign pc_out = pc_reg;
+  assign pc_sync_out = pc_sync_reg;
   wire pre_succ = valid_pre & ready_pre;
 
+  localparam IDLE = 0, WAIT_READY = 1;
   reg state, next_state;
 
   always@(*)begin
 	if(rst)
-	  next_state = `IDLE;
+	  next_state = IDLE;
 	else begin
 	  case(state)
-		`IDLE: next_state = valid_aft ? `WAIT_READY: `IDLE;
-		`WAIT_READY: next_state = ready_aft ? `IDLE: `WAIT_READY;
-		default: next_state = `IDLE;
+		IDLE: next_state = valid_pre ? WAIT_READY: IDLE;
+		WAIT_READY: next_state = ready_aft ? IDLE: WAIT_READY;
+		default: next_state = IDLE;
 	  endcase
 	end
   end
-
-//  assign ready_pre = valid_pre & (state == `IDLE);
+  assign ready_pre = ~state;
+  assign valid_aft = state;
 
   always@(posedge clk)begin
 	if(rst)
-	  state <= `IDLE;
+	  state <= IDLE;
 	else begin
 	  state <= next_state;
 	end
   end
 
-  assign ready_pre = valid_pre;
-  assign valid_aft = ready_pre & valid_pre;
+  always@(posedge clk)begin
+	if(rst)begin
+	  inst <= 32'b0;
+	  pc_reg <= 32'b0;
+	  pc_sync_reg <= 32'b0;
+	end
+	else
+	  if(pre_succ)begin
+		inst <= inst_in;
+		pc_reg <= pc_in;
+		pc_sync_reg <= pc_sync_in;
+	  end
+  end
 
   wire [6: 0] opcode;
   wire [4: 0] rs1;
@@ -128,14 +155,14 @@ module ysyx_26060166_idu(
 	alu_op = `ALU_STOP;
 	reg_src = `RD_ALU;
 	wen = 0;
-	wmask = 8'b0;
 	mem_wen = 0;
 	mem_valid = 0;
 	width = 0;
 	is_branch = 0;
 	is_signed = 0;
 	csr_type = `CSR_NO;
-	if(pre_succ)begin
+	csr_imm = 0;
+	if(state == WAIT_READY)begin
 	case(opcode)
 	  7'b0110111:begin   //LUI
 		imm = Uimm;
@@ -373,9 +400,12 @@ module ysyx_26060166_idu(
 		  3'b000:begin
 			wen = 1'b0;
 			if(csr_addr == 12'h001)begin  //ebreak
+			  /*
 `ifdef VERILATOR
 			  ebreak();
 `endif
+*/
+			  ebreak = 1'b1;
 			end
 			else if(csr_addr == 12'h000)begin  //ecall
 			  wen = 0;
@@ -427,5 +457,28 @@ module ysyx_26060166_idu(
 	endcase
   end
   end
+
+  /*
+`ifdef VERILATOR
+  always@(posedge clk)begin
+	if(valid_aft)begin
+	  case(opcode)
+		7'b0110111, 7'b0010111, 7'b0010011, 7'b0110011: compute_plusOne();
+		7'b0000011, 7'b0100011: lsinst_plusOne();
+		7'b1101111, 7'b1100111: jmp_plusOne();
+		7'b1100011: branch_plusOne();
+		7'b1110011: begin
+		  case(funct3)
+			3'b000: sys_plusOne();
+			3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: csr_plusOne();
+			default:;
+		  endcase
+		end
+		default:;
+	  endcase
+	end
+  end
+`endif
+*/
 
 endmodule

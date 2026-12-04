@@ -1,4 +1,11 @@
 `include "global.vh"
+`ifdef VERILATOR
+  import "DPI-C" function void ifu_plusOne();
+  import "DPI-C" function void if_layplusOne();
+  import "DPI-C" function void if_buswait_plusOne();
+  import "DPI-C" function void if_validwait_plusOne();
+  import "DPI-C" function void if_donewait_plusOne();
+`endif
 module ysyx_26060166_ifu(
   input clk,
   input rst,
@@ -37,7 +44,7 @@ module ysyx_26060166_ifu(
   assign arburst = `BURST_FIXED;
 
   reg [2: 0] state, next_state;
-  parameter IF_WAITARREADY = 0, IF_WAITRVALID = 1, IF_RREADY = 2, IF_RUN = 3;
+  parameter IF_WAITARREADY = 0, IF_WAITRVALID = 1, IF_RREADY = 2, IF_RUN = 3, WAIT_DONE = 4;
   always@(*)begin
 	if(rst)
 	  next_state = IF_WAITARREADY;
@@ -46,7 +53,8 @@ module ysyx_26060166_ifu(
 		IF_WAITARREADY: next_state = arReady ? IF_WAITRVALID: IF_WAITARREADY;
 		IF_WAITRVALID: next_state = rValid ? IF_RREADY: IF_WAITRVALID;
 		IF_RREADY: next_state = IF_RUN;
-		IF_RUN: next_state = done ? IF_WAITARREADY: IF_RUN;
+		IF_RUN: next_state = ready ? WAIT_DONE: IF_RUN;
+		WAIT_DONE: next_state = done ? IF_WAITARREADY: WAIT_DONE;
 		default: next_state = IF_WAITARREADY;
 	  endcase
 	end
@@ -58,19 +66,6 @@ module ysyx_26060166_ifu(
 	else
 	  state <= next_state;
   end
-
-  //lsfm
-  reg [3: 0] lsfm;
-  initial begin
-	lsfm = 4'b1001;
-  end
-  always@(posedge clk)begin
-	if(lsfm == 0)
-	  lsfm <= 4'b1001;
-	lsfm <= {lsfm[2: 0], lsfm[0] ^ lsfm[1] ^ lsfm[3]};
-  end
-  reg [3: 0] counter;
-  //end
 
   assign valid = (state == IF_RUN);
   
@@ -94,5 +89,40 @@ module ysyx_26060166_ifu(
 	.pc_sync(pc_sync_out)
   );
 
+`ifdef VERILATOR
+  always@(posedge clk)begin
+	if(rValid && rReady)
+	  ifu_plusOne();
+	if((state == IF_WAITARREADY && arReady) || state == IF_WAITRVALID || state == IF_RREADY)
+	  if_layplusOne();
+	if(rValid && !rReady)
+	  if_buswait_plusOne();
+	if(state == IF_RUN && !ready)
+	  if_validwait_plusOne();
+	if(state == WAIT_DONE && !done)
+	  if_donewait_plusOne();
+  end
+
+  wire [6: 0] opcode = inst_out[6: 0];
+  wire [2: 0] funct3 = inst_out[14: 12];
+  always@(posedge clk)begin
+	if(valid)begin
+	  case(opcode)
+		7'b0110111, 7'b0010111, 7'b0010011, 7'b0110011: compute_plusOne();
+		7'b0000011, 7'b0100011: lsinst_plusOne();
+		7'b1101111, 7'b1100111: jmp_plusOne();
+		7'b1100011: branch_plusOne();
+		7'b1110011: begin
+		  case(funct3)
+			3'b000: sys_plusOne();
+			3'b001, 3'b010, 3'b011, 3'b101, 3'b110, 3'b111: csr_plusOne();
+			default:;
+		  endcase
+		end
+		default:;
+	  endcase
+	end
+  end
+`endif
 
 endmodule

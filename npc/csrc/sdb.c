@@ -4,7 +4,9 @@
 #include <stdlib.h>
 #include "sdb.h"
 #include <stdint.h>
+#ifndef CONFIG_NPC
 #include <nvboard.h>
+#endif /* ifdef CONFIG_NPC */
 
 static int cmd_help(char *args);
 static int cmd_si(char *args);

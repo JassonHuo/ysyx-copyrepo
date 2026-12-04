@@ -1,11 +1,17 @@
 #include <stdio.h>
-//#include <Vtop.h>
+#ifdef CONFIG_NPC
+#include <Vysyx_26060166.h>
+#else
 #include <VysyxSoCFull.h>
+#endif
 #include <verilated.h>
 #include <stdint.h>
 #include "svdpi.h"
-//#include "Vtop__Dpi.h"
+#ifdef CONFIG_NPC
+#include "Vysyx_26060166__Dpi.h"
+#else
 #include "VysyxSoCFull__Dpi.h"
+#endif
 #include <limits.h>
 #include <fstream>
 #include <cstring>
@@ -16,10 +22,13 @@
 #include "sdb.h"
 #include <capstone/capstone.h>
 #include <verilated_vcd_c.h>
-//#include "Vtop___024root.h"
+#ifdef CONFIG_NPC
+#include "Vysyx_26060166___024root.h"
+#else
 #include "VysyxSoCFull___024root.h"
-#include <signal.h>
 #include <nvboard.h>
+#endif
+#include <signal.h>
 
 #define EBREAK 0x00100073 
 #define GREEN "\033[32m"
@@ -37,7 +46,11 @@
 #define cat(a, b) a##b
 #define CONCAT(x, y) cat(x, y)
 #define CSRCAT(x) CONCAT(CSR_PUBLIC_PATH, x)
+#ifdef CONFIG_NPC
+#define CSR_PUBLIC_PATH top->rootp->ysyx_26060166__DOT__csr0__DOT__
+#else
 #define CSR_PUBLIC_PATH top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__csr0__DOT__
+#endif
 
 #define TRACE(a) CONFIG_##a##TRACE
 #define CONFIG_TRACES  \
@@ -57,9 +70,42 @@ uint8_t psram[4 * 1024 * 1024] = {0};
 uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 uint32_t video_ram[640 * 480] = {0};
 
+uint64_t cycle_num = 0;
+uint64_t inst_num = 1;
+uint64_t ifu_times = 0;
+uint64_t lsu_times = 0;
+uint64_t exu_times = 0;
+uint64_t compute_times = 0;
+uint64_t lsinst_times = 0;
+uint64_t csr_times = 0;
+uint64_t sys_times = 1;
+uint64_t jmp_times = 0;
+uint64_t branch_times = 0;
+uint64_t lslayout_times = 0;
+uint64_t iflayout_times = 0;
+uint64_t ifbuswait_times = 0;
+uint64_t ifvalidwait_times = 0;
+uint64_t ifdonewait_times = 0;
+
+uint64_t compute_len = 0;
+uint64_t lsinst_len = 0;
+uint64_t csr_len = 0;
+uint64_t sys_len = 1;
+uint64_t jmp_len = 0;
+uint64_t branch_len = 0;
+
+uint64_t compute_running = 0;
+uint64_t lsinst_running = 0;
+uint64_t csr_running = 0;
+uint64_t sys_running = 0;
+uint64_t jmp_running = 0;
+uint64_t branch_running = 0;
+
 static VerilatedContext *contextp = new VerilatedContext;
 static TOP_NAME *top = new TOP_NAME;
+#ifndef CONFIG_NPC
 void nvboard_bind_all_pins(TOP_NAME *top);
+#endif
 //static VysyxSoCFull *top = new VysyxSoCFull;
 VerilatedVcdC* tfp = new VerilatedVcdC;
 
@@ -292,6 +338,10 @@ extern "C" void TO_device()
   skip_pc = c_get_Pc();
 }
 
+static void check_axi()
+{
+}
+
 extern "C" int pmem_read(int addr)
 {
 #ifdef CONFIG_MTRACE
@@ -310,8 +360,7 @@ extern "C" int pmem_read(int addr)
   if(addr == 0x02000000) {to_device = true; skip_pc = c_get_Pc(); return 0;}
   else if(addr == 0x10000048) {to_device = true;skip_pc = c_get_Pc(); return (uint32_t)get_time();}
   else if(addr == 0x1000004c){to_device = true;  skip_pc = c_get_Pc(); return get_time() >> 32;}
-  else if(addr >= 0x80000000 && addr <= 0x87ffffff) return mem[((uint32_t)addr - 0x80000000) >> 2];
-  else if(addr >= 0x30000000 && addr <= 0x3fffffff) return flash[((uint32_t)addr - 0x30000000) >> 2];
+  else if(addr >= 0x80000000 && addr <= 0x87ffffff) return ((uint32_t*)flash)[((uint32_t)addr - 0x80000000) >> 2];
   else 
   {
 #ifdef CONFIG_MTRACE
@@ -341,7 +390,6 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 #endif
 	if(waddr == 0x10000048) {to_device = true; skip_pc = c_get_Pc(); return;}
 	else if(waddr == 0x1000004c) {to_device = true; skip_pc = c_get_Pc(); return;}
-	else if(waddr >= 0x30000000 && waddr <= 0x3fffffff) {printf("You cannot change the flash!\n"); assert(1);}
 	else if(waddr == 0x10000000)
 	{
 	  to_device = true;
@@ -351,9 +399,10 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 	}
 	else if(waddr >= 0x80000000 && waddr <= 0x87ffffff)
 	{
-	  uint32_t tmp = mem[((uint32_t)waddr - 0x80000000) >> 2];
+	  uint32_t tmp = ((uint32_t*)flash)[((uint32_t)waddr - 0x80000000) >> 2];
 	  uint32_t byte_mask = 0;
 	  uint32_t mask = 0;
+	  /*
 	  for (int byte = 0; byte < 4; byte ++)
 	  {
 		byte_mask = wmask % 2;
@@ -374,8 +423,16 @@ extern "C" void pmem_write(int waddr, int wdata, char wmask)
 		tmp_mask = tmp_mask << 4;
 		wdata = wdata << 4;
 	  }
+	  */
+	  if(wmask % 2) mask |= 0xFF;
+	  wmask /= 2;
+	  if(wmask % 2) mask |= 0xFF00;
+	  wmask /= 2;
+	  if(wmask % 2) mask |= 0xFF0000;
+	  wmask /= 2;
+	  if(wmask % 2) mask |= 0xFF000000;
 	  tmp = (tmp & ~mask) | (wdata & mask);
-	  mem[((uint32_t)waddr - 0x80000000) >> 2] = tmp;
+	  ((uint32_t*)flash)[((uint32_t)waddr - 0x80000000) >> 2] = tmp;
 	}
 	else
 	{
@@ -434,6 +491,24 @@ extern "C" void vm_write(int addr, int data, int mask)
 
 extern "C" void do_quitcheck()
 {
+  printf("\n===================Performance Report====================\n");
+  printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
+  printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
+  printf("\nInst: \n");
+  printf("Compute   Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", compute_times, 100 * (double)compute_times / (double)inst_num, (double)compute_len / (double)compute_times);
+  printf("LoadStore Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", lsinst_times, 100 * (double)lsinst_times / (double)inst_num, (double)lsinst_len / (double)lsinst_times);
+  printf("Jump      Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", jmp_times, 100 * (double)jmp_times / (double)inst_num, (double)jmp_len / (double)jmp_times);
+  printf("Branch    Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", branch_times, 100 * (double)branch_times / (double)inst_num, (double)branch_len / (double)branch_times);
+  printf("Csr       Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", csr_times, 100 * (double)csr_times / (double)inst_num, (double)csr_len / (double)csr_times);
+  printf("System    Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", sys_times, 100 * (double)sys_times / (double)inst_num, (double)sys_len / (double)sys_times);
+  printf("\nAverage Layout: \n");
+  printf("LSU        : %10lf\n", (double)lslayout_times / (double)lsinst_times);
+  printf("IF WAITDATA: %10lf\n", (double)iflayout_times / (double)inst_num);
+  printf("IF BUS     : %10lf\n", (double)ifbuswait_times / (double)inst_num);
+  printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
+  printf("IF WAITDONE: %10lf\n", (double)ifdonewait_times / (double)inst_num);
+  printf("=========================================================\n");
+	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
   if(NPC_state == NPC_ABORT)
   {
@@ -460,6 +535,82 @@ extern "C" void out_done(svLogic npc_done)
   done = npc_done;
 }
 
+extern "C" void ifu_plusOne()
+{
+  ifu_times ++;
+}
+
+extern "C" void lsu_plusOne()
+{
+  lsu_times ++;
+}
+
+extern "C" void exu_plusOne()
+{
+  exu_times ++;
+}
+
+extern "C" void compute_plusOne()
+{
+  compute_times ++;
+  compute_running = cycle_num;
+}
+
+extern "C" void lsinst_plusOne()
+{
+  lsinst_times ++;
+  lsinst_running = cycle_num;
+}
+
+extern "C" void csr_plusOne()
+{
+  csr_times ++;
+  csr_running = cycle_num;
+}
+
+extern "C" void branch_plusOne()
+{
+  branch_times ++;
+  branch_running = cycle_num;
+}
+
+extern "C" void jmp_plusOne()
+{
+  jmp_times ++;
+  jmp_running = cycle_num;
+}
+
+extern "C" void sys_plusOne()
+{
+  sys_times ++;
+  sys_running = cycle_num;
+}
+
+extern "C" void ls_layplusOne()
+{
+  lslayout_times ++;
+}
+
+extern "C" void if_layplusOne()
+{
+  iflayout_times ++;
+}
+
+extern "C" void if_buswait_plusOne()
+{
+  ifbuswait_times ++;
+}
+
+extern "C" void if_validwait_plusOne()
+{
+  ifvalidwait_times ++;
+}
+
+extern "C" void if_donewait_plusOne()
+{
+  ifdonewait_times ++;
+}
+
 uint32_t hex2num(std::string &hex)
 {
   return std::stoul(hex, nullptr, 16);
@@ -476,7 +627,11 @@ uint32_t c_get_Reg(int idx)
   return (uint32_t)get_Reg(idx);
   */
   if(idx >= 0 && idx <= 15)
+#ifdef CONFIG_NPC
+	return top->rootp->ysyx_26060166__DOT__gpr0__DOT__Gpr__DOT__rf[idx];
+#else
 	return top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__gpr0__DOT__Gpr__DOT__rf[idx];
+#endif
   return 0;
 }
 
@@ -487,7 +642,11 @@ uint32_t c_get_Inst()
   svSetScope(svGetScopeFromName("TOP.top.idu0"));
   return (uint32_t)get_Inst();
   */
+#ifdef CONFIG_NPC
+  return top->rootp->ysyx_26060166__DOT__ifu0__DOT__inst;
+#else
   return top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu0__DOT__inst;
+#endif
 }
 
 uint32_t c_get_Pc()
@@ -497,7 +656,11 @@ uint32_t c_get_Pc()
   svSetScope(svGetScopeFromName("TOP.top.ifu0.pc0"));
   return (uint32_t)get_Pc();
   */
+#ifdef CONFIG_NPC
+  return top->rootp->ysyx_26060166__DOT__ifu0__DOT__pc0__DOT__pc;
+#else
   return top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__ifu0__DOT__pc0__DOT__pc;
+#endif
 }
 
 uint32_t c_get_Csr(int idx)
@@ -507,7 +670,11 @@ uint32_t c_get_Csr(int idx)
   svSetScope(svGetScopeFromName("TOP.top.csr0"));
   return (uint32_t)get_Csr(idx);
   */
-  if(idx == 0x341)
+  if(idx == 0xf11)
+	return CSRCAT(mvendorid);
+  else if(idx == 0xf12)
+	return CSRCAT(marchid);
+  else if(idx == 0x341)
 	return CSRCAT(mepc);
   else if(idx == 0x342)
 	return CSRCAT(mcause);
@@ -524,7 +691,11 @@ void run_cycle(uint64_t n)
   bool output_pc = false;
   if(n != (uint64_t)-1)
 	output_pc = true;
+#ifdef CONFIG_NPC
+  for(uint64_t i = 0; i < n && NPC_state != NPC_END; i ++)
+#else
   for(uint64_t i = 0; i < n && NPC_state != NPC_END && nvboard_update(); i ++)
+#endif
   {
 #ifdef CONFIG_ITRACE
 	uint32_t isa_inst = c_get_Inst();
@@ -626,12 +797,35 @@ void run_cycle(uint64_t n)
 #endif
 #ifdef CONFIG_DIFFTEST
 //	static bool done;
-	static bool pre_done;
-	pre_done = done;
+//	static bool pre_done;
+//	pre_done = done;
 //	done = top->rootp->ysyxSoCFull__DOT__asic__DOT__cpu__DOT__cpu__DOT__wbu0__DOT__done;
-	if(pre_done & ~done)
+	if(done)
 	  difftest_step();
 #endif
+	cycle_num ++;
+	if(done)
+	{
+	  inst_num ++;
+	  if(compute_running)
+		compute_len += cycle_num - compute_running;
+	  else if(lsinst_running)
+		lsinst_len += cycle_num - lsinst_running;
+	  else if(csr_running)
+		csr_len += cycle_num - csr_running;
+	  else if(sys_running)
+		sys_len += cycle_num - sys_running;
+	  else if(jmp_running)
+		jmp_len += cycle_num - jmp_running;
+	  else if(branch_running)
+		branch_len += cycle_num - branch_running;
+      compute_running = 0;
+      lsinst_running = 0;
+      csr_running = 0;
+      sys_running = 0;
+      jmp_running = 0;
+      branch_running = 0;
+	}
 	if(NPC_state != NPC_RUNNING)
 	{
 #ifdef CONFIG_ITRACE
@@ -652,8 +846,10 @@ uint32_t char_test[] = {
 };
 
 int main(int argc, char** argv) {
+#ifndef CONFIG_NPC
   nvboard_bind_all_pins(top);
   nvboard_init();
+#endif
   struct sigaction sa;
   sa.sa_handler = sigint_handler;
   sigemptyset(&sa.sa_mask);
@@ -668,15 +864,17 @@ int main(int argc, char** argv) {
   }
   */
   Verilated::commandArgs(argc, argv);
+  /*
+  printf(BLUE "Open physical memory area [0x80000000, 0x87ffffff]" RESET "\n");
+  printf(BLUE "Open device serial at [0x10000000, 0x10000004]" RESET "\n");
+  printf(BLUE "Open device rtc at [0x10000048, 0x1000004f]" RESET "\n");
+  */
 #ifdef CONFIG_WAVE
   Verilated::traceEverOn(true);
   top->trace(tfp, 99);
   tfp->open("wave.vcd");
   printf(BLUE "[%s %d %s] Open wave dump to wave.vcd" RESET "\n", __FILE__, __LINE__, __func__);
 #endif
-  printf(BLUE "Open physical memory area [0x80000000, 0x87ffffff]" RESET "\n");
-  printf(BLUE "Open device serial at [0x10000000, 0x10000004]" RESET "\n");
-  printf(BLUE "Open device rtc at [0x10000048, 0x1000004f]" RESET "\n");
 
   read_arg(argc, argv);
   init_disasm();
@@ -699,6 +897,9 @@ int main(int argc, char** argv) {
 #endif
 	top->clock = 1;
 	top->eval();
+#ifndef CONFIG_NPC
+	nvboard_update();
+#endif
 #ifdef CONFIG_WAVE
 	tfp->dump(contextp->time());
 	contextp->timeInc(1);
@@ -721,7 +922,9 @@ int main(int argc, char** argv) {
 #ifdef CONFIG_WAVE
   tfp->close();
 #endif
+#ifndef CONFIG_NPC
   nvboard_quit();
+#endif // CONFIG_NPC
   if(NPC_state == NPC_QUIT)
 	return 0;
   do_quitcheck();

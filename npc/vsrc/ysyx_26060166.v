@@ -119,8 +119,6 @@ module ysyx_26060166(
 
   wire mem_wen_idu_exu;
   wire mem_wen_exu_lsu;
-  wire [7: 0] wmask_idu_exu;
-  wire [7: 0] wmask_exu_lsu;
 
   wire mem_valid_idu_exu;
   wire mem_valid_exu_lsu;
@@ -243,6 +241,10 @@ module ysyx_26060166(
   wire rlast_xbar_clint;
   wire [3: 0] rid_xbar_clint;
 
+  wire ebreak_idu_exu;
+  wire ebreak_exu_lsu;
+  wire ebreak_lsu_wbu;
+
   ysyx_26060166_clint clint0(
 	.clk(clock),
   	.arValid(arValid_xbar_clint),
@@ -320,6 +322,99 @@ module ysyx_26060166(
 	.bReady(bReady_xbar_mem)
   );
   */
+  wire io_master_awReady_xbar_bridge;
+  wire  io_master_awValid_xbar_bridge;
+  wire  [31:0] io_master_awaddr_xbar_bridge;
+  wire [3:0] io_master_awid_xbar_bridge;
+  wire [7:0] io_master_awlen_xbar_bridge;
+  wire [2:0] io_master_awsize_xbar_bridge;
+  wire [1:0] io_master_awburst_xbar_bridge;
+  wire io_master_wReady_xbar_bridge;
+  wire io_master_wValid_xbar_bridge;
+  wire  [31:0]io_master_wdata_xbar_bridge;
+  wire  [3:0] io_master_wstrb_xbar_bridge;
+  wire io_master_wlast_xbar_bridge;
+  wire io_master_bReady_xbar_bridge;
+  wire io_master_bValid_xbar_bridge;
+  wire  [1:0] io_master_bresp_xbar_bridge;
+  wire  [3:0] io_master_bid_xbar_bridge;
+  wire io_master_arReady_xbar_bridge;
+  wire io_master_arValid_xbar_bridge;
+  wire [31:0] io_master_araddr_xbar_bridge;
+  wire [3:0] io_master_arid_xbar_bridge;
+  wire [7:0] io_master_arlen_xbar_bridge;
+  wire [2:0] io_master_arsize_xbar_bridge;
+  wire [1:0] io_master_arburst_xbar_bridge;
+  wire io_master_rReady_xbar_bridge;
+  wire io_master_rValid_xbar_bridge;
+  wire [1:0] io_master_rresp_xbar_bridge;
+  wire [31:0] io_master_rdata_xbar_bridge;
+  wire io_master_rlast_xbar_bridge;
+  wire [3:0] io_master_rid_xbar_bridge;
+
+  ysyx_26060166_bridge bridge0(
+	.clk(clock),
+	.rst(reset),
+	.io_master_awReady(io_master_awReady_xbar_bridge),
+	.io_master_awValid(io_master_awValid_xbar_bridge),
+	.io_master_awaddr(io_master_awaddr_xbar_bridge),
+	.io_master_awid(io_master_awid_xbar_bridge),
+	.io_master_awlen(io_master_awlen_xbar_bridge),
+	.io_master_awsize(io_master_awsize_xbar_bridge),
+	.io_master_awburst(io_master_awburst_xbar_bridge),
+	.io_master_wReady(io_master_wReady_xbar_bridge),
+	.io_master_wValid(io_master_wValid_xbar_bridge),
+	.io_master_wdata(io_master_wdata_xbar_bridge),
+	.io_master_wstrb(io_master_wstrb_xbar_bridge),
+	.io_master_wlast(io_master_wlast_xbar_bridge),
+	.io_master_bReady(io_master_bReady_xbar_bridge),
+	.io_master_bValid(io_master_bValid_xbar_bridge),
+	.io_master_bresp(io_master_bresp_xbar_bridge),
+	.io_master_bid (io_master_bid_xbar_bridge),
+	.io_master_arReady(io_master_arReady_xbar_bridge),
+	.io_master_arValid(io_master_arValid_xbar_bridge),
+	.io_master_araddr(io_master_araddr_xbar_bridge),
+	.io_master_arid(io_master_arid_xbar_bridge),
+	.io_master_arlen(io_master_arlen_xbar_bridge),
+	.io_master_arsize(io_master_arsize_xbar_bridge),
+	.io_master_arburst(io_master_arburst_xbar_bridge),
+	.io_master_rReady(io_master_rReady_xbar_bridge),
+	.io_master_rValid(io_master_rValid_xbar_bridge),
+	.io_master_rresp(io_master_rresp_xbar_bridge),
+	.io_master_rdata(io_master_rdata_xbar_bridge),
+	.io_master_rlast(io_master_rlast_xbar_bridge),
+	.io_master_rid(io_master_rid_xbar_bridge),
+  
+	.io_master_awReady_o(io_master_awready),
+	.io_master_awValid_o(io_master_awvalid),
+	.io_master_awaddr_o(io_master_awaddr),
+	.io_master_awid_o(io_master_awid),
+	.io_master_awlen_o(io_master_awlen),
+	.io_master_awsize_o(io_master_awsize),
+	.io_master_awburst_o(io_master_awburst),
+	.io_master_wReady_o(io_master_wready),
+	.io_master_wValid_o(io_master_wvalid),
+	.io_master_wdata_o(io_master_wdata),
+	.io_master_wstrb_o(io_master_wstrb),
+	.io_master_wlast_o(io_master_wlast),
+	.io_master_bReady_o(io_master_bready),
+	.io_master_bValid_o(io_master_bvalid),
+	.io_master_bresp_o(io_master_bresp),
+	.io_master_bid_o(io_master_bid),
+	.io_master_arReady_o(io_master_arready),
+	.io_master_arValid_o(io_master_arvalid),
+	.io_master_araddr_o(io_master_araddr),
+	.io_master_arid_o(io_master_arid),
+	.io_master_arlen_o(io_master_arlen),
+	.io_master_arsize_o(io_master_arsize),
+	.io_master_arburst_o(io_master_arburst),
+	.io_master_rReady_o(io_master_rready),
+	.io_master_rValid_o(io_master_rvalid),
+	.io_master_rresp_o(io_master_rresp),
+	.io_master_rdata_o(io_master_rdata),
+	.io_master_rlast_o(io_master_rlast),
+	.io_master_rid_o(io_master_rid)
+  );
 
   ysyx_26060166_xbar xbar0(
 	.clk(clock),
@@ -368,35 +463,35 @@ module ysyx_26060166(
 	.lsu_rlast(rlast_xbar_lsu),
 	.lsu_rid(rid_xbar_lsu),
 
-	.io_master_awReady(io_master_awready),
-	.io_master_awValid(io_master_awvalid),
-	.io_master_awaddr(io_master_awaddr),
-	.io_master_awid(io_master_awid),
-	.io_master_awlen(io_master_awlen),
-	.io_master_awsize(io_master_awsize),
-	.io_master_awburst(io_master_awburst),
-	.io_master_wReady(io_master_wready),
-	.io_master_wValid(io_master_wvalid),
-	.io_master_wdata(io_master_wdata),
-	.io_master_wstrb(io_master_wstrb),
-	.io_master_wlast(io_master_wlast),
-	.io_master_bReady(io_master_bready),
-	.io_master_bValid(io_master_bvalid),
-	.io_master_bresp(io_master_bresp),
-	.io_master_bid (io_master_bid ),
-	.io_master_arReady(io_master_arready),
-	.io_master_arValid(io_master_arvalid),
-	.io_master_araddr(io_master_araddr),
-	.io_master_arid(io_master_arid),
-	.io_master_arlen(io_master_arlen),
-	.io_master_arsize(io_master_arsize),
-	.io_master_arburst(io_master_arburst),
-	.io_master_rReady(io_master_rready),
-	.io_master_rValid(io_master_rvalid),
-	.io_master_rresp(io_master_rresp),
-	.io_master_rdata(io_master_rdata),
-	.io_master_rlast(io_master_rlast),
-	.io_master_rid(io_master_rid),
+	.io_master_awReady(io_master_awReady_xbar_bridge),
+	.io_master_awValid(io_master_awValid_xbar_bridge),
+	.io_master_awaddr(io_master_awaddr_xbar_bridge),
+	.io_master_awid(io_master_awid_xbar_bridge),
+	.io_master_awlen(io_master_awlen_xbar_bridge),
+	.io_master_awsize(io_master_awsize_xbar_bridge),
+	.io_master_awburst(io_master_awburst_xbar_bridge),
+	.io_master_wReady(io_master_wReady_xbar_bridge),
+	.io_master_wValid(io_master_wValid_xbar_bridge),
+	.io_master_wdata(io_master_wdata_xbar_bridge),
+	.io_master_wstrb(io_master_wstrb_xbar_bridge),
+	.io_master_wlast(io_master_wlast_xbar_bridge),
+	.io_master_bReady(io_master_bReady_xbar_bridge),
+	.io_master_bValid(io_master_bValid_xbar_bridge),
+	.io_master_bresp(io_master_bresp_xbar_bridge),
+	.io_master_bid (io_master_bid_xbar_bridge ),
+	.io_master_arReady(io_master_arReady_xbar_bridge),
+	.io_master_arValid(io_master_arValid_xbar_bridge),
+	.io_master_araddr(io_master_araddr_xbar_bridge),
+	.io_master_arid(io_master_arid_xbar_bridge),
+	.io_master_arlen(io_master_arlen_xbar_bridge),
+	.io_master_arsize(io_master_arsize_xbar_bridge),
+	.io_master_arburst(io_master_arburst_xbar_bridge),
+	.io_master_rReady(io_master_rReady_xbar_bridge),
+	.io_master_rValid(io_master_rValid_xbar_bridge),
+	.io_master_rresp(io_master_rresp_xbar_bridge),
+	.io_master_rdata(io_master_rdata_xbar_bridge),
+	.io_master_rlast(io_master_rlast_xbar_bridge),
+	.io_master_rid(io_master_rid_xbar_bridge),
 
   	.clint_arValid(arValid_xbar_clint),
   	.clint_arReady(arReady_clint_xbar),
@@ -486,7 +581,6 @@ module ysyx_26060166(
 	.pc_sync_out(pc_sync_idu_exu),
 
 	.mem_wen(mem_wen_idu_exu),
-	.wmask(wmask_idu_exu),
 	.mem_valid(mem_valid_idu_exu),
 	.width(width_idu_exu),
 
@@ -498,7 +592,8 @@ module ysyx_26060166(
 	.valid_pre(valid_ifu_idu),
 	.ready_pre(ready_idu_ifu),
 	.valid_aft(valid_idu_exu),
-	.ready_aft(ready_exu_idu)
+	.ready_aft(ready_exu_idu),
+	.ebreak(ebreak_idu_exu)
   );
 
   ysyx_26060166_gpr gpr0(
@@ -536,9 +631,7 @@ module ysyx_26060166(
 	.imm_out(imm_exu_lsu),
 	.pc_plus_imm(pc_imm_exu_lsu),
 	.mem_wen(mem_wen_idu_exu),
-	.wmask(wmask_idu_exu),
 	.mem_wen_out(mem_wen_exu_lsu),
-	.wmask_out(wmask_exu_lsu),
 	.mem_valid(mem_valid_idu_exu),
 	.mem_valid_out(mem_valid_exu_lsu),
 	.src2_out(src2_exu_lsu),
@@ -562,7 +655,10 @@ module ysyx_26060166(
 	.valid_pre(valid_idu_exu),
 	.ready_pre(ready_exu_idu),
 	.valid_aft(valid_exu_lsu),
-	.ready_aft(ready_lsu_exu)
+	.ready_aft(ready_lsu_exu),
+
+	.ebreak(ebreak_idu_exu),
+	.ebreak_out(ebreak_exu_lsu)
   );
 
   ysyx_26060166_lsu lsu0(
@@ -586,7 +682,6 @@ module ysyx_26060166(
 	.wen_out(wen_lsu_wbu),
 	.imm_out(imm_lsu_wbu),
 	.pc_plus_imm_out(pc_imm_lsu_wbu),
-	.wmask(wmask_exu_lsu),
 	.mem_wen(mem_wen_exu_lsu),
 	.mem_valid(mem_valid_exu_lsu),
 	.rdata(rdata_lsu_wbu),
@@ -639,7 +734,10 @@ module ysyx_26060166(
 	.rresp(rresp_xbar_lsu),
 	.lsu_rdata(rdata_xbar_lsu),
 	.rlast(rlast_xbar_lsu),
-	.rid(rid_xbar_lsu)
+	.rid(rid_xbar_lsu),
+
+	.ebreak(ebreak_exu_lsu),
+	.ebreak_out(ebreak_lsu_wbu)
   );
 
   ysyx_26060166_wbu wbu0(
@@ -678,9 +776,8 @@ module ysyx_26060166(
 	.yield_csren(yield_csren_wbu_csr),
 
 	.valid_pre(valid_lsu_wbu),
-	.ready_pre(ready_wbu_lsu)
-//	.valid_aft(valid_lsu_wbu),
-//	.ready_aft(ready_wbu_lsu)
+	.ready_pre(ready_wbu_lsu),
+	.ebreak_in(ebreak_lsu_wbu)
   );
 
   ysyx_26060166_csr csr0(
