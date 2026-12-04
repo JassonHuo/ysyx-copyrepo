@@ -118,6 +118,7 @@ run: $(BIN)
 	$(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) -b
 
 perf : $(BIN)
+	$(MAKE) -C ../yosys-sta/ sta
 	$(MAKE) -C ../am-kernels/benchmarks/microbench run \
 	  ARCH=riscv32e-ysyxsoc mainargs=test
 
