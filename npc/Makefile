@@ -118,9 +118,9 @@ run: $(BIN)
 	$(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) -b
 
 perf : $(BIN)
-	cd ../am-kernels/benchmarks/microbench
-	make run ARCH=riscv32e-ysyxsoc mainargs=test
-	
+	$(MAKE) -C ../am-kernels/benchmarks/microbench run \
+	  ARCH=riscv32e-ysyxsoc mainargs=test
+
 gdb: $(BIN)
 	gdb $(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) 
 
