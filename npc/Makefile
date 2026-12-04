@@ -119,7 +119,7 @@ run: $(BIN)
 
 perf : $(BIN)
 	$(shell cd ../am-kernels/benchmarks/microbench)
-	$(shell make run ARCH=riscv32e-ysyxsoc mainargs=train)
+	$(shell make run ARCH=riscv32e-ysyxsoc mainargs=test)
 	
 gdb: $(BIN)
 	gdb $(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) 
