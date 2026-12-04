@@ -117,6 +117,14 @@ run: $(BIN)
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	$(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) -b
 
+perf : $(BIN)
+	$(MAKE) -C ../yosys-sta sta
+	$(MAKE) -C ../am-kernels/benchmarks/microbench run \
+	  ARCH=riscv32e-ysyxsoc mainargs=train
+
+sta : 
+	$(MAKE) -C ../yosys-sta sta
+
 gdb: $(BIN)
 	gdb $(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) 
 
@@ -128,4 +136,4 @@ sim: run
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	#@echo "Write this Makefile by your self."
 
-.PHONY: default all clean run
+.PHONY: default all clean run perf sta

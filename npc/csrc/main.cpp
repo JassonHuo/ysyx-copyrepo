@@ -71,14 +71,14 @@ uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 uint32_t video_ram[640 * 480] = {0};
 
 uint64_t cycle_num = 0;
-uint64_t inst_num = 1;
+uint64_t inst_num = 0;
 uint64_t ifu_times = 0;
 uint64_t lsu_times = 0;
 uint64_t exu_times = 0;
 uint64_t compute_times = 0;
 uint64_t lsinst_times = 0;
 uint64_t csr_times = 0;
-uint64_t sys_times = 1;
+uint64_t sys_times = 0;
 uint64_t jmp_times = 0;
 uint64_t branch_times = 0;
 uint64_t lslayout_times = 0;
@@ -502,7 +502,7 @@ extern "C" void do_quitcheck()
   printf("Csr       Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", csr_times, 100 * (double)csr_times / (double)inst_num, (double)csr_len / (double)csr_times);
   printf("System    Inst: %10ld(%%%7.4lf) Average Cycle: %7.4lf\n", sys_times, 100 * (double)sys_times / (double)inst_num, (double)sys_len / (double)sys_times);
   printf("\nAverage Layout: \n");
-  printf("LSU        : %10lf\n", (double)lslayout_times / (double)lsinst_times);
+  printf("LS WAITDATA: %10lf\n", (double)lslayout_times / (double)lsinst_times);
   printf("IF WAITDATA: %10lf\n", (double)iflayout_times / (double)inst_num);
   printf("IF BUS     : %10lf\n", (double)ifbuswait_times / (double)inst_num);
   printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
