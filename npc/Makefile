@@ -120,7 +120,7 @@ run: $(BIN)
 perf : $(BIN)
 	$(MAKE) -C ../yosys-sta/ sta
 	$(MAKE) -C ../am-kernels/benchmarks/microbench run \
-	  ARCH=riscv32e-ysyxsoc mainargs=test
+	  ARCH=riscv32e-ysyxsoc mainargs=train
 
 gdb: $(BIN)
 	gdb $(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) 
