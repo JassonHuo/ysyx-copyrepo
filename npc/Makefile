@@ -117,9 +117,9 @@ run: $(BIN)
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	$(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) -b
 
-perf :
-	$(shell cd ../am-kernels/benchmarks/microbench)
-	$(shell make run ARCH=riscv32e-ysyxsoc mainargs=test)
+perf : $(BIN)
+	cd ../am-kernels/benchmarks/microbench
+	make run ARCH=riscv32e-ysyxsoc mainargs=test
 	
 gdb: $(BIN)
 	gdb $(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) 
