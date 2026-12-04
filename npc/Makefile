@@ -117,6 +117,10 @@ run: $(BIN)
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	$(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) -b
 
+perf : $(BIN)
+	$(shell cd ../am-kernels/benchmarks/microbench)
+	$(shell make run ARCH=riscv32e-ysyxsoc mainargs=train)
+	
 gdb: $(BIN)
 	gdb $(BIN) -f $(IMG) $(NPCFLAGS) -e $(ELF) 
 
@@ -128,4 +132,4 @@ sim: run
 	$(call git_commit, "sim RTL") # DO NOT REMOVE THIS LINE!!!
 	#@echo "Write this Makefile by your self."
 
-.PHONY: default all clean run
+.PHONY: default all clean run perf
