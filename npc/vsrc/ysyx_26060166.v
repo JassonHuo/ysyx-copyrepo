@@ -167,20 +167,35 @@ module ysyx_26060166(
   wire ready_lsu_exu;
   wire ready_wbu_lsu;
   wire done_wbu_ifu;
-  wire [3: 0] arid_ifu_xbar;
-  wire [7: 0] arlen_ifu_xbar;
-  wire [2: 0] arsize_ifu_xbar;
-  wire [1: 0] arburst_ifu_xbar;
-  wire rlast_xbar_ifu;
-  wire [3: 0] rid_xbar_ifu;
+  wire [3: 0] arid_ifu_icache;
+  wire [7: 0] arlen_ifu_icache;
+  wire [2: 0] arsize_ifu_icache;
+  wire [1: 0] arburst_ifu_icache;
+  wire rlast_icache_ifu;
+  wire [3: 0] rid_icache_ifu;
 
-  wire arValid_ifu_xbar;
-  wire arReady_xbar_ifu;
-  wire [31: 0] araddr_ifu_xbar;
-  wire rReady_ifu_xbar;
-  wire rValid_xbar_ifu;
-  wire [31: 0] rdata_xbar_ifu;
-  wire [1: 0] rresp_xbar_ifu;
+  wire arValid_ifu_icache;
+  wire arReady_icache_ifu;
+  wire [31: 0] araddr_ifu_icache;
+  wire rReady_ifu_icache;
+  wire rValid_icache_ifu;
+  wire [31: 0] rdata_icache_ifu;
+  wire [1: 0] rresp_icache_ifu;
+
+  wire arReady_icache_xbar;
+  wire arValid_icache_xbar;
+  wire [31:0] araddr_icache_xbar;
+  wire [3:0] arid_icache_xbar;
+  wire [7:0] arlen_icache_xbar;
+  wire [2:0] arsize_icache_xbar;
+  wire [1:0] arburst_icache_xbar;
+  wire rReady_icache_xbar;
+  wire rValid_icache_xbar;
+  wire [1:0] rresp_icache_xbar;
+  wire [31:0] rdata_icache_xbar;
+  wire rlast_icache_xbar;
+  wire [3:0] rid_icache_xbar;
+  
   wire arValid_lsu_xbar;
   wire arReady_xbar_lsu;
   wire [31: 0] araddr_lsu_xbar;
@@ -418,19 +433,19 @@ module ysyx_26060166(
 
   ysyx_26060166_xbar xbar0(
 	.clk(clock),
-  	.ifu_arValid(arValid_ifu_xbar),
-  	.ifu_arReady(arReady_xbar_ifu),
-  	.ifu_araddr(araddr_ifu_xbar),
-  	.ifu_rReady(rReady_ifu_xbar),
-  	.ifu_rValid(rValid_xbar_ifu),
-  	.ifu_rdata(rdata_xbar_ifu),
-	.ifu_rresp(rresp_xbar_ifu),
-	.ifu_arid(arid_ifu_xbar),
-	.ifu_arlen(arlen_ifu_xbar),
-	.ifu_arsize(arsize_ifu_xbar),
-	.ifu_arburst(arburst_ifu_xbar),
-	.ifu_rlast(rlast_xbar_ifu),
-    .ifu_rid(rid_xbar_ifu),
+  	.ifu_arValid(arValid_icache_xbar),
+  	.ifu_arReady(arReady_icache_xbar),
+  	.ifu_araddr(araddr_icache_xbar),
+  	.ifu_rReady(rReady_icache_xbar),
+  	.ifu_rValid(rValid_icache_xbar),
+  	.ifu_rdata(rdata_icache_xbar),
+	.ifu_rresp(rresp_icache_xbar),
+	.ifu_arid(arid_icache_xbar),
+	.ifu_arlen(arlen_icache_xbar),
+	.ifu_arsize(arsize_icache_xbar),
+	.ifu_arburst(arburst_icache_xbar),
+	.ifu_rlast(rlast_icache_xbar),
+    .ifu_rid(rid_icache_xbar),
 
   	.lsu_arValid(arValid_lsu_xbar),
   	.lsu_arReady(arReady_xbar_lsu),
@@ -537,20 +552,53 @@ module ysyx_26060166(
 	.pc_out(pc_ifu_idu),
 	.done(done_wbu_ifu),
 
-  	.arValid(arValid_ifu_xbar),
-  	.arReady(arReady_xbar_ifu),
-  	.araddr(araddr_ifu_xbar),
-  	.rReady(rReady_ifu_xbar),
-  	.rValid(rValid_xbar_ifu),
-  	.rdata(rdata_xbar_ifu),
-	.rresp(rresp_xbar_ifu),
+  	.arValid(arValid_ifu_icache),
+  	.arReady(arReady_icache_ifu),
+  	.araddr(araddr_ifu_icache),
+  	.rReady(rReady_ifu_icache),
+  	.rValid(rValid_icache_ifu),
+  	.rdata(rdata_icache_ifu),
+	.rresp(rresp_icache_ifu),
 
-	.arid(arid_ifu_xbar),
-	.arlen(arlen_ifu_xbar),
-	.arsize(arsize_ifu_xbar),
-	.arburst(arburst_ifu_xbar),
-	.rlast(rlast_xbar_ifu),
-	.rid(rid_xbar_ifu)
+	.arid(arid_ifu_icache),
+	.arlen(arlen_ifu_icache),
+	.arsize(arsize_ifu_icache),
+	.arburst(arburst_ifu_icache),
+	.rlast(rlast_icache_ifu),
+	.rid(rid_icache_ifu)
+  );
+
+
+  ysyx_26060166_icache icache0(
+    .clk(clock),
+    .rst(reset),
+    .arReady_i(arReady_icache_ifu),
+    .arValid_i(arValid_ifu_icache),
+    .araddr_i(araddr_ifu_icache),
+    .arid_i(arid_ifu_icache),
+    .arlen_i(arlen_ifu_icache),
+    .arsize_i(arsize_ifu_icache),
+    .arburst_i(arburst_ifu_icache),
+    .rReady_i(rReady_ifu_icache),
+    .rValid_i(rValid_icache_ifu),
+    .rresp_i(rresp_icache_ifu),
+    .rdata_i(rdata_icache_ifu),
+    .rlast_i(rlast_icache_ifu),
+    .rid_i(rid_icache_ifu),
+
+    .arReady_o(arReady_icache_xbar),
+    .arValid_o(arValid_icache_xbar),
+    .araddr_o(araddr_icache_xbar),
+    .arid_o(arid_icache_xbar),
+    .arlen_o(arlen_icache_xbar),
+    .arsize_o(arsize_icache_xbar),
+    .arburst_o(arburst_icache_xbar),
+    .rReady_o(rReady_icache_xbar),
+    .rValid_o(rValid_icache_xbar),
+    .rresp_o(rresp_icache_xbar),
+    .rdata_o(rdata_icache_xbar),
+    .rlast_o(rlast_icache_xbar),
+    .rid_o(rid_icache_xbar)
   );
 
   ysyx_26060166_idu idu0(

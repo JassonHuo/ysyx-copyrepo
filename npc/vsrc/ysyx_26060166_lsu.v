@@ -106,7 +106,6 @@ module ysyx_26060166_lsu(
   //end
 */
   assign awid = 4'b0;
-  assign bid = 4'b0;
 
   parameter IDLE = 0, WAIT_ARREADY = 1, WAIT_RVALID = 2, RREADY = 3;
   parameter WAIT_READY = 4, WAIT_BVALID = 5, BREADY = 6;
