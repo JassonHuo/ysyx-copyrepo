@@ -25,16 +25,16 @@ module ysyx_26060166_ifu(
   input arReady,
   output arValid,
   output [31:0] araddr,
-  output [3:0] arid,//
-  output [7:0] arlen,//
-  output [2:0] arsize,//
-  output [1:0] arburst,//
+  output [3:0] arid,
+  output [7:0] arlen,
+  output [2:0] arsize,
+  output [1:0] arburst,
   output rReady,
   input rValid,
   input [1:0] rresp,
   input [31:0] rdata,
-  input rlast,//
-  input [3:0] rid//
+  input rlast,
+  input [3:0] rid
 );
 
   assign arid = 4'b0;

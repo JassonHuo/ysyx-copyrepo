@@ -71,14 +71,14 @@ uint16_t sdram[4 * 4 * 8192 * 512] = {0};
 uint32_t video_ram[640 * 480] = {0};
 
 uint64_t cycle_num = 0;
-uint64_t inst_num = 1;
+uint64_t inst_num = 0;
 uint64_t ifu_times = 0;
 uint64_t lsu_times = 0;
 uint64_t exu_times = 0;
 uint64_t compute_times = 0;
 uint64_t lsinst_times = 0;
 uint64_t csr_times = 0;
-uint64_t sys_times = 1;
+uint64_t sys_times = 0;
 uint64_t jmp_times = 0;
 uint64_t branch_times = 0;
 uint64_t lslayout_times = 0;
