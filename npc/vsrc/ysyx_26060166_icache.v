@@ -54,7 +54,7 @@ module ysyx_26060166_icache(
 	else begin
 	  case(state)
 		IDLE: next_state = arValid_i ? READ: IDLE;
-		READ: next_state = miss ? WAIT_ARREADY: WAIT_RREADY;
+		READ: next_state = (miss | (addr[31 -: 8] == 8'h0F)) ? WAIT_ARREADY: WAIT_RREADY;
 		WAIT_ARREADY: next_state = arReady_o ? WAIT_RVALID: WAIT_ARREADY;
 		WAIT_RVALID: next_state = rValid_o ? WAIT_RREADY: WAIT_RVALID;
 		WAIT_RREADY: next_state = rReady_i ? IDLE: WAIT_RREADY;
