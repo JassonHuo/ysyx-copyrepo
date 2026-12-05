@@ -35,7 +35,7 @@ module ysyx_26060166_icache(
   localparam METADATA = 31 - M - N + 1 + 1;
   localparam CS = METADATA + (1 << M) * 8;
   reg [31: 0] addr;
-  reg [CS - 1: 0] cache[0: 1 << N - 1];
+  reg [CS - 1: 0] cache[0: (1 << N) - 1];
 
   wire [31 - M - N: 0] tag = addr[31: M + N];
   wire [N - 1: 0] index = addr[M + N - 1: M];
