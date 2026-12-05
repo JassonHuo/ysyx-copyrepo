@@ -71,8 +71,7 @@ module ysyx_26060166_icache(
 
   assign arValid_o = (state == WAIT_ARREADY);
   assign araddr_o = (state == WAIT_ARREADY) ? addr & {{(32 - M){1'b1}}, {M{1'b0}}}: 0;
-//  assign arlen_o = 0;
-  assign arlen_o = (1 << M) >> 2;
+  assign arlen_o = 0;
   assign arsize_o = `SIZE4;
   assign arburst_o = 0;
   assign rReady_o = (state == WAIT_RVALID);
