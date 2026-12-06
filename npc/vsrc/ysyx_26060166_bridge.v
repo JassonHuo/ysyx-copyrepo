@@ -155,6 +155,8 @@ module ysyx_26060166_bridge(
   always@(posedge clk)begin
 	if(rst)
 	  beats <= 0;
+	else if(io_master_arValid & io_master_arReady)
+	  beats <= burst_len + 1;
 	else if(io_master_rValid & io_master_rReady)
 	  beats <= beats - 1;
   end
