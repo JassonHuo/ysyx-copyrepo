@@ -109,6 +109,8 @@ module ysyx_26060166_bridge(
   */
   reg [31: 0] addr;
   reg [31: 0] data;
+  reg burst_type;
+  reg [7: 0] burst_len;
 
   localparam IDLE = 0, READ = 2, OUT_RDATA = 3, WRITE = 4;
   localparam WAIT_BREADY = 5;
@@ -137,11 +139,25 @@ module ysyx_26060166_bridge(
   end
 
   always@(posedge clk)begin
+	if(rst)begin
+	  burst_type <= 1'b0;
+	  burst_len <= 8'b0;
+	end
+	else begin
+	  if(state == IDLE & io_master_arValid)begin
+		burst_type <= io_master_arburst;
+		burst_len <= io_master_arlen;
+	  end
+	end
+  end
+
+  always@(posedge clk)begin
 	if(rst)
 	  addr <= 32'b0;
 	else if(state == IDLE)
 		addr <= io_master_arValid ? io_master_araddr:
 			(io_master_awValid ? io_master_awaddr: 32'h0);
+
   end
 
   always@(posedge clk)begin
