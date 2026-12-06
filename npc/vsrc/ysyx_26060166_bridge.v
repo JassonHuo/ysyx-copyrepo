@@ -107,6 +107,7 @@ module ysyx_26060166_bridge(
   assign io_master_rlast = 1;
   assign io_master_rid = 1;
   */
+
   reg [31: 0] addr;
   reg [31: 0] data;
   reg [1: 0] burst_type;
@@ -196,7 +197,7 @@ module ysyx_26060166_bridge(
   assign io_master_rValid = (state == OUT_RDATA);
   assign io_master_bValid = (state == WAIT_BREADY);
   assign io_master_bresp = 0;
-  assign io_master_rlast = (beats == 0) & (io_master_rValid & io_master_rReady);
+  assign io_master_rlast = (beats == 1) & (io_master_rValid & io_master_rReady);
 
   assign io_master_awValid_o = 0;
   assign io_master_awaddr_o = 0;
