@@ -236,6 +236,7 @@ module ysyx_26060166_xbar(
   assign ifu_rValid = rValid;
   assign lsu_rValid = rValid;
   assign rReady = ifu_rReady | lsu_rReady;
+  assign rlast = clint_rlast | io_master_rlast;
   assign ifu_rlast = rlast;
   assign lsu_rlast = rlast;
   assign ifu_rid = rid;
