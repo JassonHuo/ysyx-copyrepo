@@ -69,12 +69,22 @@ module ysyx_26060166_icache(
   assign rlast_i = (state == WAIT_RREADY);
   assign rid_i = 0;
 
+  localparam BURST_LEN = 1 << (M - 2);
   assign arValid_o = (state == WAIT_ARREADY);
   assign araddr_o = (state == WAIT_ARREADY) ? addr & {{(32 - M){1'b1}}, {M{1'b0}}}: 0;
-  assign arlen_o = (1 << (M - 2)) - 1;
+  assign arlen_o = BURST_LEN - 1;
   assign arsize_o = `SIZE4;
   assign arburst_o = 1;
   assign rReady_o = (state == WAIT_RVALID);
+
+  reg [BURST_LEN - 1: 0] beat;
+
+  always@(posedge clk)begin
+	if(rst | state == IDLE)
+	  beat <= 0;
+	else if(rValid_o & rReady_o)
+	  beat <= beat + 1;
+  end
 
   always@(posedge clk)begin
 	if(rst)
@@ -94,7 +104,7 @@ module ysyx_26060166_icache(
 	if(state == WAIT_RVALID & rValid_o)begin
 	  cache[index][CS - 1] = 1'b1;
 	  cache[index][CS - 2 -: METADATA - 1] = addr[31: M + N];
-	  cache[index][0 +: (1 << M) * 8] = rdata_o;
+	  cache[index][beat * 8 +: (1 << M) * 8] = rdata_o;
 	end
   end
 
