@@ -101,10 +101,16 @@ module ysyx_26060166_icache(
   end
 
   always@(posedge clk)begin
-	if(state == WAIT_RVALID & rValid_o)begin
-	  cache[index][CS - 1] = 1'b1;
-	  cache[index][CS - 2 -: METADATA - 1] = addr[31: M + N];
-	  cache[index][beat * 8 +: (1 << M) * 8] = rdata_o;
+	integer i;
+	if(rst)
+	  for(i = 0; i < (1 << N); i = i + 1)
+		cache[i] <= 0;
+	else begin
+	  if(state == WAIT_RVALID & rValid_o)begin
+		cache[index][CS - 1] = 1'b1;
+		cache[index][CS - 2 -: METADATA - 1] = addr[31: M + N];
+		cache[index][beat * 8 +: (1 << M) * 8] = rdata_o;
+	  end
 	end
   end
 
