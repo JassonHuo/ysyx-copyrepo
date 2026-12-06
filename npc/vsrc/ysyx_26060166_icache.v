@@ -56,7 +56,7 @@ module ysyx_26060166_icache(
 		IDLE: next_state = arValid_i ? READ: IDLE;
 		READ: next_state = (miss | (addr[31 -: 8] == 8'h0F)) ? WAIT_ARREADY: WAIT_RREADY;
 		WAIT_ARREADY: next_state = arReady_o ? WAIT_RVALID: WAIT_ARREADY;
-		WAIT_RVALID: next_state = rValid_o ? WAIT_RREADY: WAIT_RVALID;
+		WAIT_RVALID: next_state = (rValid_o & rlast_o) ? WAIT_RREADY: WAIT_RVALID;
 		WAIT_RREADY: next_state = rReady_i ? IDLE: WAIT_RREADY;
 		default: next_state = IDLE;
 	  endcase
@@ -69,12 +69,22 @@ module ysyx_26060166_icache(
   assign rlast_i = (state == WAIT_RREADY);
   assign rid_i = 0;
 
+  localparam BURST_LEN = 1 << (M - 2);
   assign arValid_o = (state == WAIT_ARREADY);
   assign araddr_o = (state == WAIT_ARREADY) ? addr & {{(32 - M){1'b1}}, {M{1'b0}}}: 0;
-  assign arlen_o = 0;
+  assign arlen_o = BURST_LEN - 1;
   assign arsize_o = `SIZE4;
-  assign arburst_o = 0;
+  assign arburst_o = 1;
   assign rReady_o = (state == WAIT_RVALID);
+
+  reg [BURST_LEN - 1: 0] beat;
+
+  always@(posedge clk)begin
+	if(rst | state == IDLE)
+	  beat <= 0;
+	else if(rValid_o & rReady_o)
+	  beat <= beat + 1;
+  end
 
   always@(posedge clk)begin
 	if(rst)
@@ -91,10 +101,16 @@ module ysyx_26060166_icache(
   end
 
   always@(posedge clk)begin
-	if(state == WAIT_RVALID & rValid_o)begin
-	  cache[index][CS - 1] = 1'b1;
-	  cache[index][CS - 2 -: METADATA - 1] = addr[31: M + N];
-	  cache[index][0 +: (1 << M) * 8] = rdata_o;
+	integer i;
+	if(rst)
+	  for(i = 0; i < (1 << N); i = i + 1)
+		cache[i] <= 0;
+	else begin
+	  if(state == WAIT_RVALID & rValid_o)begin
+		cache[index][CS - 1] = 1'b1;
+		cache[index][CS - 2 -: METADATA - 1] = addr[31: M + N];
+		cache[index][beat * 8 +: (1 << M) * 8] = rdata_o;
+	  end
 	end
   end
 
