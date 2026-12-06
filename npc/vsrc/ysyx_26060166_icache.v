@@ -56,8 +56,8 @@ module ysyx_26060166_icache(
 		IDLE: next_state = arValid_i ? READ: IDLE;
 		READ: next_state = (miss | (addr[31 -: 8] == 8'h0F)) ? WAIT_ARREADY: WAIT_RREADY;
 		WAIT_ARREADY: next_state = arReady_o ? WAIT_RVALID: WAIT_ARREADY;
-		WAIT_RVALID: next_state = rValid_o ? WAIT_RREADY: WAIT_RVALID;
-		WAIT_RREADY: next_state = rReady_i ? (rlast_o ? IDLE: WAIT_RVALID): WAIT_RREADY;
+		WAIT_RVALID: next_state = (rValid_o & rlast_o) ? WAIT_RREADY: WAIT_RVALID;
+		WAIT_RREADY: next_state = rReady_i ? IDLE: WAIT_RREADY;
 		default: next_state = IDLE;
 	  endcase
 	end
@@ -73,7 +73,7 @@ module ysyx_26060166_icache(
   assign araddr_o = (state == WAIT_ARREADY) ? addr & {{(32 - M){1'b1}}, {M{1'b0}}}: 0;
   assign arlen_o = (1 << (M - 2)) - 1;
   assign arsize_o = `SIZE4;
-  assign arburst_o = 0;
+  assign arburst_o = 1;
   assign rReady_o = (state == WAIT_RVALID);
 
   always@(posedge clk)begin
