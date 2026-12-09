@@ -297,7 +297,7 @@ module ysyx_26060166_lsu(
 
 `ifdef VERILATOR
   always@(posedge clk)begin
-	if(rValid && rReady)
+	if((rValid && rReady) || (wValid && wReady))
 	  lsu_plusOne();
 	if(state != IDLE && state != RUN)
 	  ls_layplusOne();

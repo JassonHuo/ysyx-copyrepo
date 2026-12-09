@@ -94,7 +94,7 @@ uint64_t icache_acc_layout = 0;
 uint64_t compute_len = 0;
 uint64_t lsinst_len = 0;
 uint64_t csr_len = 0;
-uint64_t sys_len = 1;
+uint64_t sys_len = 0;
 uint64_t jmp_len = 0;
 uint64_t branch_len = 0;
 
