@@ -86,6 +86,7 @@ uint64_t iflayout_times = 0;
 uint64_t ifbuswait_times = 0;
 uint64_t ifvalidwait_times = 0;
 uint64_t ifdonewait_times = 0;
+uint64_t icache_miss_times = 0;
 
 uint64_t compute_len = 0;
 uint64_t lsinst_len = 0;
@@ -507,6 +508,10 @@ extern "C" void do_quitcheck()
   printf("IF BUS     : %10lf\n", (double)ifbuswait_times / (double)inst_num);
   printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
   printf("IF WAITDONE: %10lf\n", (double)ifdonewait_times / (double)inst_num);
+  printf("\nicache AMAT: \n");
+  printf("access     : %10ld\n", ifu_times - icache_miss_times);
+  printf("miss       : %10ld\n", icache_miss_times);
+  printf("acc percent: %10lf\n", (double)(ifu_times - icache_miss_times) / (double)ifu_times);
   printf("=========================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
@@ -609,6 +614,11 @@ extern "C" void if_validwait_plusOne()
 extern "C" void if_donewait_plusOne()
 {
   ifdonewait_times ++;
+}
+
+extern "C" void icache_miss_plusOne()
+{
+  icache_miss_times ++;
 }
 
 uint32_t hex2num(std::string &hex)

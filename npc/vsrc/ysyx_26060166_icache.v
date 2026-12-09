@@ -1,4 +1,7 @@
 `include "global.vh"
+`ifdef VERILATOR
+  import "DPI-C" function void icache_miss_plusOne();
+`endif
 module ysyx_26060166_icache(
   input clk,
   input rst,
@@ -113,5 +116,12 @@ module ysyx_26060166_icache(
 	  end
 	end
   end
+
+  `ifdef VERILATOR
+	always @(posedge clk) begin
+	  if(rValid_o & rReady_o)
+		icache_miss_plusOne();
+	end
+  `endif
 
 endmodule
