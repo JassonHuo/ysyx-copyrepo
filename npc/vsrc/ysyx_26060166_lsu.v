@@ -106,6 +106,8 @@ module ysyx_26060166_lsu(
   //end
 */
   assign awid = 4'b0;
+  wire pre_succ;
+  wire [3: 0] mask;
 
   parameter IDLE = 0, WAIT_ARREADY = 1, WAIT_RVALID = 2, RREADY = 3;
   parameter WAIT_READY = 4, WAIT_BVALID = 5, BREADY = 6;
@@ -232,7 +234,7 @@ module ysyx_26060166_lsu(
   assign wlast = (state == WAIT_READY);
 
   assign ready_pre = (state == IDLE);
-  wire pre_succ = ready_pre & valid_pre;
+  assign pre_succ = ready_pre & valid_pre;
 //  assign valid_aft = pre_succ & (~mem_valid | (mem_valid & (state == BREADY | state == RREADY)));
   assign valid_aft = (state == RUN);
 
@@ -254,7 +256,7 @@ module ysyx_26060166_lsu(
 
   assign src1_out = src1_reg;
 
-  wire [3: 0] mask = (width_reg == `MEM_WORD ? 4'b1111:
+  assign mask = (width_reg == `MEM_WORD ? 4'b1111:
 	(width_reg == `MEM_HALF ? 4'b11 << alu_reg[1: 0]:
 	(width_reg == `MEM_BYTE ? 4'b1  << alu_reg[1: 0] : 4'b0)));
 //  reg [31: 0] ifu_wdata;
