@@ -88,6 +88,9 @@ uint64_t ifvalidwait_times = 0;
 uint64_t ifdonewait_times = 0;
 uint64_t icache_miss_times = 0;
 
+uint64_t icache_miss_layout = 0;
+uint64_t icache_acc_layout = 0;
+
 uint64_t compute_len = 0;
 uint64_t lsinst_len = 0;
 uint64_t csr_len = 0;
@@ -492,6 +495,9 @@ extern "C" void vm_write(int addr, int data, int mask)
 
 extern "C" void do_quitcheck()
 {
+  double icache_acc_persent = (double)(ifu_times - icache_miss_times) / (double)ifu_times;
+  double icache_miss_persent = (double)icache_miss_times / (double)ifu_times;
+  double AMAT = ((double)icache_acc_layout / (double)ifu_times) + (icache_miss_persent * (double)icache_miss_layout);
   printf("\n===================Performance Report====================\n");
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
@@ -509,8 +515,9 @@ extern "C" void do_quitcheck()
   printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
   printf("IF WAITDONE: %10lf\n", (double)ifdonewait_times / (double)inst_num);
   printf("\nicache AMAT: \n");
-  printf("access     : %10ld(%%%7.4lf)\n", ifu_times - icache_miss_times, 100 * (double)(ifu_times - icache_miss_times) / (double)ifu_times);
-  printf("miss       : %10ld(%%%7.4lf)\n", icache_miss_times, 100 * (double)icache_miss_times / (double)ifu_times);
+  printf("access     : %10ld(%%%7.4lf)\n", ifu_times - icache_miss_times, 100 * icache_acc_persent);
+  printf("miss       : %10ld(%%%7.4lf)\n", icache_miss_times, 100 * icache_miss_persent);
+  printf("AMAT:      : %10ld\n", (uint64_t)AMAT);
   printf("=========================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
@@ -618,6 +625,16 @@ extern "C" void if_donewait_plusOne()
 extern "C" void icache_miss_plusOne()
 {
   icache_miss_times ++;
+}
+
+extern "C" void icache_miss_layout_plusOne()
+{
+  icache_miss_layout ++;
+}
+
+extern "C" void icache_acc_layout_plusOne()
+{
+  icache_acc_layout ++;
 }
 
 uint32_t hex2num(std::string &hex)
