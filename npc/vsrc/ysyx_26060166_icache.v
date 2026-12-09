@@ -121,7 +121,7 @@ module ysyx_26060166_icache(
 
   `ifdef VERILATOR
 	always @(posedge clk) begin
-	  if(rValid_o & rReady_o)
+	  if(rValid_o & rReady_o & rlast_o)
 		icache_miss_plusOne();
 	  if(state == WAIT_ARREADY | state == WAIT_RVALID)
 		icache_miss_layout_plusOne();
