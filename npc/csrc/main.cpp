@@ -509,9 +509,8 @@ extern "C" void do_quitcheck()
   printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
   printf("IF WAITDONE: %10lf\n", (double)ifdonewait_times / (double)inst_num);
   printf("\nicache AMAT: \n");
-  printf("access     : %10ld\n", ifu_times - icache_miss_times);
-  printf("miss       : %10ld\n", icache_miss_times);
-  printf("acc percent: %10lf\n", (double)(ifu_times - icache_miss_times) / (double)ifu_times);
+  printf("access     : %10ld(%%%7.4lf)\n", ifu_times - icache_miss_times, (double)(ifu_times - icache_miss_times) / (double)ifu_times);
+  printf("miss       : %10ld(%%%7.4lf)\n", icache_miss_times, (double)icache_miss_times / (double)ifu_times);
   printf("=========================================================\n");
 	
   printf("[%s:%d %s] npc: ", __FILE__, __LINE__, __func__);
