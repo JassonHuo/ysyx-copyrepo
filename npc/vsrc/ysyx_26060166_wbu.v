@@ -29,7 +29,7 @@ module ysyx_26060166_wbu(
 
   output reg csr_en,
   output reg [31: 0] csr_wdata_out,
-  output [11: 0] csr_waddr,
+  output reg [11: 0] csr_waddr,
 
   output reg pc_wen,
   output reg [31: 0] pc_dync_out,
@@ -37,12 +37,12 @@ module ysyx_26060166_wbu(
   output reg [31: 0] wdata_out,
   output wen_out,
 
-  output [31: 0] mepc_out,
-  output [31: 0] mcause_out,
+  output reg [31: 0] mepc_out,
+  output reg [31: 0] mcause_out,
   input [31: 0] mtvec_in,
   input [31: 0] mepc_in,
 
-  output yield_csren,
+  output reg yield_csren,
 
   input reg valid_pre,
   output ready_pre,
@@ -98,6 +98,8 @@ module ysyx_26060166_wbu(
   reg [11: 0] csr_addr_reg;
   reg ebreak_reg;
 
+  wire pre_succ;
+
   always@(posedge clk)begin
 	if(rst)begin
       pc_sync_reg <= 0;
@@ -139,8 +141,6 @@ module ysyx_26060166_wbu(
 	end
   end
 
-//  (* verilator public_flat_rw *)wire pre_succ;
-  wire pre_succ;
   assign pre_succ = ready_pre & valid_pre;
 
   assign rd_addr_out = rd_addr_reg;
@@ -154,6 +154,7 @@ module ysyx_26060166_wbu(
 	csr_waddr = csr_addr_reg;
 	csr_wdata_out = 32'b0;
 	mepc_out = 0;
+	mcause_out = 0;
 //	$display("at pc: %08x mepc_out: %08x mepc_in: %08x", pc_in, mepc_out, mepc_in);
 	case(pc_src_reg)
 	  `PC_NEXT: begin

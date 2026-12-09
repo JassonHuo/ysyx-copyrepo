@@ -24,8 +24,8 @@ module ysyx_26060166_idu(
   output reg alu_src,
   output reg [3: 0] rd_addr,
   output reg wen,
-  output is_branch,
-  output is_signed,
+  output reg is_branch,
+  output reg is_signed,
   output reg ebreak,
 
   output [3: 0] raddr1,
@@ -34,9 +34,9 @@ module ysyx_26060166_idu(
   input [31: 0] rdata2,
 
   input [31: 0] csr_data_in,
-  output [2: 0] csr_type,
+  output reg [2: 0] csr_type,
   output [11: 0] csr_addr,
-  output [31: 0] csr_imm,
+  output reg [31: 0] csr_imm,
   output [31: 0] csr_data_out,
 
   output [31: 0] pc_out,

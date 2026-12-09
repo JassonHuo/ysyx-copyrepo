@@ -1,4 +1,9 @@
 `include "global.vh"
+`ifdef VERILATOR
+  import "DPI-C" function void icache_miss_plusOne();
+  import "DPI-C" function void icache_miss_layout_plusOne();
+  import "DPI-C" function void icache_acc_layout_plusOne();
+`endif
 module ysyx_26060166_icache(
   input clk,
   input rst,
@@ -113,5 +118,16 @@ module ysyx_26060166_icache(
 	  end
 	end
   end
+
+  `ifdef VERILATOR
+	always @(posedge clk) begin
+	  if(rValid_o & rReady_o)
+		icache_miss_plusOne();
+	  if(state == WAIT_ARREADY | state == WAIT_RVALID)
+		icache_miss_layout_plusOne();
+	  else if(state != IDLE || (arValid_i & arReady_i))
+		icache_acc_layout_plusOne();
+	end
+  `endif
 
 endmodule
