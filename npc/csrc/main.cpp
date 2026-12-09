@@ -497,7 +497,9 @@ extern "C" void do_quitcheck()
 {
   double icache_acc_persent = (double)(ifu_times - icache_miss_times) / (double)ifu_times;
   double icache_miss_persent = (double)icache_miss_times / (double)ifu_times;
-  double AMAT = ((double)icache_acc_layout / (double)ifu_times) + (icache_miss_persent * (double)icache_miss_layout);
+  double acc_time = (double)icache_acc_layout / (double)ifu_times;
+  double miss_time = (double)icache_miss_layout / (double)icache_miss_times;
+  double AMAT = acc_time + (icache_miss_persent * miss_time);
   printf("\n===================Performance Report====================\n");
   printf("All cycle: %ld, Inst num: %ld, IPC: %lf\n", cycle_num, inst_num, (double)inst_num / (double)cycle_num);
   printf("IFU: %ld,       LSU: %ld,      EXU: %ld\n", ifu_times, lsu_times, exu_times);
@@ -515,8 +517,10 @@ extern "C" void do_quitcheck()
   printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
   printf("IF WAITDONE: %10lf\n", (double)ifdonewait_times / (double)inst_num);
   printf("\nicache AMAT: \n");
-  printf("access     : %10ld(%%%7.4lf)\n", ifu_times - icache_miss_times, 100 * icache_acc_persent);
-  printf("miss       : %10ld(%%%7.4lf)\n", icache_miss_times, 100 * icache_miss_persent);
+  printf("access     : %10ld(%%%7.4lf), %ld\n", ifu_times - icache_miss_times, 100 * icache_acc_persent);
+  printf("miss       : %10ld(%%%7.4lf), %ld\n", icache_miss_times, 100 * icache_miss_persent);
+  printf("acc layout : %10ld\n", (uint64_t)acc_time);
+  printf("miss layout: %10ld\n", (uint64_t)miss_time);
   printf("AMAT:      : %10ld\n", (uint64_t)AMAT);
   printf("=========================================================\n");
 	
