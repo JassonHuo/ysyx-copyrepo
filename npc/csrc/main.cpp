@@ -517,8 +517,8 @@ extern "C" void do_quitcheck()
   printf("IF AFTER   : %10lf\n", (double)ifvalidwait_times / (double)inst_num);
   printf("IF WAITDONE: %10lf\n", (double)ifdonewait_times / (double)inst_num);
   printf("\nicache AMAT: \n");
-  printf("access     : %10ld(%%%7.4lf), %ld\n", ifu_times - icache_miss_times, 100 * icache_acc_persent);
-  printf("miss       : %10ld(%%%7.4lf), %ld\n", icache_miss_times, 100 * icache_miss_persent);
+  printf("access     : %10ld(%%%7.4lf)\n", ifu_times - icache_miss_times, 100 * icache_acc_persent);
+  printf("miss       : %10ld(%%%7.4lf)\n", icache_miss_times, 100 * icache_miss_persent);
   printf("acc layout : %10ld\n", (uint64_t)acc_time);
   printf("miss layout: %10ld\n", (uint64_t)miss_time);
   printf("AMAT:      : %10ld\n", (uint64_t)AMAT);
